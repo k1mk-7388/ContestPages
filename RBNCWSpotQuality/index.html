@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CW Spot Quality on the RBN</title>
-<!-- seo:begin -->
-<meta property="og:site_name" content="K1TTT Contest Pages">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "CW Spot Quality on the RBN", "description": "How well RBN skimmers report CW: misattributed callers, what the cluster filter lets through, frozen signal reports, and two skimmer programs on one signal.", "url": "https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "K1TTT Contest Pages", "url": "https://k1mk-7388.github.io/ContestPages/"}, "author": {"@type": "Person", "name": "K1MK"}}</script>
-<!-- seo:end -->
 <meta name="description" content="Continuing measurements of CW spot quality on the Reverse Beacon Network: misattributed callers, frozen signal reports, and how a skimmer program compares with others on the same signal.">
 <meta name="author" content="Michael Keane K1MK">
 <meta name="copyright" content="Copyright 2026 Michael Keane K1MK. All rights reserved.">
@@ -212,25 +208,20 @@ th.n{text-align:center}
   was fixed in RTTY within three weeks. That investigation is complete and is documented separately
   in <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/"><em>Investigation into
   an RBN Anomaly during the 2026 Makrothen RTTY Contest</em></a>. The same skimmers also ran a
-  smaller excess of off-consensus spots in CW, which the RTTY fix did not touch and which a CW fix
-  released on October 27 has not reduced. Starting from that excess, this document assesses the
+  smaller excess of off-consensus spots in CW, which the RTTY fix did not touch and which a CW fix released on October 27 did not reduce. Starting from that excess, this document assesses the
   quality of CW spots on the RBN by several measures, not one: how often a spot disagrees with the
   consensus of other skimmers, and why; how often it names the wrong station as the one calling CQ;
   how often another skimmer confirms it; how often a cluster's quality filter lets it through; and
   whether its signal report is a measurement at all. The
-  largest part of the excess is callers misattributed as runners: from October 10 to November 6 the
-  program's skimmers reported them on a median of 1.83 percent of their judged CW spots, against
-  0.76 percent for the reference skimmers.</p>
-  <p class="standfirst">Measured on the same signal at one station, the program now matches VE3NEA's
-  in RTTY and still reports nearly twice as many misattributed callers in CW
-  (<a href="#pairs">&sect;&nbsp;2</a>). A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 that appears to have fixed it (<a href="#appI">&sect;&nbsp;5</a>). In CQ World-Wide DX CW, November 28&ndash;29, misattributed
-  callers across the whole network nearly doubled from the two previous years; the program's skimmers and
-  one other skimmer account for the increase (<a href="#s11-6">&sect;&nbsp;1.6</a>). A confirmed rate,
+  largest part of the excess is callers misattributed as runners: from October 10 to November 6 the <code>UberSDR Skimmer</code> nodes reported them on a median of 1.83 percent of their judged CW spots, against 0.76 percent for the reference skimmers. A release of November 16 cut their garbles but not their misattributed callers, still a median of 1.72 percent against 0.82 over the quiet days that followed; skimmers that changed to <code>UberSDR Skimmer</code> in November roughly doubled their misattributed callers at the same station; and releases from November 30, after CQ World-Wide DX CW, brought the nodes running them to the reference skimmers' level on the first days measured (<a href="#s11-3">&sect;&nbsp;1.3</a>). By the start of December, 38 nodes were running the program and sending nearly a quarter of all CW spots.</p>
+  <p class="standfirst">Measured on the same signal at one station, <code>UberSDR Skimmer</code> now matches VE3NEA's program in RTTY and still reports nearly twice as many misattributed callers in CW
+  (<a href="#pairs">&sect;&nbsp;2</a>). A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 fixed it (<a href="#appI">&sect;&nbsp;5</a>). In CQ World-Wide DX CW, November 28&ndash;29, misattributed
+  callers across the whole network nearly doubled from the two previous years; the <code>UberSDR Skimmer</code> nodes and one other skimmer account for the increase (<a href="#s11-6">&sect;&nbsp;1.6</a>). A confirmed rate,
   the usual check on a skimmer's quality, cannot see misattributed callers
   (<a href="#appH">&sect;&nbsp;3</a>); a cluster's quality filter stops most of them at a contest's peak,
   but not those vouched for by other copies of the same program (<a href="#skimvalid">&sect;&nbsp;4</a>);
   and <a href="#appF">Appendix C</a> measures what a busy CW band produces with no defect at all. Unlike the RTTY defect, these findings
-  are still changing as the program is updated, and this document is revised as new RBN archives are
+  are still changing as <code>UberSDR Skimmer</code> is updated, and this document is revised as new RBN archives are
   published.</p>
 
   <p class="meta">Created by Michael Keane K1MK</p>
@@ -300,16 +291,13 @@ th.n{text-align:center}
   (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s17">Makrothen &sect;&nbsp;17</a>) is the same in CW.</p>
   <p>Where it matters which program a skimmer runs, the program is taken from the RBN's node list,
   which has shown <code>UberSDR Skimmer</code> by name since November 8, or from the frozen signal
-  reports that only that program produces (<a href="#appI-6">&sect;&nbsp;5.6</a>). A skimmer that PSK
-  Reporter lists as running the program may still send its CW spots from another: UberSDR's own
+  reports that only that program produces (<a href="#appI-6">&sect;&nbsp;5.6</a>). A skimmer that PSK Reporter lists as running <code>UberSDR Skimmer</code> may still send its CW spots from another program: UberSDR's own
   "cwskimmer" add-on, for one, runs VE3NEA's Skimmer Server for CW
   (<a href="https://groups.io/g/RBN-OPS/message/9636">RBN-OPS #9636</a>,
   <a href="https://groups.io/g/RBN-OPS/message/9663">#9663</a>).</p>
   <p>The sections take the measures in turn. <a href="#s11">&sect;&nbsp;1</a> measures the CW
   excess of off-consensus spots: its size and makeup, what CW does not show, how much it disturbs the
-  spot stream, the CW fix that has not shown up, the absence of any other identifiable group, and how
-  caller spots rise with activity. <a href="#pairs">&sect;&nbsp;2</a> compares the program with
-  VE3NEA's on the same signal at one station. <a href="#appH">&sect;&nbsp;3</a> shows why a confirmed
+  spot stream, the CW fixes and what they changed, the absence of any other identifiable group, and how caller spots rise with activity. <a href="#pairs">&sect;&nbsp;2</a> compares <code>UberSDR Skimmer</code> with VE3NEA's program on the same signal at one station. <a href="#appH">&sect;&nbsp;3</a> shows why a confirmed
   rate cannot see misattributed callers, <a href="#skimvalid">&sect;&nbsp;4</a> measures how many a
   cluster's quality filter lets through, and <a href="#appI">&sect;&nbsp;5</a> follows the frozen
   signal reports; <a href="#reproduce">&sect;&nbsp;6</a> lists the sources.
@@ -318,7 +306,7 @@ th.n{text-align:center}
   <a href="#appF">Appendix C</a> measures how many misattributed callers a busy CW band shows with
   no defect; and <a href="#appG">Appendix D</a> holds the search for other groups of skimmers with an
   excess.</p>
-  <p class="meta">RBN data through 2026 November 18</p>
+  <p class="meta">RBN data through 2026 December 2</p>
 
   <h2 id="s11">1 · A Persistent Excess in CW</h2>
   <p>The eight skimmers of the Makrothen investigation spot CW as well as RTTY, between 3246 and
@@ -493,8 +481,7 @@ th.n{text-align:center}
     against 4 percent in CW.</li>
   </ul>
   <p>The CW excess has persisted since the RTTY fix, and the <code>UberSDR Skimmer</code> nodes' share of the CW stream has grown as
-  more skimmers have taken up the program: over October 19–24, the 15 <code>UberSDR Skimmer</code> nodes on the air sent 10.1 percent of all CW spots, and their excess was
-  0.3 percent of judged CW spots. It remains a small disturbance in a deep pool;
+  more skimmers have taken up <code>UberSDR Skimmer</code>: over October 19–24, the 15 <code>UberSDR Skimmer</code> nodes on the air sent 10.1 percent of all CW spots, and their excess was 0.3 percent of judged CW spots. From November 30 to December 2, 38 of the 307 CW skimmers on the air ran it, by the RBN's node list, and sent 23.5 percent of all CW spots, 284,805 of 1,210,553. It remains a small disturbance in a deep pool;
   the RTTY defect was a large one in a shallow pool. <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#appD">Makrothen Appendix C</a> and
   <a href="#appE">Appendix B</a> measure the same contrast against a decade or more of each mode.</p>
   <p>That contrast is itself another risk of testing on the live network. How
@@ -504,16 +491,14 @@ th.n{text-align:center}
   among 245 CW skimmers but 35.6 percent among 43 RTTY ones; those are output
   shares, not estimates of the share attributable to a defect.</p>
 
-  <h3 id="s11-3">1.3 · A CW Fix That Has Not Shown Up</h3>
-  <p>The <code>UberSDR Skimmer</code> development team has since treated CW as a problem of its own.
-    The program's
-  public changelog, kept in the mirror since October 27, lists under release
+  <h3 id="s11-3">1.3 · The CW Fixes and What They Changed</h3>
+  <p>The <code>UberSDR Skimmer</code> development team has since treated CW as a problem of its own. Its public changelog, kept in the mirror since October 27, lists under release
   v2026.10.27-3, published that day at 1331Z: "callers answering a CW runner
   were sometimes spotted as calling CQ on the runner's frequency." That is the
   caller-as-runner defect in CW. This fix followed the RTTY fix by 10 days
   and is the strongest sign yet that the CW excess reflects the same kind of
   mistake in a separate part of the program.</p>
-  <p>The spots do not show the fix taking hold. Split the way
+  <p>The spots did not show that fix taking hold. Split the way
   <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#tab4">Makrothen Table 4</a> splits RTTY, into garbles, runners reported on the
   wrong frequency, callers, and unconfirmed calls, the <code>UberSDR Skimmer</code> nodes' off-consensus
   CW spots are callers more than anything else, and the callers did not fall:
@@ -526,7 +511,7 @@ th.n{text-align:center}
   operators have the release or whether it changed less than its note
   suggests.</p>
   <p>With nothing changed across the release, <a href="#tab7">Table 2</a>
-  pools all 28 days from October 10 to November 6 for each skimmer's split.
+  pools all 28 days from October 10 to November 6 for each skimmer's split; its last two columns give the same skimmers after the release of November 16, below.
   Against the controls' 3.37 percent off-consensus, 1.17 of it garbles,
   1.30 runners elsewhere, 0.76 callers, and 0.13 unconfirmed, the
   19 <code>UberSDR Skimmer</code> nodes run 4.4 to 7.4 percent. Callers are the one part
@@ -539,31 +524,31 @@ th.n{text-align:center}
   0.61, still 2.4 times (<a href="#appF-5">Appendix C.5</a>).</p>
   <div class="scroll">
     <table id="tab7">
-      <caption><strong>Table 2.</strong> CW Off-consensus Spots by Mechanism, October 10 to November 6.</caption>
+      <caption><strong>Table 2.</strong> CW Off-consensus Spots by Mechanism, October 10 to November 6, with Callers and Totals after the Release of November 16.</caption>
       <tr><th>Skimmer</th><th class="n">Judged CW Spots</th><th class="n">Garble</th><th class="n">Runner Elsewhere</th>
         <th class="n">Caller</th><th class="n">Unconfirmed</th><th class="n">Off-consensus</th>
-        <th class="n">Caller in SS,<br>Nov 7 2100Z&ndash;Nov 9 0300Z</th></tr>
-      <tr><td class="call">MM0ZBH</td><td class="n"><span class="nb" style="min-width:7ch">153,443</span></td><td class="n"><span class="nb" style="min-width:4ch">1.41</span></td><td class="n"><span class="nb" style="min-width:4ch">2.52</span></td><td class="n"><span class="nb" style="min-width:4ch">1.96</span></td><td class="n"><span class="nb" style="min-width:4ch">0.58</span></td><td class="n"><span class="nb" style="min-width:4ch">6.46</span></td><td class="n"><span class="nb" style="min-width:4ch">2.00</span></td></tr>
-      <tr><td class="call">EI4HQ</td><td class="n"><span class="nb" style="min-width:7ch">150,235</span></td><td class="n"><span class="nb" style="min-width:4ch">1.51</span></td><td class="n"><span class="nb" style="min-width:4ch">2.04</span></td><td class="n"><span class="nb" style="min-width:4ch">1.82</span></td><td class="n"><span class="nb" style="min-width:4ch">0.50</span></td><td class="n"><span class="nb" style="min-width:4ch">5.87</span></td><td class="n"><span class="nb" style="min-width:4ch">2.17</span></td></tr>
-      <tr><td class="call">MM9PSY</td><td class="n"><span class="nb" style="min-width:7ch">132,846</span></td><td class="n"><span class="nb" style="min-width:4ch">1.38</span></td><td class="n"><span class="nb" style="min-width:4ch">2.20</span></td><td class="n"><span class="nb" style="min-width:4ch">1.87</span></td><td class="n"><span class="nb" style="min-width:4ch">0.45</span></td><td class="n"><span class="nb" style="min-width:4ch">5.90</span></td><td class="n"><span class="nb" style="min-width:4ch">1.86</span></td></tr>
-      <tr><td class="call">M9PSY-2</td><td class="n"><span class="nb" style="min-width:7ch">117,654</span></td><td class="n"><span class="nb" style="min-width:4ch">1.38</span></td><td class="n"><span class="nb" style="min-width:4ch">2.15</span></td><td class="n"><span class="nb" style="min-width:4ch">1.75</span></td><td class="n"><span class="nb" style="min-width:4ch">0.36</span></td><td class="n"><span class="nb" style="min-width:4ch">5.65</span></td><td class="n"><span class="nb" style="min-width:4ch">1.65</span></td></tr>
-      <tr><td class="call">K1RA-4</td><td class="n"><span class="nb" style="min-width:7ch">86,154</span></td><td class="n"><span class="nb" style="min-width:4ch">2.09</span></td><td class="n"><span class="nb" style="min-width:4ch">1.91</span></td><td class="n"><span class="nb" style="min-width:4ch">2.21</span></td><td class="n"><span class="nb" style="min-width:4ch">0.57</span></td><td class="n"><span class="nb" style="min-width:4ch">6.78</span></td><td class="n"><span class="nb" style="min-width:4ch">3.66</span></td></tr>
-      <tr><td class="call">K3GMQ</td><td class="n"><span class="nb" style="min-width:7ch">76,272</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.61</span></td><td class="n"><span class="nb" style="min-width:4ch">1.83</span></td><td class="n"><span class="nb" style="min-width:4ch">0.38</span></td><td class="n"><span class="nb" style="min-width:4ch">5.60</span></td><td class="n"><span class="nb" style="min-width:4ch">2.97</span></td></tr>
-      <tr><td class="call">KM3T-2</td><td class="n"><span class="nb" style="min-width:7ch">75,891</span></td><td class="n"><span class="nb" style="min-width:4ch">1.83</span></td><td class="n"><span class="nb" style="min-width:4ch">1.53</span></td><td class="n"><span class="nb" style="min-width:4ch">1.30</span></td><td class="n"><span class="nb" style="min-width:4ch">0.22</span></td><td class="n"><span class="nb" style="min-width:4ch">4.87</span></td><td class="n"><span class="nb" style="min-width:4ch">1.12</span></td></tr>
-      <tr><td class="call">K5TR</td><td class="n"><span class="nb" style="min-width:7ch">67,093</span></td><td class="n"><span class="nb" style="min-width:4ch">2.04</span></td><td class="n"><span class="nb" style="min-width:4ch">1.63</span></td><td class="n"><span class="nb" style="min-width:4ch">1.67</span></td><td class="n"><span class="nb" style="min-width:4ch">0.31</span></td><td class="n"><span class="nb" style="min-width:4ch">5.65</span></td><td class="n"><span class="nb" style="min-width:4ch">0.61</span></td></tr>
-      <tr><td class="call">K3FEF</td><td class="n"><span class="nb" style="min-width:7ch">64,925</span></td><td class="n"><span class="nb" style="min-width:4ch">2.34</span></td><td class="n"><span class="nb" style="min-width:4ch">2.00</span></td><td class="n"><span class="nb" style="min-width:4ch">2.31</span></td><td class="n"><span class="nb" style="min-width:4ch">0.71</span></td><td class="n"><span class="nb" style="min-width:4ch">7.35</span></td><td class="n"><span class="nb" style="min-width:4ch">3.84</span></td></tr>
-      <tr><td class="call">GM0UDL</td><td class="n"><span class="nb" style="min-width:7ch">58,318</span></td><td class="n"><span class="nb" style="min-width:4ch">1.67</span></td><td class="n"><span class="nb" style="min-width:4ch">2.28</span></td><td class="n"><span class="nb" style="min-width:4ch">2.01</span></td><td class="n"><span class="nb" style="min-width:4ch">0.67</span></td><td class="n"><span class="nb" style="min-width:4ch">6.62</span></td><td class="n"><span class="nb" style="min-width:4ch">2.09</span></td></tr>
-      <tr><td class="call">EA8/DF4UE</td><td class="n"><span class="nb" style="min-width:7ch">45,592</span></td><td class="n"><span class="nb" style="min-width:4ch">1.72</span></td><td class="n"><span class="nb" style="min-width:4ch">2.05</span></td><td class="n"><span class="nb" style="min-width:4ch">2.05</span></td><td class="n"><span class="nb" style="min-width:4ch">0.88</span></td><td class="n"><span class="nb" style="min-width:4ch">6.71</span></td><td class="n"><span class="nb" style="min-width:4ch">2.87</span></td></tr>
-      <tr><td class="call">KC2DAC</td><td class="n"><span class="nb" style="min-width:7ch">41,072</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.74</span></td><td class="n"><span class="nb" style="min-width:4ch">1.99</span></td><td class="n"><span class="nb" style="min-width:4ch">0.41</span></td><td class="n"><span class="nb" style="min-width:4ch">5.91</span></td><td class="n"><span class="nb" style="min-width:4ch">1.98</span></td></tr>
-      <tr><td class="call">YO5LD-U</td><td class="n"><span class="nb" style="min-width:7ch">38,903</span></td><td class="n"><span class="nb" style="min-width:4ch">1.11</span></td><td class="n"><span class="nb" style="min-width:4ch">2.61</span></td><td class="n"><span class="nb" style="min-width:4ch">1.51</span></td><td class="n"><span class="nb" style="min-width:4ch">0.27</span></td><td class="n"><span class="nb" style="min-width:4ch">5.50</span></td><td class="n"><span class="nb" style="min-width:4ch">1.43</span></td></tr>
-      <tr><td class="call">K1HTV-4</td><td class="n"><span class="nb" style="min-width:7ch">36,763</span></td><td class="n"><span class="nb" style="min-width:4ch">1.75</span></td><td class="n"><span class="nb" style="min-width:4ch">2.01</span></td><td class="n"><span class="nb" style="min-width:4ch">1.69</span></td><td class="n"><span class="nb" style="min-width:4ch">0.30</span></td><td class="n"><span class="nb" style="min-width:4ch">5.75</span></td><td class="n"><span class="nb" style="min-width:4ch">3.21</span></td></tr>
-      <tr><td class="call">DF4UE</td><td class="n"><span class="nb" style="min-width:7ch">26,238</span></td><td class="n"><span class="nb" style="min-width:4ch">1.26</span></td><td class="n"><span class="nb" style="min-width:4ch">1.92</span></td><td class="n"><span class="nb" style="min-width:4ch">1.70</span></td><td class="n"><span class="nb" style="min-width:4ch">0.46</span></td><td class="n"><span class="nb" style="min-width:4ch">5.34</span></td><td class="n"><span class="nb" style="min-width:4ch">1.09</span></td></tr>
-      <tr><td class="call">N7OR</td><td class="n"><span class="nb" style="min-width:7ch">25,010</span></td><td class="n"><span class="nb" style="min-width:4ch">2.12</span></td><td class="n"><span class="nb" style="min-width:4ch">1.76</span></td><td class="n"><span class="nb" style="min-width:4ch">2.34</span></td><td class="n"><span class="nb" style="min-width:4ch">0.56</span></td><td class="n"><span class="nb" style="min-width:4ch">6.78</span></td><td class="n"><span class="nb" style="min-width:4ch">3.29</span></td></tr>
-      <tr><td class="call">WT8P</td><td class="n"><span class="nb" style="min-width:7ch">17,764</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.35</span></td><td class="n"><span class="nb" style="min-width:4ch">1.06</span></td><td class="n"><span class="nb" style="min-width:4ch">0.24</span></td><td class="n"><span class="nb" style="min-width:4ch">4.44</span></td><td class="n"><span class="nb" style="min-width:4ch">1.06</span></td></tr>
-      <tr><td class="call">NB3A</td><td class="n"><span class="nb" style="min-width:7ch">10,838</span></td><td class="n"><span class="nb" style="min-width:4ch">2.13</span></td><td class="n"><span class="nb" style="min-width:4ch">1.89</span></td><td class="n"><span class="nb" style="min-width:4ch">2.35</span></td><td class="n"><span class="nb" style="min-width:4ch">0.53</span></td><td class="n"><span class="nb" style="min-width:4ch">6.90</span></td><td class="n"><span class="nb" style="min-width:4ch">3.36</span></td></tr>
-      <tr><td class="call">DF4UE-RP</td><td class="n"><span class="nb" style="min-width:7ch">10,383</span></td><td class="n"><span class="nb" style="min-width:4ch">1.43</span></td><td class="n"><span class="nb" style="min-width:4ch">2.20</span></td><td class="n"><span class="nb" style="min-width:4ch">1.69</span></td><td class="n"><span class="nb" style="min-width:4ch">0.56</span></td><td class="n"><span class="nb" style="min-width:4ch">5.87</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td></tr>
-      <tr><td><strong><code>UberSDR Skimmer</code> median (19)</strong></td><td class="n"><span class="nb" style="min-width:7ch"><strong>58,318</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.75</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>2.00</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.83</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.46</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>5.87</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>2.04</strong></span></td></tr>
-      <tr><td><strong>Controls, pooled (7)</strong></td><td class="n"><span class="nb" style="min-width:7ch"><strong>533,758</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.17</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.30</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.76</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.13</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>3.37</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.59</strong></span></td></tr>
+        <th class="n">Caller in SS,<br>Nov 7 2100Z&ndash;Nov 9 0300Z</th><th class="n">Caller,<br>Nov 19&ndash;Dec 2</th><th class="n">Off-consensus,<br>Nov 19&ndash;Dec 2</th></tr>
+      <tr><td class="call">MM0ZBH</td><td class="n"><span class="nb" style="min-width:7ch">153,443</span></td><td class="n"><span class="nb" style="min-width:4ch">1.41</span></td><td class="n"><span class="nb" style="min-width:4ch">2.52</span></td><td class="n"><span class="nb" style="min-width:4ch">1.96</span></td><td class="n"><span class="nb" style="min-width:4ch">0.58</span></td><td class="n"><span class="nb" style="min-width:4ch">6.46</span></td><td class="n"><span class="nb" style="min-width:4ch">2.00</span></td><td class="n"><span class="nb" style="min-width:4ch">2.47</span></td><td class="n"><span class="nb" style="min-width:4ch">7.07</span></td></tr>
+      <tr><td class="call">EI4HQ</td><td class="n"><span class="nb" style="min-width:7ch">150,235</span></td><td class="n"><span class="nb" style="min-width:4ch">1.51</span></td><td class="n"><span class="nb" style="min-width:4ch">2.04</span></td><td class="n"><span class="nb" style="min-width:4ch">1.82</span></td><td class="n"><span class="nb" style="min-width:4ch">0.50</span></td><td class="n"><span class="nb" style="min-width:4ch">5.87</span></td><td class="n"><span class="nb" style="min-width:4ch">2.17</span></td><td class="n"><span class="nb" style="min-width:4ch">2.06</span></td><td class="n"><span class="nb" style="min-width:4ch">5.79</span></td></tr>
+      <tr><td class="call">MM9PSY</td><td class="n"><span class="nb" style="min-width:7ch">132,846</span></td><td class="n"><span class="nb" style="min-width:4ch">1.38</span></td><td class="n"><span class="nb" style="min-width:4ch">2.20</span></td><td class="n"><span class="nb" style="min-width:4ch">1.87</span></td><td class="n"><span class="nb" style="min-width:4ch">0.45</span></td><td class="n"><span class="nb" style="min-width:4ch">5.90</span></td><td class="n"><span class="nb" style="min-width:4ch">1.86</span></td><td class="n"><span class="nb" style="min-width:4ch">2.16</span></td><td class="n"><span class="nb" style="min-width:4ch">6.03</span></td></tr>
+      <tr><td class="call">M9PSY-2</td><td class="n"><span class="nb" style="min-width:7ch">117,654</span></td><td class="n"><span class="nb" style="min-width:4ch">1.38</span></td><td class="n"><span class="nb" style="min-width:4ch">2.15</span></td><td class="n"><span class="nb" style="min-width:4ch">1.75</span></td><td class="n"><span class="nb" style="min-width:4ch">0.36</span></td><td class="n"><span class="nb" style="min-width:4ch">5.65</span></td><td class="n"><span class="nb" style="min-width:4ch">1.65</span></td><td class="n"><span class="nb" style="min-width:4ch">2.07</span></td><td class="n"><span class="nb" style="min-width:4ch">5.95</span></td></tr>
+      <tr><td class="call">K1RA-4</td><td class="n"><span class="nb" style="min-width:7ch">86,154</span></td><td class="n"><span class="nb" style="min-width:4ch">2.09</span></td><td class="n"><span class="nb" style="min-width:4ch">1.91</span></td><td class="n"><span class="nb" style="min-width:4ch">2.21</span></td><td class="n"><span class="nb" style="min-width:4ch">0.57</span></td><td class="n"><span class="nb" style="min-width:4ch">6.78</span></td><td class="n"><span class="nb" style="min-width:4ch">3.66</span></td><td class="n"><span class="nb" style="min-width:4ch">1.66</span></td><td class="n"><span class="nb" style="min-width:4ch">4.86</span></td></tr>
+      <tr><td class="call">K3GMQ</td><td class="n"><span class="nb" style="min-width:7ch">76,272</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.61</span></td><td class="n"><span class="nb" style="min-width:4ch">1.83</span></td><td class="n"><span class="nb" style="min-width:4ch">0.38</span></td><td class="n"><span class="nb" style="min-width:4ch">5.60</span></td><td class="n"><span class="nb" style="min-width:4ch">2.97</span></td><td class="n"><span class="nb" style="min-width:4ch">1.57</span></td><td class="n"><span class="nb" style="min-width:4ch">4.71</span></td></tr>
+      <tr><td class="call">KM3T-2</td><td class="n"><span class="nb" style="min-width:7ch">75,891</span></td><td class="n"><span class="nb" style="min-width:4ch">1.83</span></td><td class="n"><span class="nb" style="min-width:4ch">1.53</span></td><td class="n"><span class="nb" style="min-width:4ch">1.30</span></td><td class="n"><span class="nb" style="min-width:4ch">0.22</span></td><td class="n"><span class="nb" style="min-width:4ch">4.87</span></td><td class="n"><span class="nb" style="min-width:4ch">1.12</span></td><td class="n"><span class="nb" style="min-width:4ch">1.23</span></td><td class="n"><span class="nb" style="min-width:4ch">4.29</span></td></tr>
+      <tr><td class="call">K5TR</td><td class="n"><span class="nb" style="min-width:7ch">67,093</span></td><td class="n"><span class="nb" style="min-width:4ch">2.04</span></td><td class="n"><span class="nb" style="min-width:4ch">1.63</span></td><td class="n"><span class="nb" style="min-width:4ch">1.67</span></td><td class="n"><span class="nb" style="min-width:4ch">0.31</span></td><td class="n"><span class="nb" style="min-width:4ch">5.65</span></td><td class="n"><span class="nb" style="min-width:4ch">0.61</span></td><td class="n"><span class="nb" style="min-width:4ch">1.26</span></td><td class="n"><span class="nb" style="min-width:4ch">4.48</span></td></tr>
+      <tr><td class="call">K3FEF</td><td class="n"><span class="nb" style="min-width:7ch">64,925</span></td><td class="n"><span class="nb" style="min-width:4ch">2.34</span></td><td class="n"><span class="nb" style="min-width:4ch">2.00</span></td><td class="n"><span class="nb" style="min-width:4ch">2.31</span></td><td class="n"><span class="nb" style="min-width:4ch">0.71</span></td><td class="n"><span class="nb" style="min-width:4ch">7.35</span></td><td class="n"><span class="nb" style="min-width:4ch">3.84</span></td><td class="n"><span class="nb" style="min-width:4ch">2.11</span></td><td class="n"><span class="nb" style="min-width:4ch">6.44</span></td></tr>
+      <tr><td class="call">GM0UDL</td><td class="n"><span class="nb" style="min-width:7ch">58,318</span></td><td class="n"><span class="nb" style="min-width:4ch">1.67</span></td><td class="n"><span class="nb" style="min-width:4ch">2.28</span></td><td class="n"><span class="nb" style="min-width:4ch">2.01</span></td><td class="n"><span class="nb" style="min-width:4ch">0.67</span></td><td class="n"><span class="nb" style="min-width:4ch">6.62</span></td><td class="n"><span class="nb" style="min-width:4ch">2.09</span></td><td class="n"><span class="nb" style="min-width:4ch">1.93</span></td><td class="n"><span class="nb" style="min-width:4ch">5.50</span></td></tr>
+      <tr><td class="call">EA8/DF4UE</td><td class="n"><span class="nb" style="min-width:7ch">45,592</span></td><td class="n"><span class="nb" style="min-width:4ch">1.72</span></td><td class="n"><span class="nb" style="min-width:4ch">2.05</span></td><td class="n"><span class="nb" style="min-width:4ch">2.05</span></td><td class="n"><span class="nb" style="min-width:4ch">0.88</span></td><td class="n"><span class="nb" style="min-width:4ch">6.71</span></td><td class="n"><span class="nb" style="min-width:4ch">2.87</span></td><td class="n"><span class="nb" style="min-width:4ch">1.67</span></td><td class="n"><span class="nb" style="min-width:4ch">5.48</span></td></tr>
+      <tr><td class="call">KC2DAC</td><td class="n"><span class="nb" style="min-width:7ch">41,072</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.74</span></td><td class="n"><span class="nb" style="min-width:4ch">1.99</span></td><td class="n"><span class="nb" style="min-width:4ch">0.41</span></td><td class="n"><span class="nb" style="min-width:4ch">5.91</span></td><td class="n"><span class="nb" style="min-width:4ch">1.98</span></td><td class="n"><span class="nb" style="min-width:4ch">2.15</span></td><td class="n"><span class="nb" style="min-width:4ch">5.70</span></td></tr>
+      <tr><td class="call">YO5LD-U</td><td class="n"><span class="nb" style="min-width:7ch">38,903</span></td><td class="n"><span class="nb" style="min-width:4ch">1.11</span></td><td class="n"><span class="nb" style="min-width:4ch">2.61</span></td><td class="n"><span class="nb" style="min-width:4ch">1.51</span></td><td class="n"><span class="nb" style="min-width:4ch">0.27</span></td><td class="n"><span class="nb" style="min-width:4ch">5.50</span></td><td class="n"><span class="nb" style="min-width:4ch">1.43</span></td><td class="n"><span class="nb" style="min-width:4ch">1.72</span></td><td class="n"><span class="nb" style="min-width:4ch">5.74</span></td></tr>
+      <tr><td class="call">K1HTV-4</td><td class="n"><span class="nb" style="min-width:7ch">36,763</span></td><td class="n"><span class="nb" style="min-width:4ch">1.75</span></td><td class="n"><span class="nb" style="min-width:4ch">2.01</span></td><td class="n"><span class="nb" style="min-width:4ch">1.69</span></td><td class="n"><span class="nb" style="min-width:4ch">0.30</span></td><td class="n"><span class="nb" style="min-width:4ch">5.75</span></td><td class="n"><span class="nb" style="min-width:4ch">3.21</span></td><td class="n"><span class="nb" style="min-width:4ch">1.73</span></td><td class="n"><span class="nb" style="min-width:4ch">5.05</span></td></tr>
+      <tr><td class="call">DF4UE</td><td class="n"><span class="nb" style="min-width:7ch">26,238</span></td><td class="n"><span class="nb" style="min-width:4ch">1.26</span></td><td class="n"><span class="nb" style="min-width:4ch">1.92</span></td><td class="n"><span class="nb" style="min-width:4ch">1.70</span></td><td class="n"><span class="nb" style="min-width:4ch">0.46</span></td><td class="n"><span class="nb" style="min-width:4ch">5.34</span></td><td class="n"><span class="nb" style="min-width:4ch">1.09</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td></tr>
+      <tr><td class="call">N7OR</td><td class="n"><span class="nb" style="min-width:7ch">25,010</span></td><td class="n"><span class="nb" style="min-width:4ch">2.12</span></td><td class="n"><span class="nb" style="min-width:4ch">1.76</span></td><td class="n"><span class="nb" style="min-width:4ch">2.34</span></td><td class="n"><span class="nb" style="min-width:4ch">0.56</span></td><td class="n"><span class="nb" style="min-width:4ch">6.78</span></td><td class="n"><span class="nb" style="min-width:4ch">3.29</span></td><td class="n"><span class="nb" style="min-width:4ch">1.09</span></td><td class="n"><span class="nb" style="min-width:4ch">3.95</span></td></tr>
+      <tr><td class="call">WT8P</td><td class="n"><span class="nb" style="min-width:7ch">17,764</span></td><td class="n"><span class="nb" style="min-width:4ch">1.78</span></td><td class="n"><span class="nb" style="min-width:4ch">1.35</span></td><td class="n"><span class="nb" style="min-width:4ch">1.06</span></td><td class="n"><span class="nb" style="min-width:4ch">0.24</span></td><td class="n"><span class="nb" style="min-width:4ch">4.44</span></td><td class="n"><span class="nb" style="min-width:4ch">1.06</span></td><td class="n"><span class="nb" style="min-width:4ch">1.32</span></td><td class="n"><span class="nb" style="min-width:4ch">4.55</span></td></tr>
+      <tr><td class="call">NB3A</td><td class="n"><span class="nb" style="min-width:7ch">10,838</span></td><td class="n"><span class="nb" style="min-width:4ch">2.13</span></td><td class="n"><span class="nb" style="min-width:4ch">1.89</span></td><td class="n"><span class="nb" style="min-width:4ch">2.35</span></td><td class="n"><span class="nb" style="min-width:4ch">0.53</span></td><td class="n"><span class="nb" style="min-width:4ch">6.90</span></td><td class="n"><span class="nb" style="min-width:4ch">3.36</span></td><td class="n"><span class="nb" style="min-width:4ch">1.42</span></td><td class="n"><span class="nb" style="min-width:4ch">4.70</span></td></tr>
+      <tr><td class="call">DF4UE-RP</td><td class="n"><span class="nb" style="min-width:7ch">10,383</span></td><td class="n"><span class="nb" style="min-width:4ch">1.43</span></td><td class="n"><span class="nb" style="min-width:4ch">2.20</span></td><td class="n"><span class="nb" style="min-width:4ch">1.69</span></td><td class="n"><span class="nb" style="min-width:4ch">0.56</span></td><td class="n"><span class="nb" style="min-width:4ch">5.87</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td><td class="n"><span class="nb" style="min-width:4ch">…</span></td></tr>
+      <tr><td><strong><code>UberSDR Skimmer</code> median (19)</strong></td><td class="n"><span class="nb" style="min-width:7ch"><strong>58,318</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.75</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>2.00</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.83</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.46</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>5.87</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>2.04</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.72</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>5.48</strong></span></td></tr>
+      <tr><td><strong>Controls, pooled (7)</strong></td><td class="n"><span class="nb" style="min-width:7ch"><strong>533,758</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.17</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>1.30</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.76</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.13</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>3.37</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.59</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>0.82</strong></span></td><td class="n"><span class="nb" style="min-width:4ch"><strong>3.76</strong></span></td></tr>
     </table>
   </div>
   <p class="note-small">Percent of judged spots, pooled over the 28 days from October 10 to
@@ -583,8 +568,7 @@ th.n{text-align:center}
   Rows run by judged CW spots, most first. The <code>UberSDR Skimmer</code> median is taken column by column
   across the 19 skimmers (18 of them in the Sweepstakes column), so its
   columns need not add up; the controls row pools the seven controls' spots.
-  <code>ON6URE</code> and <code>PD2RPS</code>, first listed as running the program on
-  November 8, are left out, since their earlier spots may come from other software.</p>
+  <code>ON6URE</code> and <code>PD2RPS</code>, first listed as running <code>UberSDR Skimmer</code> on November 8, are left out, since their earlier spots may come from other software. The last two columns pool the quiet days of November 19 to 27 and November 30 to December 2, CQ World-Wide DX CW left out, where at least 3000 judged spots are needed; the median there is over the 17 skimmers with a figure, and the controls row pools their 192,249 judged spots.</p>
   <p>Over the whole ARRL November Sweepstakes CW, from 2100Z November 7 to 0300Z November 9,
   the caller share of the 17 <code>UberSDR Skimmer</code> nodes listed by November 3 and measured both then and on
   the quiet days of November 3 to 6 rose to 2.45 percent of judged spots, from 2.04, pooled, while the
@@ -625,9 +609,10 @@ th.n{text-align:center}
   117,097, against 1.81 percent, 9833 of 542,231, on the quiet days of November 2&ndash;6 and
   9&ndash;13, and on November 18 alone, by which time most had updated, on 1.27 percent. The four
   not yet updated went from 1.36 to 2.14 percent, and the controls held at 0.68 percent against
-  0.69. That is the first fall in misattributed callers to follow a release, by about a quarter to
-  a third. It rests on two days, the second of them busier, with two CWops Test sessions, and the
-  updated nodes still ran at about twice the controls' rate.</p>
+  0.69. That was the first fall in misattributed callers to follow a release, by about a quarter to a third. It rested on two days, the second of them busier, with two CWops Test sessions, and the updated nodes still ran at about twice the controls' rate.</p>
+  <p>It did not last. Over the 12 quiet days from November 19 to 27 and from November 30 to December 2 (CQ World-Wide DX CW, on November 28&ndash;29, is measured in <a href="#s11-6">&sect;&nbsp;1.6</a>), the 17 skimmers of <a href="#tab7">Table 2</a> still on the air reported callers on a median of 1.72 percent of their judged spots, against 1.83 before, and on 1.87 percent pooled, against 1.86; the controls went from 0.76 to 0.82. What fell was garbles, from a median of 1.75 percent to 1.31, now below the controls' 1.43, and with them the total: a median of 5.48 percent off-consensus against 5.87, an excess over the controls of 1.7 points, down from 2.5 (<a href="#tab7">Table 2</a>, last two columns). That is what a note of &ldquo;precision improvements&rdquo; would lead one to expect: after November 16 <code>UberSDR Skimmer</code> read callsigns more accurately than before, and attributed them no better.</p>
+  <p id="switchers">The skimmers that took up <code>UberSDR Skimmer</code> in November give the most direct comparison short of two programs on one signal (<a href="#pairs">&sect;&nbsp;2</a>): the same station, before and after it changed program. Six were first listed as running it between November 8 and 23, and each reported roughly twice the misattributed callers afterward, on quiet days with contest weekends left out: <code>PD2RPS</code> from 1.22 to 1.85 percent of judged spots, <code>N2EPE</code> from 0.69 to 1.50, <code>SM0ECF</code> from 0.68 to 1.63, <code>G4IRN</code> from 0.77 to 1.75, <code>N2YCH</code> from 0.79 to 1.47, and <code>G4ZFE</code> from 0.62 to 1.50, while the controls went from 0.76 to 0.82 over the same days. <code>KM3T-3</code>, listed by PSK Reporter as running <code>UberSDR Skimmer</code> but sending its CW from VE3NEA's program (<a href="#pairs">&sect;&nbsp;2</a>), stayed where it was, at 0.70 and 0.77. Before the change, five of the six ran at or below the controls' rate.</p>
+  <p id="nov30">After CQ World-Wide DX CW came the first release aimed at the contest case: v2026.11.30-2, published at 0233Z on November 30, whose note says that callers in a runner's pile-up &ldquo;were often spotted as calling CQ&rdquo; (<a href="#s11-6">&sect;&nbsp;1.6</a>). It and the releases that followed went into the field within days. Measured node by node, each node against its own rate over November 19 to 27, with the release it ran taken from the node list for each day, the six nodes on v2026.11.30-2 went from 1.79 to 0.79 percent of judged spots, and the seven on v2026.12.01 from 1.63 to 0.71, both at the controls' 0.80 percent over the same days. Those on v2026.11.30-3 went from 1.98 to 1.18 and those on v2026.11.29-3 from 2.18 to 1.63, while the 37 still on earlier releases went from 1.82 to 1.41: the quiet days after the contest were lower for everyone, but by about a quarter, not by more than half. This is the first time <code>UberSDR Skimmer</code> nodes have reported misattributed callers at the reference skimmers' rate. It rests on two to three days and about 20,000 judged spots for each release, and like the fall of November 17&ndash;18 it needs more days to hold before it can be called a fix; the nightly check that records it is described in <a href="#appI-7">&sect;&nbsp;5.7</a>.</p>
 
   <h4 id="cwt">The Weekly CWops Tests</h4>
   <p>The <a href="https://cwops.org/cwops-tests/">CWops Tests</a> offer four one-hour sessions every
@@ -651,7 +636,7 @@ th.n{text-align:center}
   World-Wide DX CW, the ratio fell again, to 1.4, but because the controls' share rose, to 1.25 percent,
   while that of the <code>UberSDR Skimmer</code> nodes rose too, to 1.72; at 1900Z on November 25 the two
   were nearly level, 1.64 against 1.55. Three days later the contest opened the gap to 3.2
-  (<a href="#s11-6">&sect;&nbsp;1.6</a>).</p>
+  (<a href="#s11-6">&sect;&nbsp;1.6</a>). The first week after the contest, December 2&ndash;3, will be added when the archive of December 3 is published; it is the first in which most <code>UberSDR Skimmer</code> nodes run the releases of November 30 and December 1 (<a href="#nov30">&sect;&nbsp;1.3</a>).</p>
   <div class="scroll">
     <table id="tab-cwt-history">
       <caption><strong>Table 3.</strong> CWops Test Hours: Off-consensus Spots and Misattributed Callers, October 14 to November 26.</caption>
@@ -714,7 +699,7 @@ th.n{text-align:center}
   <p class="note-small">Misattributed callers are percent of judged spots. The six on the October list ran higher,
   not lower, than the November list in every hour, so applying the November list to the first week
   does not inflate the gap. The October list predates the test
-  hours and may miss stations, and reporting the program to PSK Reporter does not prove which
+  hours and may miss stations, and reporting <code>UberSDR Skimmer</code> to PSK Reporter does not prove which
   software produced a node's CW spots in a particular hour. It is a historical cross-check, not
   a complete assignment of software at the time. The November-list columns repeat Table 3.</p>
   <figure id="fig-cwt">
@@ -871,26 +856,23 @@ th.n{text-align:center}
   2.65 against <code>KM3T-5</code>'s 0.97, where on the quiet weekdays the pairs stood at 1.65 against
   0.78 and 1.31 against 0.74.</p>
   <p>A new defect enters these figures in another form. From November 21, the day release v2026.11.21-2
-  came out, the program's nodes began spotting calls with a slash that nobody sent: the runner's call, clipped
+  came out, the nodes running <code>UberSDR Skimmer</code> began spotting calls with a slash that nobody sent: the runner's call, clipped
   of its first letter, joined to the &ldquo;TU&rdquo; before it or to the &ldquo;ST&rdquo; or &ldquo;EST&rdquo;
   of a &ldquo;TEST&rdquo;, as &ldquo;TU/N3A&rdquo; for <code>CN3A</code> and &ldquo;ST/R3A&rdquo; for
-  <code>CR3A</code>, TU and ST being valid prefixes. The text each node read, as the program's own cluster
-  keeps it (<a href="#appF-6">Appendix C.6</a>), holds no slash at all. No skimmer spotted such a call from
+  <code>CR3A</code>, TU and ST being valid prefixes. The text each node read, as cluster.ubersdr.org keeps it (<a href="#appF-6">Appendix C.6</a>), holds no slash at all. No skimmer spotted such a call from
   October 1 to November 20 beyond the odd stray from VE3NEA's program, through the Sweepstakes weekend and six
-  weekly CWops Tests; the program's nodes spotted 20 from November 21 to 27 and about 4000 in the contest. The
+  weekly CWops Tests; the <code>UberSDR Skimmer</code> nodes spotted 20 from November 21 to 27 and about 4000 in the contest. The
   release's note describes a fix for stations that send a slash, not the insertion of one, so the insertion
   is a separate defect. These calls are misreadings of the runner, but they fall outside the two-edit garble
-  test, and because several of the program's nodes make the same ones they pass the caller test's
+  test, and because several of those nodes make the same ones they pass the caller test's
   corroboration. This section therefore counts a slashed call as a garble of the frequency's holder when any
   part of it is within two edits of the holder's call, which moves the network's rate from 2.18 to 2.15
   percent and the <code>UberSDR Skimmer</code> nodes' from 3.69 to 3.56. <code>VK7JJ</code>, which reported VE3NEA's
-  &ldquo;v.1.6.0.145&rdquo;, spotted 207 such calls in the contest and reads code speed as the program's
-  nodes do (<a href="#appG-2">Appendix D.2</a>); it is counted here with the <code>UberSDR Skimmer</code> nodes, which with it ran
+  &ldquo;v.1.6.0.145&rdquo;, spotted 207 such calls in the contest and reads code speed as <code>UberSDR Skimmer</code> nodes do (<a href="#appG-2">Appendix D.2</a>); it is counted here with the <code>UberSDR Skimmer</code> nodes, which with it ran
   3.51 percent.</p>
   <p>Release v2026.11.30-2 was published at 0233Z on November 30, two and a half hours after the
   contest ended. Its one change note describes this defect: in a contest, callers in a runner's
-  pile-up &ldquo;were often spotted as calling CQ.&rdquo; The figures here describe the program before that
-  release, several of its nodes running unreleased development builds; whether the release works will
+  pile-up &ldquo;were often spotted as calling CQ.&rdquo; The figures here describe <code>UberSDR Skimmer</code> before that release, several of its nodes running unreleased development builds; whether the release works will
   show in the CW contests that follow.</p>
 
   <h2 id="pairs">2 · Same Signal, Two Programs</h2>
@@ -920,12 +902,15 @@ th.n{text-align:center}
         <td class="n"><span class="nb" style="min-width:7ch">7049</span></td><td class="n"><span class="nb" style="min-width:12ch">84 (1.19%)</span></td></tr>
       <tr><td class="call">KM3T-3</td><td>VE3NEA</td>
         <td class="n"><span class="nb" style="min-width:7ch">7731</span></td><td class="n"><span class="nb" style="min-width:12ch">38 (0.49%)</span></td></tr>
+      <tr><td rowspan="2">CW, November 19 to December 2, quiet days</td><td class="call">KM3T-6</td><td><code>UberSDR Skimmer</code></td>
+        <td class="n"><span class="nb" style="min-width:7ch">43,330</span></td><td class="n"><span class="nb" style="min-width:12ch">756 (1.74%)</span></td></tr>
+      <tr><td class="call">KM3T-3</td><td>VE3NEA</td>
+        <td class="n"><span class="nb" style="min-width:7ch">36,829</span></td><td class="n"><span class="nb" style="min-width:12ch">284 (0.77%)</span></td></tr>
     </table>
   </div>
   <p class="note-small">Percent of judged spots; misattributed callers by the caller test of
   <a href="#tab7">Table 2</a>, CW beacon frequencies excluded. The reference skimmers ran 0.67
-  percent in CW from October 18 to November 9 (3145 of 467,156) and 0.69 percent from 1600Z on
-  November 16 to November 18 (246 of 35,514).</p>
+  percent in CW from October 18 to November 9 (3145 of 467,156), 0.69 percent from 1600Z on November 16 to November 18 (246 of 35,514), and 0.82 percent over the quiet days of November 19 to December 2 (1581 of 192,249). Those days leave out CQ World-Wide DX CW, whose pairs are in <a href="#s11-6">&sect;&nbsp;1.6</a>, and include the first days of the releases of November 30 and December 1 (<a href="#nov30">&sect;&nbsp;1.3</a>).</p>
 
 <div class="col">
   <p>In RTTY the two programs now agree on the same signal. In CW <code>UberSDR Skimmer</code> reports nearly twice as
@@ -933,7 +918,7 @@ th.n{text-align:center}
   CW spots in all from October 18 to November 9, 102,438 against 97,974, or about 15 percent more
   outside the Sweepstakes weekend. Misattributed callers rose by 72 percent for about 5 percent more
   spots, so they are not the price of hearing more. <code>KM3T-5</code>'s CW output fell from November
-  10, so the longer comparison stops at November 9.</p>
+  10, so the longer comparison stops at November 9. The gap outlasted the release of November 16: over the quiet days of November 19 to December 2, <code>KM3T-6</code> reported 2.3 times <code>KM3T-3</code>'s rate and <code>KM3T-2</code> 1.6 times <code>KM3T-5</code>'s.</p>
   <p>The pairing is inferred, not documented, and the spots alone cannot establish it. At HF a
   skimmer's signal-to-noise ratios are set by external noise and by its program's way of measuring
   them, not by the receiver: the two skimmers running <code>UberSDR Skimmer</code> agree with each other
@@ -968,8 +953,7 @@ th.n{text-align:center}
   <code>KM3T-5</code>'s 1.46, and <code>KM3T-6</code> 1.52 against <code>KM3T-3</code>'s 2.41, over
   the periods of <a href="#tab23">Table 8</a>, while misattributed callers stayed about twice as
   frequent or more. The <code>UberSDR Skimmer</code> nodes' higher bust rate goes with the nodes themselves, their sites and receiving equipment,
-  rather than with the program; the misattributed callers
-  follow the program onto the same receiver. After release v2026.11.16-3
+  rather than with the program; the misattributed callers follow <code>UberSDR Skimmer</code> onto the same receiver. After release v2026.11.16-3
   (<a href="#s11-3">&sect;&nbsp;1.3</a>), on November 18, the nodes that had installed it busted
   1.59 percent of their judged spots, fewer than the 1.77 percent of nodes running VE3NEA's program,
   in line with an independent count of busted calls by program for that day
@@ -987,8 +971,7 @@ th.n{text-align:center}
   difference from it is therefore not a verdict in itself but a reason to examine carefully where
   reality and the truth lie. That objection bears on busts. It bears much less on misattributed callers: a misattributed
   caller is a callsign decoded correctly, a real station that other skimmers also report, and the
-  error lies in naming it as the station holding the frequency, a defect the program's own
-  changelog acknowledged in CW on October 27 (<a href="#s11-3">&sect;&nbsp;1.3</a>). Busts deserve
+  error lies in naming it as the station holding the frequency, a defect <code>UberSDR Skimmer</code>'s own changelog acknowledged in CW on October 27 (<a href="#s11-3">&sect;&nbsp;1.3</a>). Busts deserve
   watching in every program, but it is the misattributed callers, the ghost CQs, that still set
   <code>UberSDR Skimmer</code> apart and that need continued investigation with test data not inferable from the RBN, to establish
   the root cause and avoidability of misattributions.</p>
@@ -1043,8 +1026,7 @@ th.n{text-align:center}
   <p id="correlated">Part of that is correlated errors. A confirmation from another skimmer running the same program
   is not independent: copies of one program share the same defect, so their agreement is a
   common-mode error, not a check. On November 15, 44 percent of <code>KM3T-2</code>'s confirmed
-  misattributed callers and 42 percent of <code>K3FEF</code>'s were confirmed only by other <code>UberSDR Skimmer</code> nodes; none of <code>W1NT-6</code>'s were. As the program spreads, its own copies confirm
-  more of its errors, and a node's confirmed rate can rise with nothing improved. Bob N6TV made the
+  misattributed callers and 42 percent of <code>K3FEF</code>'s were confirmed only by other <code>UberSDR Skimmer</code> nodes; none of <code>W1NT-6</code>'s were. As <code>UberSDR Skimmer</code> spreads, its own copies confirm more of its errors, and a node's confirmed rate can rise with nothing improved. Bob N6TV made the
   same point on RBN-OPS on November 15: if several skimmers running one program make the same mistakes,
   clusters will count their confirmations as validations
   (<a href="https://groups.io/g/RBN-OPS/message/9652">RBN-OPS #9652</a>). If these were humans and not computer programs, it would be confirmation bias, or looking for your keys under
@@ -1142,12 +1124,10 @@ th.n{text-align:center}
   <p>So the cluster's filter answers the operator's question far better than a confirmed rate does
   (<a href="#appH">&sect;&nbsp;3</a>), but not completely: at a contest's peak a third of the other
   skimmers' misattributed-caller spots and a fifth of those from <code>UberSDR Skimmer</code> nodes still
-  reach a filtered bandmap, and close to half of the latter are vouched for by the program's own
-  copies.</p>
+  reach a filtered bandmap, and close to half of the latter are vouched for by other copies of <code>UberSDR Skimmer</code>.</p>
 
   <h2 id="appI">5 · Frozen Signal Reports</h2>
-  <p>A spot's signal report is a quality measure too, and since about October 3 a second defect,
-  confined to CW, has emptied it of meaning on many re-spots: they repeat a stored signal-to-noise
+  <p>A spot's signal report is a quality measure too, and from about October 3 until a release of November 16 a second defect, confined to CW, emptied it of meaning on many re-spots: they repeat a stored signal-to-noise
   ratio in place of a new measurement. This section gives the report that brought it to light, the
   method, its history and scope, the releases, and how it is tracked.</p>
 
@@ -1185,41 +1165,37 @@ th.n{text-align:center}
   </ol>
   <p>Signal reports are whole decibels, so a steady station can repeat a value on a few successive
   spots by chance, but over eight spots and an hour or more, with propagation changing, chance
-  agreement is rare: among skimmers not running <code>UberSDR Skimmer</code>, 0 to 0.24 percent of long runs were frozen on
-  any day from October 1 to November 18. For the history in &sect;&nbsp;5.3 the <code>UberSDR Skimmer</code> nodes are taken as listed by
-  November 18 and applied to every day, since the record of PSK Reporter's software table begins on
+  agreement is rare: among skimmers not running <code>UberSDR Skimmer</code>, 0 to 0.24 percent of long runs were frozen on any day from October 1 to November 18, before new skimmers raised that share (<a href="#appI-6">&sect;&nbsp;5.6</a>). For the history in &sect;&nbsp;5.3 the <code>UberSDR Skimmer</code> nodes are taken as listed by December 2 and applied to every day, since the record of PSK Reporter's software table begins on
   October 14; skimmers added later, some of them running VE3NEA's program, contribute long runs but
   no frozen ones, so the <code>UberSDR Skimmer</code> nodes' rate is if anything understated.</p>
 
   <h3 id="appI-3">5.3 · History</h3>
   <div class="scroll">
     <table id="tab22">
-      <caption><strong>Table 11.</strong> Frozen Signal Reports by Week, CW, October 1 to November 18.</caption>
+      <caption><strong>Table 11.</strong> Frozen Signal Reports by Week, CW, October 1 to December 2.</caption>
       <tr><th>Days</th><th class="n">UberSDR Skimmer: Frozen Runs</th><th class="n">UberSDR Skimmer Rate</th>
         <th class="n">Others: Frozen Runs</th><th class="n">Others' Rate</th></tr>
-      <tr><td>Oct 1&ndash;2</td><td class="n"><span class="nb" style="min-width:12ch">0 of 284</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">1 of 1902</span></td><td class="n"><span class="nb" style="min-width:5ch">0.05%</span></td></tr>
-      <tr><td>Oct 3&ndash;8</td><td class="n"><span class="nb" style="min-width:12ch">78 of 1942</span></td><td class="n"><span class="nb" style="min-width:5ch">4.02%</span></td><td class="n"><span class="nb" style="min-width:12ch">4 of 11,230</span></td><td class="n"><span class="nb" style="min-width:5ch">0.04%</span></td></tr>
-      <tr><td>Oct 9&ndash;15</td><td class="n"><span class="nb" style="min-width:12ch">111 of 2208</span></td><td class="n"><span class="nb" style="min-width:5ch">5.03%</span></td><td class="n"><span class="nb" style="min-width:12ch">2 of 11,287</span></td><td class="n"><span class="nb" style="min-width:5ch">0.02%</span></td></tr>
-      <tr><td>Oct 16&ndash;22</td><td class="n"><span class="nb" style="min-width:12ch">210 of 4941</span></td><td class="n"><span class="nb" style="min-width:5ch">4.25%</span></td><td class="n"><span class="nb" style="min-width:12ch">9 of 19,379</span></td><td class="n"><span class="nb" style="min-width:5ch">0.05%</span></td></tr>
-      <tr><td>Oct 23&ndash;29</td><td class="n"><span class="nb" style="min-width:12ch">149 of 2220</span></td><td class="n"><span class="nb" style="min-width:5ch">6.71%</span></td><td class="n"><span class="nb" style="min-width:12ch">0 of 7620</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td></tr>
-      <tr><td>Oct 30&ndash;Nov 5</td><td class="n"><span class="nb" style="min-width:12ch">295 of 4175</span></td><td class="n"><span class="nb" style="min-width:5ch">7.07%</span></td><td class="n"><span class="nb" style="min-width:12ch">0 of 11,439</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td></tr>
-      <tr><td>Nov 6&ndash;12</td><td class="n"><span class="nb" style="min-width:12ch">564 of 12,173</span></td><td class="n"><span class="nb" style="min-width:5ch">4.63%</span></td><td class="n"><span class="nb" style="min-width:12ch">8 of 35,839</span></td><td class="n"><span class="nb" style="min-width:5ch">0.02%</span></td></tr>
-      <tr><td>Nov 13&ndash;18</td><td class="n"><span class="nb" style="min-width:12ch">409 of 9102</span></td><td class="n"><span class="nb" style="min-width:5ch">4.49%</span></td><td class="n"><span class="nb" style="min-width:12ch">8 of 18,954</span></td><td class="n"><span class="nb" style="min-width:5ch">0.04%</span></td></tr>
+      <tr><td>Oct 1&ndash;2</td><td class="n"><span class="nb" style="min-width:12ch">0 of 322</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">1 of 1864</span></td><td class="n"><span class="nb" style="min-width:5ch">0.05%</span></td></tr>
+      <tr><td>Oct 3&ndash;8</td><td class="n"><span class="nb" style="min-width:12ch">79 of 2150</span></td><td class="n"><span class="nb" style="min-width:5ch">3.67%</span></td><td class="n"><span class="nb" style="min-width:12ch">3 of 11,022</span></td><td class="n"><span class="nb" style="min-width:5ch">0.03%</span></td></tr>
+      <tr><td>Oct 9&ndash;15</td><td class="n"><span class="nb" style="min-width:12ch">111 of 2343</span></td><td class="n"><span class="nb" style="min-width:5ch">4.74%</span></td><td class="n"><span class="nb" style="min-width:12ch">2 of 11,152</span></td><td class="n"><span class="nb" style="min-width:5ch">0.02%</span></td></tr>
+      <tr><td>Oct 16&ndash;22</td><td class="n"><span class="nb" style="min-width:12ch">211 of 5124</span></td><td class="n"><span class="nb" style="min-width:5ch">4.12%</span></td><td class="n"><span class="nb" style="min-width:12ch">8 of 19,196</span></td><td class="n"><span class="nb" style="min-width:5ch">0.04%</span></td></tr>
+      <tr><td>Oct 23&ndash;29</td><td class="n"><span class="nb" style="min-width:12ch">149 of 2305</span></td><td class="n"><span class="nb" style="min-width:5ch">6.46%</span></td><td class="n"><span class="nb" style="min-width:12ch">0 of 7535</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td></tr>
+      <tr><td>Oct 30&ndash;Nov 5</td><td class="n"><span class="nb" style="min-width:12ch">295 of 4276</span></td><td class="n"><span class="nb" style="min-width:5ch">6.90%</span></td><td class="n"><span class="nb" style="min-width:12ch">0 of 11,338</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td></tr>
+      <tr><td>Nov 6&ndash;12</td><td class="n"><span class="nb" style="min-width:12ch">564 of 12,553</span></td><td class="n"><span class="nb" style="min-width:5ch">4.49%</span></td><td class="n"><span class="nb" style="min-width:12ch">8 of 35,459</span></td><td class="n"><span class="nb" style="min-width:5ch">0.02%</span></td></tr>
+      <tr><td>Nov 13&ndash;19</td><td class="n"><span class="nb" style="min-width:12ch">417 of 10,416</span></td><td class="n"><span class="nb" style="min-width:5ch">4.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">5 of 19,895</span></td><td class="n"><span class="nb" style="min-width:5ch">0.03%</span></td></tr>
+      <tr><td>Nov 20&ndash;26</td><td class="n"><span class="nb" style="min-width:12ch">30 of 11,670</span></td><td class="n"><span class="nb" style="min-width:5ch">0.26%</span></td><td class="n"><span class="nb" style="min-width:12ch">334 of 28,434</span></td><td class="n"><span class="nb" style="min-width:5ch">1.17%</span></td></tr>
+      <tr><td>Nov 27&ndash;Dec 2</td><td class="n"><span class="nb" style="min-width:12ch">4 of 89,707</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">510 of 233,695</span></td><td class="n"><span class="nb" style="min-width:5ch">0.22%</span></td></tr>
     </table>
   </div>
   <p class="note-small">Long runs of eight or more spots (5.2); weeks run Friday to Thursday, with
   October 1&ndash;2 shown alone. The <code>UberSDR Skimmer</code> nodes are those listed by November 18.</p>
   <p>There were no frozen runs on October 1 or 2. The first came on October 3, from
-  <code>K3FEF</code>, <code>M9PSY</code>, and <code>MM9PSY</code>, and on every day since, between 2
-  and 12 percent of the <code>UberSDR Skimmer</code> nodes' long runs were frozen. The share is lowest on contest weekends,
-  when busy bands add many more long runs (3.3 to 3.5 percent over the Sweepstakes, 2.2 percent on
-  November 14, the first day of the OK/OM DX Contest), but the number of frozen runs is highest then. Beacons show the
+  <code>K3FEF</code>, <code>M9PSY</code>, and <code>MM9PSY</code>, and on every day from then to November 18, between about 2 and 10 percent of the <code>UberSDR Skimmer</code> nodes' long runs were frozen. The share is lowest on contest weekends, when busy bands add many more long runs (2.9 to 3.1 percent over the Sweepstakes, 2.2 percent on November 14, the first day of the OK/OM DX Contest), but the number of frozen runs is highest then. Beacons show the
   defect most plainly, since their signals must rise and fall with daylight:
   <code>K3GMQ</code> reported 4U1UN on 15 m at 15 dB on 79 successive spots from 0006 to 1542Z on
   October 31; <code>EA8/DF4UE</code> reported DK0TEN on 10 m at 35 dB on 53 from 0845 to 1738Z on
   November 4; <code>EI4HQ</code> reported CS3B on 15 m at 30 dB on 44 from 0903 to 1742Z on
-  November 5. The program's public changelog begins on October 27, so the release that introduced
-  the defect cannot be identified from it.</p>
+  November 5. <code>UberSDR Skimmer</code>'s public changelog begins on October 27, so the release that introduced the defect cannot be identified from it. From November 19 the share fell to 0.26 percent for the week (30 of 11,670 long runs), and in the week of CQ World-Wide DX CW to 4 of 89,707. The other skimmers' share rose over the same weeks, for reasons of its own (<a href="#appI-6">&sect;&nbsp;5.6</a>).</p>
 
   <h3 id="appI-4">5.4 · Scope</h3>
   <p>The defect is confined to CW. Over WAE DX RTTY, of 6138 long RTTY runs by <code>UberSDR Skimmer</code> nodes none
@@ -1230,7 +1206,7 @@ th.n{text-align:center}
   propagation; such comparisons should use only the first spot of each run.</p>
 
   <h3 id="appI-5">5.5 · The Issue and the Releases</h3>
-  <p>An issue titled "Overflow error?" was opened on the program's public mirror at 0235Z on
+  <p>An issue titled "Overflow error?" was opened on <code>UberSDR Skimmer</code>'s public mirror at 0235Z on
   November 16, citing OK1CF's report, and was closed at 0654Z on November 17 with the comment "This
   should be fixed in latest." The latest release then was v2026.11.16-3, published at 2036Z on
   November 16 with the note "CW Skimmer precision improvements." On November 17 the <code>UberSDR Skimmer</code> nodes' frozen
@@ -1242,20 +1218,18 @@ th.n{text-align:center}
   release each ran at the time. November 18 is clearer: the nodes that the node list of November 19
   shows on v2026.11.16-3 or later froze 1 of 744 long runs, 0.13 percent, inside the 0 to 0.24
   percent of other skimmers, while those still on earlier releases froze 39 of 449, 8.7 percent.
-  The release appears to have fixed the defect. One day is not yet proof; &sect;&nbsp;5.7 follows it from day
-  to day.</p>
+  The release fixed the defect. From November 21 the <code>UberSDR Skimmer</code> nodes' frozen share stayed below 0.5 percent on every day, and from November 28 it was nil: 1 frozen run in the 86,081 long runs of CQ World-Wide DX CW, and none since (<a href="#appI-7">&sect;&nbsp;5.7</a>).</p>
 
   <h3 id="appI-6">5.6 · A Fingerprint for the Program</h3>
   <p>Because other skimmers almost never freeze a run, a skimmer that does is very likely running
   <code>UberSDR Skimmer</code>, whatever version string it reports. On November 16, six skimmers
   whose node-list entry gave VE3NEA's version string, <code>v.1.6.0.145</code>, had frozen runs:
   <code>N6WAI</code>, <code>EI4HQ</code>, <code>EA8/DF4UE</code>, <code>MM0ZBH</code>,
-  <code>K1HTV-4</code>, and <code>NB3A</code>. These are most likely running releases from before
-  the program began naming itself on November 8 (<a href="#appG-2">Appendix D.2</a>), and
+  <code>K1HTV-4</code>, and <code>NB3A</code>. These are most likely running releases from before <code>UberSDR Skimmer</code> began naming itself on November 8 (<a href="#appG-2">Appendix D.2</a>), and
   <code>N6WAI</code>'s entry showed v2026.11.16-3 by November 18. Conversely, <code>KM3T-3</code> and
-  <code>WT8P</code>, listed by PSK Reporter as running the program but reporting
-  <code>v.1.6.0.145</code>, had many long runs and none frozen, consistent with their CW spots coming
+  <code>WT8P</code>, listed by PSK Reporter as running <code>UberSDR Skimmer</code> but reporting <code>v.1.6.0.145</code>, had many long runs and none frozen, consistent with their CW spots coming
   from VE3NEA's program. Absence on a single day is weaker evidence than presence.</p>
+  <p>Since November 19, however, frozen runs have also come from skimmers not running <code>UberSDR Skimmer</code>, so a frozen run identifies it only when the node list agrees. Six skimmers that the node list shows running VKV Skimmer, all new to the RBN since November 18 (<code>DL6ED</code>, <code>OH8KA</code>, <code>VK6GX</code>, <code>IK0XBX</code>, <code>AB9XI</code>, and <code>VA3VF</code>), froze 463 long runs by December 2, most of them in CQ World-Wide DX CW, where <code>DL6ED</code> froze 219 of 1204. <code>LZ3BB</code>, first listed on November 21 and reporting VE3NEA's v.1.6.0.145, froze 288 of 5157 long runs from November 20 to 26, then none of 1819 over the contest; it reads code speed exactly as VE3NEA's program does (<a href="#appG-2">Appendix D.2</a>), and the spots cannot say what it ran in its first week. These raised the other skimmers' daily share from at most 0.24 percent to as much as 2.0 percent, in the week of November 20.</p>
 
   <h3 id="appI-7">5.7 · Tracking</h3>
   <p>The measurement is repeated as each day's archive is published, at about 0002Z the following
@@ -1263,21 +1237,17 @@ th.n{text-align:center}
   <code>UberSDR Skimmer</code> node with a frozen run alongside the release the node list shows for it, and names those
   with ten or more long runs and none frozen. It declares the defect fixed when the <code>UberSDR Skimmer</code> nodes' share
   falls to 0.5 percent or less, about twice the highest daily share among other skimmers.</p>
-  <p class="note-small">Status as of the November 18 archive: still present among the <code>UberSDR Skimmer</code> nodes as a whole, 3.35
-  percent of their long runs against 0.06 percent for other skimmers, but not among those on
-  v2026.11.16-3 or later, 1 of 744 long runs, 0.13 percent.</p>
+  <p class="note-small">Status as of the December 2 archive: fixed. The <code>UberSDR Skimmer</code> nodes' share has been below the threshold on every day since November 21 and nil since November 28, with no frozen run among 2694 long runs from November 30 to December 2. The other skimmers' share has been above the threshold on some days since November 19, for the reasons in <a href="#appI-6">&sect;&nbsp;5.6</a>, so the threshold no longer sits at twice their level.</p>
 
   <h2 id="reproduce">6 · Reproducing This</h2>
   <p>Every figure comes from public sources:</p>
   <ul>
-    <li>the RBN daily archives, read directly: the CW days from September 12 to November 17
-    (Sweepstakes from 2100Z November 7 to 0300Z November 9), CQ WW RTTY on September 26&ndash;27 and
+    <li>the RBN daily archives, read directly: the CW days from September 12 to December 2 (Sweepstakes from 2100Z November 7 to 0300Z November 9), CQ WW RTTY on September 26&ndash;27 and
     Makrothen on October 10&ndash;11 for <a href="#fig6">Figure 1</a>, and WAE DX RTTY on November
     14&ndash;15 for <a href="#tab23">Table 8</a> and <a href="#appI-4">&sect;&nbsp;5.4</a>;</li>
-    <li>PSK Reporter's software table and the RBN's detailed node list, as of November 9, 11, 12, 16,
-    17, and 18, for which skimmers run the program and which release each ran
+    <li>PSK Reporter's software table and the RBN's detailed node list, as of November 9, 11, 12, 16, 17, and 18 and every saved copy from then to December 2, for which skimmers run <code>UberSDR Skimmer</code> and which release each ran
     (<a href="#appG">Appendix D</a>, <a href="#s11-3">&sect;&nbsp;1.3</a>);</li>
-    <li>the program's public mirror and changelog, for the releases in
+    <li><code>UberSDR Skimmer</code>'s public mirror and changelog, for the releases in
     <a href="#s11-3">&sect;&nbsp;1.3</a>, and the OpenSkimmer and SparkGap source code, for
     <a href="#appG-3">Appendix D.3</a>;</li>
     <li>for the CWops Test hours in <a href="#cwt">&sect;&nbsp;1.3</a>: the
@@ -1290,7 +1260,7 @@ th.n{text-align:center}
     skimmer's continent;</li>
     <li>for <a href="#s11-6">&sect;&nbsp;1.6</a>: the RBN archives of CQ WW CW 2024 (November
     23&ndash;24), 2025 (November 29&ndash;30), and 2026 (November 28&ndash;29) and of November 19, 20, and
-    23 to 27, 2026, the program's public mirror, and every saved copy of the RBN's detailed node list from
+    23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from
     November 9 to 30;</li>
     <li>for <a href="#appF-6">Appendix C.6</a>: cluster.ubersdr.org's records of the sampled spots, fetched on
     November 30 and December 1 within its seven-day window, and the RBN archives of November 25 to 29; for <code>VE3EID</code>, the
@@ -1305,8 +1275,7 @@ th.n{text-align:center}
     <a href="https://arcluster.org/user-guide/skimvalid-examples.html">"Inside SKIMVALID"</a>, RBN-OPS
     #9581 and #9597, and the RBN archives of November 2 to 8;</li>
     <li>for <a href="#appI">&sect;&nbsp;5</a>: Karel OK1CF's post
-    to the Topband reflector of November 15, issue 5 on the program's public mirror, and the RBN
-    archives from October 1 to November 18.</li>
+    to the Topband reflector of November 15, issue 5 on <code>UberSDR Skimmer</code>'s public mirror, and the RBN archives from October 1 to December 2.</li>
   </ul>
   <p>The Python scripts that reproduce every result in this document are available on request;
   contact information is in the footer.</p>
@@ -1358,7 +1327,7 @@ th.n{text-align:center}
   defect's onset: the RTTY
   correction later left CW unchanged (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s15">Makrothen &sect;&nbsp;15</a>), and
   <code>KC2DAC</code> and <code>MM9PSY</code> changed in CW on October 2–3,
-  before the program's documentation first described RTTY decoding on October 6–7 (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s10">Makrothen &sect;&nbsp;10</a>). The CW dates therefore mark when
+  before <code>UberSDR Skimmer</code>'s documentation first described RTTY decoding on October 6–7 (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s10">Makrothen &sect;&nbsp;10</a>). The CW dates therefore mark when
   each skimmer's CW behavior changed, most plausibly with an installation or
   update of the program, not when its RTTY defect began. I measured 17 days, September 12 as a baseline and then September 26 through October 11, comparing each skimmer with the <em>same
   day's</em> control median, so that a busy contest Saturday (October 3
@@ -1771,8 +1740,7 @@ th.n{text-align:center}
   came after the skimmer had spotted the runner itself. That is what the garbled-runner case
   predicts. The <code>UberSDR Skimmer</code> nodes are the opposite: at the Sweepstakes peak 78 percent of their misattributed
   callers came after the node had spotted the runner itself, twice the other skimmers' share. They
-  report callers as runners on frequencies where they already know who is running, which points to a missing
-  guard in the program rather than to Rotten QRM. Two cautions apply. A skimmer's own spots only stand
+  report callers as runners on frequencies where they already know who is running, which points to a missing guard in <code>UberSDR Skimmer</code> rather than to Rotten QRM. Two cautions apply. A skimmer's own spots only stand
   in for what it holds in memory: it can be copying the runner without a recent spot, since a call
   must be validated before it is spotted and is spotted at most once in 10 minutes, or it can have
   lost the runner despite one, since SparkGap forgets a frequency's owner after 3 minutes and
@@ -1929,36 +1897,32 @@ th.n{text-align:center}
   Own CQ: a CQ word (CQ, TEST, QRZ) within the five words before the call, with only CQ words, DE, repeats of
   the call, or garbles between, and the runner's call absent; beside the runner: the runner's call in the text
   that made it a CQ; not read: neither; CQ text more than 60 s old: neither, read more than a minute before
-  the spot. The last two rows are the whole RBN archive, every misattributed caller of the program's nodes
-  and a sample of its correctly attributed CQs, with the counts in parentheses. Misattributed callers by the
+  the spot. The last two rows are the whole RBN archive, every misattributed caller of the <code>UberSDR Skimmer</code> nodes and a sample of their correctly attributed CQs, with the counts in parentheses. Misattributed callers by the
   caller test of <a href="#tab7">Table 2</a>, slashed runner calls counted as garbles
   (<a href="#s11-6">&sect;&nbsp;1.6</a>); program as reported in the RBN's detailed node list. About a third
   of the sampled spots have no record at the cluster, and a third of those that do carry no reading text,
   presumably from nodes not sending it then; the shares describe the rest.</p>
-  <p>About a third of the program's misattributed callers in the contest, and over two fifths on the quiet
+  <p>About a third of <code>UberSDR Skimmer</code>'s misattributed callers in the contest, and over two fifths on the quiet
   weekdays, were the station's own CQ on a frequency another already held, the innocent case; VE3NEA's program
   spotted 45 percent of those in the contest too, and 62 percent on the quiet weekdays. Text like &ldquo;TEST
   F6HBR&rdquo;, though, cannot be told from a caller read after a runner's TEST whose call came out garbled, so
   the share is an upper bound on the innocent case, and the cross-check with VE3NEA's program is the better
-  guide. The rest are the program's errors, and VE3NEA's program seldom shares them: a caller read beside the
+  guide. The rest are <code>UberSDR Skimmer</code>'s own errors, and VE3NEA's program seldom shares them: a caller read beside the
   runner, with the runner's call in the very text that made the caller a CQ, was also spotted by three or more
-  VE3NEA skimmers in 6 percent of the contest's cases, and a caller whose runner the program never read
-  correctly in that text in 9 percent. The program's release of November 30 describes exactly these two causes
-  (<a href="#s11-6">&sect;&nbsp;1.6</a>). Across all 116,315 misattributed callers of the program's nodes in the
-  contest, not only the sample, a third were spotted by a VE3NEA skimmer in the same window, against 99.8
-  percent of the program's correctly attributed CQs, and 39 percent by no other skimmer at all. The calls it
+  VE3NEA skimmers in 6 percent of the contest's cases, and a caller whose runner the node never read correctly in that text in 9 percent. Release v2026.11.30-2 describes exactly these two causes
+  (<a href="#s11-6">&sect;&nbsp;1.6</a>). Across all 116,315 misattributed callers of the <code>UberSDR Skimmer</code> nodes in the contest, not only the sample, a third were spotted by a VE3NEA skimmer in the same window, against 99.8 percent of their correctly attributed CQs, and 39 percent by no other skimmer at all. The calls it
   misattributed were also thinly read: a median of 4 decodes, against 19 for the calls it attributed
-  correctly. About one in seven of the program's contest misattributions, then, was a station's own CQ that
-  VE3NEA's program also spotted; most of the rest were the program's own.</p>
+  correctly. About one in seven of those contest misattributions, then, was a station's own CQ that
+  VE3NEA's program also spotted; most of the rest were <code>UberSDR Skimmer</code>'s own.</p>
 
   <p><strong>One operator's weekend.</strong> Rudy N2WQ, operating <code>VE3EID</code> in CQ World-Wide DX CW,
   answered other stations' CQs for 122 contacts and never called CQ himself, yet he counted 26 spots on the RBN
   calling him a CQ (<a href="https://groups.io/g/RBN-OPS/message/9703">RBN-OPS #9703</a>). The RBN archive holds
   exactly those 26. By the caller test, 21 are misattributed callers, each in a cell held by the station he was
   answering; the other 5 fall in cells too thinly spotted to judge. Half came from <code>UberSDR Skimmer</code> nodes and half
-  from skimmers reporting VE3NEA's program, but in different ways: the program's 13 were six events, four of
+  from skimmers reporting VE3NEA's program, but in different ways: the 13 from <code>UberSDR Skimmer</code> nodes were six events, four of
   them two or three of its nodes agreeing within seconds, while the 13 from the others were nearly all single
-  skimmers, three of them <code>EA1DAV</code>. The program's own cluster holds 206 records of <code>VE3EID</code>
+  skimmers, three of them <code>EA1DAV</code>. cluster.ubersdr.org holds 206 records of <code>VE3EID</code>
   from its nodes during the contest; 190 took him for a station heard, not calling CQ, 4 for a station signing
   DE, and 12 for a station calling CQ. Ten of those twelve carry their text, and in every one he is answering a
   runner. Two, as they were read:</p>
@@ -2015,14 +1979,13 @@ th.n{text-align:center}
   <h3 id="appG-2">D.2 · What the RBN Node List Records</h3>
   <p>The node list records two settings each skimmer runs with, both reported
   to a <code>SKIMMER/SETT</code> query: its <em>Validation Level</em>, which sets how
-  strictly a decoded callsign must pass the program's checks (watch list, Master.dta, callsign
+  strictly a decoded callsign must pass Skimmer Server's checks (watch list, Master.dta, callsign
   pattern, ITU block) before it is spotted, from Minimal through Normal and Aggressive to Paranoid,
   with "the more callsigns are rejected" the higher the level
   (<a href="https://www.dxatlas.com/CwSkimmer/Files/CwSkimmer.pdf">CW Skimmer manual</a>), and a
   <em>spot filter</em> that sends either all spots or CQ spots only. How many clean decodes a callsign
     needs before it is spotted depends on the level and on
-  whether the call is on the operator's watch list or in the program's pattern file of known
-  callsign patterns (<a href="#tab18">Table 19</a>): at Normal, a call the pattern file does not
+  whether the call is on the operator's watch list or in Skimmer Server's pattern file of known callsign patterns (<a href="#tab18">Table 19</a>): at Normal, a call the pattern file does not
   know must be decoded five times, at Minimal twice, and at Aggressive it is never spotted. Joining the list of
   November 9 to the same CW rates (206 of the 237 skimmers appear on it) shows neither setting
   separating the callers (<a href="#tab19">Tables 20</a> and <a href="#tab20">21</a>). The filter
@@ -2058,7 +2021,7 @@ th.n{text-align:center}
   VE3NEA's CW and RTTY Skimmer Server; <em>never</em>: not spotted at that level. The pattern
   file, <code>patt3ch.lst</code>, has one line per known callsign pattern, marked + when the
   pattern is commonly heard; the watch list, <code>watch.lst</code>, is the operator's own and
-  has no default. Decodes are counted in the program's 256-character sample buffer.</p>
+  has no default. Decodes are counted in Skimmer Server's 256-character sample buffer.</p>
   <div class="scroll">
     <table id="tab19">
       <caption><strong>Table 20.</strong> CW Off-consensus Spots by Mechanism and Spot Filter, November 1&ndash;7.</caption>
@@ -2112,8 +2075,8 @@ th.n{text-align:center}
   of the 210 others reporting &ldquo;v.1.6&rdquo; over November 25 to 29, 202 differ from the median by nothing
   at all. <code>UberSDR Skimmer</code> nodes differ by 3.3 percent and VKV Skimmer nodes by 5.0
   (<a href="#tab-fingerprint">Table 22</a>), and the test sees through a label: <code>UberSDR Skimmer</code>
-  nodes that reported &ldquo;v.1.6.0.145&rdquo; before the program began naming itself in November differ
-  by 2.9 to 3.6 percent like the rest. How the program is fed does not move its readings: <code>N3VLF</code>,
+  nodes that reported &ldquo;v.1.6.0.145&rdquo; before their program began naming itself in November differ
+  by 2.9 to 3.6 percent like the rest. How VE3NEA's program is fed does not move its readings: <code>N3VLF</code>,
   which ran VE3NEA's Skimmer Server through <code>UberSDR Skimmer</code>'s add-on, differs by nothing. Eight of
   the 210 differ by 1.2 to 3.0 percent, five of them by 2.6 to 3.0, within the <code>UberSDR Skimmer</code>
   nodes' range; one of those five, <code>DK0KK</code>, reported <code>UberSDR Skimmer</code> from November 30.
@@ -2202,7 +2165,7 @@ th.n{text-align:center}
   percent of all such spots.</p>
 
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 November 29. Document v1.53.</p>
+  Network archives through 2026 December 2. Document v1.54.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
