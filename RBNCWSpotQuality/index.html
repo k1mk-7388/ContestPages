@@ -208,20 +208,17 @@ th.n{text-align:center}
   was fixed in RTTY within three weeks. That investigation is complete and is documented separately
   in <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/"><em>Investigation into
   an RBN Anomaly during the 2026 Makrothen RTTY Contest</em></a>. The same skimmers also ran a
-  smaller excess of off-consensus spots in CW, which the RTTY fix did not touch and which a CW fix released on October 27 did not reduce. Starting from that excess, this document assesses the
+  smaller excess of off-consensus spots in CW, which the RTTY fix did not touch. Starting from that excess, this document assesses the
   quality of CW spots on the RBN by several measures, not one: how often a spot disagrees with the
   consensus of other skimmers, and why; how often it names the wrong station as the one calling CQ;
   how often another skimmer confirms it; how often a cluster's quality filter lets it through; and
-  whether its signal report is a measurement at all. The
-  largest part of the excess is callers misattributed as runners: from October 10 to November 6 the <code>UberSDR Skimmer</code> nodes reported them on a median of 1.83 percent of their judged CW spots, against 0.76 percent for the reference skimmers. A release of November 16 cut their garbles but not their misattributed callers, still a median of 1.66 percent against 0.81 over the quiet days that followed; skimmers that changed to <code>UberSDR Skimmer</code> in November roughly doubled their misattributed callers at the same station; and releases from November 30, after CQ World-Wide DX CW, brought the nodes running them to the reference skimmers' level over the first five days measured and in the first CWops Tests after the contest (<a href="#s11-3">&sect;&nbsp;1.3</a>). In the first days of December, 42 nodes were running the program and sending nearly a quarter of all CW spots.</p>
-  <p class="standfirst">Measured on the same signal at one station, <code>UberSDR Skimmer</code> now matches VE3NEA's program in RTTY and still reports nearly twice as many misattributed callers in CW
-  (<a href="#pairs">&sect;&nbsp;2</a>). A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 fixed it (<a href="#appI">&sect;&nbsp;5</a>). In CQ World-Wide DX CW, November 28&ndash;29, misattributed
-  callers across the whole network nearly doubled from the two previous years; the <code>UberSDR Skimmer</code> nodes and one other skimmer account for the increase (<a href="#s11-6">&sect;&nbsp;1.6</a>). A confirmed rate,
+  whether its signal report is a measurement at all. The largest part of the excess was callers misattributed as runners: from October 10 to November 6 the <code>UberSDR Skimmer</code> nodes reported them on a median of 1.83 percent of their judged CW spots, against 0.76 percent for the reference skimmers. The excess outlasted CW fixes released on October 27 and November 16 (<a href="#s11-3">&sect;&nbsp;1.3</a>), and in CQ World-Wide DX CW, November 28&ndash;29, it nearly doubled the misattributed callers of the whole network (<a href="#s11-6">&sect;&nbsp;1.6</a>). In the first days of December, 42 nodes were running the program and sending nearly a quarter of all CW spots.</p>
+  <p class="standfirst"><strong>The releases of November 30 and later mark a milestone: in North America, where most of its nodes are, <code>UberSDR Skimmer</code> now performs at least as well as VE3NEA's CW Skimmer Server, the RBN's de facto baseline.</strong> Over the quiet days that followed, and in the first CWops Tests after CQ World-Wide DX CW, the nodes running those releases reported misattributed callers at the reference skimmers' rate (<a href="#s11-3">&sect;&nbsp;1.3</a>). In the ARRL 160-Meter Contest of December 4&ndash;6, the first CW contest since, the North American nodes on those releases reported them on 0.58 percent of their judged spots, against 0.63 for the other North American skimmers and 0.47 for a North American reference set chosen for the contest; they garbled a quarter to a third as often as either, and disagreed with the consensus less often than the other North American skimmers (<a href="#s11-7">&sect;&nbsp;1.7</a>). On the same signal at one station, the gap of about two to one has closed (<a href="#pairs">&sect;&nbsp;2</a>). In Europe the releases narrowed the excess without closing it: the seven European nodes running them still reported about 1.4 times the misattributed callers of the other skimmers in Europe, and in Great Britain of the other British skimmers, on quiet days and in the contest alike. In the text those nodes decoded, most of the difference reads as real CQs by a second station sharing the runner's frequency, which a consensus of one station to a frequency cannot credit, and a smaller part, about 0.15 points, as misattribution (<a href="#s11-8">&sect;&nbsp;1.8</a>). The rest of the excess on the network comes from nodes still on earlier releases. All of this rests on a week of quiet days, one week of CWops Tests, and one contest on one band; it is checked every night (<a href="#appI-7">&sect;&nbsp;5.7</a>) and will be confirmed or qualified by the contests of the winter.</p>
+  <p class="standfirst">A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 fixed it (<a href="#appI">&sect;&nbsp;5</a>). A confirmed rate,
   the usual check on a skimmer's quality, cannot see misattributed callers
   (<a href="#appH">&sect;&nbsp;3</a>); a cluster's quality filter stops most of them at a contest's peak,
   but not those vouched for by other copies of the same program (<a href="#skimvalid">&sect;&nbsp;4</a>);
-  and <a href="#appF">Appendix C</a> measures what a busy CW band produces with no defect at all. Unlike the RTTY defect, these findings
-  are still changing as <code>UberSDR Skimmer</code> is updated, and this document is revised as new RBN archives are
+  and <a href="#appF">Appendix C</a> measures what a busy CW band produces with no defect at all. This document is revised as new RBN archives are
   published.</p>
 
   <p class="meta">Created by Michael Keane K1MK</p>
@@ -239,10 +236,12 @@ th.n{text-align:center}
   <p>This document continues an investigation that began with a bandmap that looked wrong during the
   2026 Makrothen RTTY contest. The RTTY defect it uncovered has been resolved, and the document on it
   is now a closed record (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/">the
-  Makrothen document</a>). What it found in CW has not been resolved, and is followed here.
-  Despite uninformed speculation to the contrary, the misattributed-caller problem has been
-  recognized and brought under control in RTTY; it is in CW that a residual problem with
-  misattributed callers, also called "ghost CQ" spots, continues to show itself.</p>
+  Makrothen document</a>). What it found in CW, a residual problem with misattributed callers, also called "ghost CQ" spots,
+  outlasted the RTTY fix by six weeks and is followed here. Despite uninformed speculation to the contrary,
+  the misattributed-caller problem was recognized and brought under control in RTTY in October; the
+  evidence through December 6 is that the releases of November 30 and later have brought it under control
+  in CW in North America, and narrowed it in Europe (<a href="#s11-7">&sect;&nbsp;1.7</a>, <a href="#s11-8">&sect;&nbsp;1.8</a>). This document records how the CW
+  excess was found, measured, and largely resolved, and keeps watching that it stays so.</p>
   <p id="false-positive">In the language of classification, a ghost CQ is a <em>false
   positive</em>. A skimmer does two things with a signal: it decodes the callsign, and it classifies
   the station as the one calling CQ or as one answering. In a ghost CQ the decoding is right, a real
@@ -284,31 +283,38 @@ th.n{text-align:center}
   at least 10,000 judged spots, and one by one they fall between the 13th and 84th percentiles of
   those 186. Five are in Europe and two in North America, while the <code>UberSDR Skimmer</code> nodes are mostly in
   North America and Great Britain, so where that could matter, as in the North American Sweepstakes, a
-  same-continent baseline is given as well (<a href="#ss-continent">&sect;&nbsp;1.3</a>).</span> References into that document are
+  same-continent baseline is given as well (<a href="#ss-continent">&sect;&nbsp;1.3</a>), and for the ARRL 160-Meter Contest a North American reference set chosen for it (<a href="#na-controls">&sect;&nbsp;1.7</a>).</span> References into that document are
   labeled Makrothen. Two of its sections apply here as much as there: a misattributed caller is a
   real station, so the cluster's CT1BOH quality flags pass it (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s16">Makrothen &sect;&nbsp;16</a>),
   and the case for testing new software before it reaches a shared network
   (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s17">Makrothen &sect;&nbsp;17</a>) is the same in CW.</p>
   <p>Where it matters which program a skimmer runs, the program is taken from the RBN's node list,
   which has shown <code>UberSDR Skimmer</code> by name since November 8, or from the frozen signal
-  reports that only that program produced until November (<a href="#appI-6">&sect;&nbsp;5.6</a>). The list names a program only as the program reports itself, and one that reaches the RBN through W3OA's Aggregator can be listed only as VE3NEA's (<a href="#appG-2">Appendix D.2</a>). A skimmer that PSK Reporter lists as running <code>UberSDR Skimmer</code> may still send its CW spots from another program: UberSDR's own
+  reports that only that program produced until November (<a href="#appI-6">&sect;&nbsp;5.6</a>). The list names a program only as the program reports itself, and one that reaches the RBN through W3OA's Aggregator, in its released version 6, can be listed only as VE3NEA's (<a href="#appG-2">Appendix D.2</a>). A skimmer that PSK Reporter lists as running <code>UberSDR Skimmer</code> may still send its CW spots from another program: UberSDR's own
   "cwskimmer" add-on, for one, runs VE3NEA's Skimmer Server for CW
   (<a href="https://groups.io/g/RBN-OPS/message/9636">RBN-OPS #9636</a>,
   <a href="https://groups.io/g/RBN-OPS/message/9663">#9663</a>).</p>
   <p>The sections take the measures in turn. <a href="#s11">&sect;&nbsp;1</a> measures the CW
   excess of off-consensus spots: its size and makeup, what CW does not show, how much it disturbs the
-  spot stream, the CW fixes and what they changed, the absence of any other identifiable group, and how caller spots rise with activity. <a href="#pairs">&sect;&nbsp;2</a> compares <code>UberSDR Skimmer</code> with VE3NEA's program on the same signal at one station. <a href="#appH">&sect;&nbsp;3</a> shows why a confirmed
+  spot stream, the CW fixes and what they changed, the absence of any other identifiable group, how caller spots rise with activity, two contests, CQ World-Wide DX CW before the releases of November 30 and the ARRL 160-Meter Contest after them, and how the result differs between North America and Europe. <a href="#pairs">&sect;&nbsp;2</a> compares <code>UberSDR Skimmer</code> with VE3NEA's program on the same signal at one station. <a href="#appH">&sect;&nbsp;3</a> shows why a confirmed
   rate cannot see misattributed callers, <a href="#skimvalid">&sect;&nbsp;4</a> measures how many a
   cluster's quality filter lets through, and <a href="#appI">&sect;&nbsp;5</a> follows the frozen
   signal reports; <a href="#reproduce">&sect;&nbsp;6</a> lists the sources.
   <a href="#appB">Appendix A</a> gives the detail behind the CW excess;
   <a href="#appE">Appendix B</a> sets it against the network's long-term CW record;
   <a href="#appF">Appendix C</a> measures how many misattributed callers a busy CW band shows with
-  no defect; and <a href="#appG">Appendix D</a> holds the search for other groups of skimmers with an
-  excess.</p>
-  <p class="meta">RBN data through 2026 December 4</p>
+  no defect; <a href="#appG">Appendix D</a> holds the search for other groups of skimmers with an
+  excess; and <a href="#appR">Appendix E</a> defines the reference sets every rate is read against, and how the nightly checks follow them.</p>
+  <p class="meta">RBN data through 2026 December 6</p>
 
-  <h2 id="s11">1 · A Persistent Excess in CW</h2>
+  <h2 id="s11">1 · The CW Excess and Its Resolution</h2>
+  <div class="note" id="cw-status">
+    <p><strong>Status as of the December 6 update.</strong> The excess this section measures persisted
+    from late September through CQ World-Wide DX CW, across two CW fixes. On the releases of November 30
+    and later it is gone in North America, where the program's nodes now report misattributed callers at
+    the rate of the other skimmers there and garble fewer calls (<a href="#s11-7">&sect;&nbsp;1.7</a>); in Europe it is reduced to about 1.4 times that of the other skimmers there, most of it real CQs by a second station sharing a runner's frequency (<a href="#s11-8">&sect;&nbsp;1.8</a>); nodes still on earlier releases carry the old
+    excess. The subsections keep the measurements of each stage as they were made.</p>
+  </div>
   <p>The eight skimmers of the Makrothen investigation spot CW as well as RTTY, between 3246 and
   14,298 CW spots each over the weekend of October 10&ndash;11, so <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s2">the test that found the RTTY
   defect</a> can show whether they
@@ -431,9 +437,7 @@ th.n{text-align:center}
     no clock error
     and stays essentially unchanged, at 34.1 percent; it was also 41.1 percent in CW over the
     weekend of September 26&ndash;27. Even after correction, a small number of skimmers running
-    other software, <code>K5KHK</code> among them, remain above the UberSDR
-    group, which is elevated within the general population of skimmers rather than at its upper
-    extreme (<a href="#fig6">Figure 1</a>); removing every skimmer's clock error leaves the group's CW median
+    other software, <code>K5KHK</code> among them, remain above the <code>UberSDR Skimmer</code> nodes, which are elevated within the general population of skimmers rather than at its upper extreme (<a href="#fig6">Figure 1</a>); removing every skimmer's clock error leaves the group's CW median
     at 7.1 percent and the controls' at 3.8, so the CW excess is not
     attributable to frequency error.</li>
     <li><strong>The test of whether the calls are real stations stops
@@ -480,8 +484,7 @@ th.n{text-align:center}
     in CW, and left an off-consensus spot in 31 percent of decided RTTY cells
     against 4 percent in CW.</li>
   </ul>
-  <p>The CW excess has persisted since the RTTY fix, and the <code>UberSDR Skimmer</code> nodes' share of the CW stream has grown as
-  more skimmers have taken up <code>UberSDR Skimmer</code>: over October 19–24, the 15 <code>UberSDR Skimmer</code> nodes on the air sent 10.1 percent of all CW spots, and their excess was 0.3 percent of judged CW spots. From December 2 to 4, 42 of the 299 CW skimmers on the air ran it, by the RBN's node list, and sent 23.0 percent of all CW spots, 325,458 of 1,413,213. It remains a small disturbance in a deep pool;
+  <p>The CW excess persisted after the RTTY fix, and the <code>UberSDR Skimmer</code> nodes' share of the CW stream grew as more skimmers took up <code>UberSDR Skimmer</code>: over October 19–24, the 15 <code>UberSDR Skimmer</code> nodes on the air sent 10.1 percent of all CW spots, and their excess was 0.3 percent of judged CW spots. From December 2 to 4, 42 of the 299 CW skimmers on the air ran it, by the RBN's node list, and sent 23.0 percent of all CW spots, 325,458 of 1,413,213. It remained a small disturbance in a deep pool;
   the RTTY defect was a large one in a shallow pool. <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#appD">Makrothen Appendix C</a> and
   <a href="#appE">Appendix B</a> measure the same contrast against a decade or more of each mode.</p>
   <p>That contrast is itself another risk of testing on the live network. How
@@ -568,7 +571,7 @@ th.n{text-align:center}
   Rows run by judged CW spots, most first. The <code>UberSDR Skimmer</code> median is taken column by column
   across the 19 skimmers (18 of them in the Sweepstakes column), so its
   columns need not add up; the controls row pools the seven controls' spots.
-  <code>ON6URE</code> and <code>PD2RPS</code>, first listed as running <code>UberSDR Skimmer</code> on November 8, are left out, since their earlier spots may come from other software. The last two columns pool the quiet days of November 19 to 27 and November 30 to December 4, CQ World-Wide DX CW and the ARRL 160-Meter Contest, from 2200Z on December 4, left out, where at least 3000 judged spots are needed; the median there is over the 17 skimmers with a figure, and the controls row pools their 213,863 judged spots.</p>
+  <code>ON6URE</code> and <code>PD2RPS</code>, first listed as running <code>UberSDR Skimmer</code> on November 8, are left out, since their earlier spots may come from other software. The last two columns pool the quiet days of November 19 to 27 and November 30 to December 4, leaving out CQ World-Wide DX CW and the ARRL 160-Meter Contest, which began at 2200Z on December 4; at least 3000 judged spots are needed there; the median there is over the 17 skimmers with a figure, and the controls row pools their 213,863 judged spots.</p>
   <p>Over the whole ARRL November Sweepstakes CW, from 2100Z November 7 to 0300Z November 9,
   the caller share of the 17 <code>UberSDR Skimmer</code> nodes listed by November 3 and measured both then and on
   the quiet days of November 3 to 6 rose to 2.45 percent of judged spots, from 2.04, pooled, while the
@@ -611,8 +614,8 @@ th.n{text-align:center}
   not yet updated went from 1.36 to 2.14 percent, and the controls held at 0.68 percent against
   0.69. That was the first fall in misattributed callers to follow a release, by about a quarter to a third. It rested on two days, the second of them busier, with two CWops Test sessions, and the updated nodes still ran at about twice the controls' rate.</p>
   <p>It did not last. Over the 14 quiet days from November 19 to 27 and from November 30 to December 4 (CQ World-Wide DX CW, on November 28&ndash;29, is measured in <a href="#s11-6">&sect;&nbsp;1.6</a>; the ARRL 160-Meter Contest, from 2200Z on December 4, is left out), the 17 skimmers of <a href="#tab7">Table 2</a> still on the air reported callers on a median of 1.66 percent of their judged spots, against 1.83 before, and on 1.81 percent pooled, against 1.86; the controls went from 0.76 to 0.81. What fell was garbles, from a median of 1.75 percent to 1.28, now below the controls' 1.45, and with them the total: a median of 5.38 percent off-consensus against 5.87, an excess over the controls of 1.6 points, down from 2.5 (<a href="#tab7">Table 2</a>, last two columns). That is what a note of &ldquo;precision improvements&rdquo; would lead one to expect: after November 16 <code>UberSDR Skimmer</code> read callsigns more accurately than before, and attributed them hardly better; most of what improvement in callers there is came with the releases of November 30 and later (<a href="#nov30">below</a>).</p>
-  <p id="switchers">The skimmers that took up <code>UberSDR Skimmer</code> in November give the most direct comparison short of two programs on one signal (<a href="#pairs">&sect;&nbsp;2</a>): the same station, before and after it changed program. Six were first listed as running it between November 8 and 23, and each reported roughly twice the misattributed callers afterward, on quiet days with contest weekends left out: <code>PD2RPS</code> from 1.22 to 1.75 percent of judged spots, <code>N2EPE</code> from 0.69 to 1.40, <code>SM0ECF</code> from 0.68 to 1.63, <code>G4IRN</code> from 0.77 to 1.68, <code>N2YCH</code> from 0.79 to 1.41, and <code>G4ZFE</code> from 0.62 to 1.40, while the controls went from 0.76 to 0.81 over the same days. <code>KM3T-3</code>, listed by PSK Reporter as running <code>UberSDR Skimmer</code> but sending its CW from VE3NEA's program (<a href="#pairs">&sect;&nbsp;2</a>), stayed where it was, at 0.70 and 0.74. Before the change, five of the six ran at or below the controls' rate.</p>
-  <p id="nov30">After CQ World-Wide DX CW came the first release aimed at the contest case: v2026.11.30-2, published at 0233Z on November 30, whose note says that callers in a runner's pile-up &ldquo;were often spotted as calling CQ&rdquo; (<a href="#s11-6">&sect;&nbsp;1.6</a>). It and the releases that followed went into the field within days. Measured node by node, each node against its own rate over November 19 to 27, with the release it ran taken from the node list for each day, over November 30 to 2200Z on December 4 the six nodes on v2026.11.30-2 went from 1.79 to 0.74 percent of judged spots, the 15 on v2026.12.01 from 1.70 to 0.79, and the four on v2026.12.02 from 2.11 to 0.87, against the controls' 0.78 percent over the same days. Those on v2026.11.30-3 went from 1.98 to 1.13 and those on v2026.11.29-3 from 2.18 to 1.56, while the nodes still on earlier releases went from 1.81 to 1.39: the quiet days after the contest were lower for everyone, but by about a quarter, not by more than half. The eight nodes on v2026.12.03, measured on one day, went from 1.54 to 1.32. This is the first time <code>UberSDR Skimmer</code> nodes have reported misattributed callers at the reference skimmers' rate, and the first CWops Tests after the contest agree (<a href="#cwt">below</a>). It rests on two to five days and 20,000 to 60,000 judged spots for each release, and like the fall of November 17&ndash;18 it needs more days to hold before it can be called a fix; the nightly check that records it is described in <a href="#appI-7">&sect;&nbsp;5.7</a>.</p>
+  <p id="switchers">The skimmers that took up <code>UberSDR Skimmer</code> in November give the most direct comparison short of two programs on one signal (<a href="#pairs">&sect;&nbsp;2</a>): the same station, before and after it changed program. Six were first listed as running it between November 8 and 23, and each reported roughly twice the misattributed callers afterward, on quiet days with contest weekends left out: <code>PD2RPS</code> from 1.22 to 1.75 percent of judged spots, <code>N2EPE</code> from 0.69 to 1.40, <code>SM0ECF</code> from 0.68 to 1.63, <code>G4IRN</code> from 0.77 to 1.68, <code>N2YCH</code> from 0.79 to 1.41, and <code>G4ZFE</code> from 0.62 to 1.40, while the controls went from 0.76 to 0.81 over the same days. <code>KM3T-3</code>, listed by PSK Reporter as running <code>UberSDR Skimmer</code> but sending its CW from VE3NEA's program (<a href="#pairs">&sect;&nbsp;2</a>), stayed where it was, at 0.70 and 0.74. Before the change, five of the six ran at or below the controls' rate. On the releases of November 30 and later, over November 30 to 2200Z December 4, two of the three measured with at least 1000 judged spots fell below their own rates before the change, <code>PD2RPS</code> to 0.86 percent and <code>N2EPE</code> to 0.60, while <code>G4ZFE</code>, in Great Britain, at 1.04, stayed above its 0.62 (<a href="#s11-8">&sect;&nbsp;1.8</a>).</p>
+  <p id="nov30">After CQ World-Wide DX CW came the first release aimed at the contest case: v2026.11.30-2, published at 0233Z on November 30, whose note says that callers in a runner's pile-up &ldquo;were often spotted as calling CQ&rdquo; (<a href="#s11-6">&sect;&nbsp;1.6</a>). It and the releases that followed went into the field within days. Measured node by node, each node against its own rate over November 19 to 27, with the release it ran taken from the node list for each day, over November 30 to 2200Z on December 4 the six nodes on v2026.11.30-2 went from 1.79 to 0.74 percent of judged spots, the 15 on v2026.12.01 from 1.70 to 0.79, and the four on v2026.12.02 from 2.11 to 0.87, against the controls' 0.78 percent over the same days. Those on v2026.11.30-3 went from 1.98 to 1.13 and those on v2026.11.29-3 from 2.18 to 1.56, while the nodes still on earlier releases went from 1.81 to 1.39: the quiet days after the contest were lower for everyone, but by about a quarter, not by more than half. The eight nodes on v2026.12.03, measured on one day, went from 1.54 to 1.32. This is the first time <code>UberSDR Skimmer</code> nodes have reported misattributed callers at the reference skimmers' rate, and the first CWops Tests after the contest agree (<a href="#cwt">below</a>). It rests on two to five days and 20,000 to 60,000 judged spots for each release, and like the fall of November 17&ndash;18 it needs more days to hold before it can be called a fix; the nightly check that records it is described in <a href="#appI-7">&sect;&nbsp;5.7</a>. The ARRL 160-Meter Contest, the first contest on these releases, is in <a href="#s11-7">&sect;&nbsp;1.7</a>, and the difference between North America and Europe in <a href="#s11-8">&sect;&nbsp;1.8</a>.</p>
 
   <h4 id="cwt">The Weekly CWops Tests</h4>
   <p>The <a href="https://cwops.org/cwops-tests/">CWops Tests</a> offer four one-hour sessions every
@@ -636,7 +639,7 @@ th.n{text-align:center}
   World-Wide DX CW, the ratio fell again, to 1.4, but because the controls' share rose, to 1.25 percent,
   while that of the <code>UberSDR Skimmer</code> nodes rose too, to 1.72; at 1900Z on November 25 the two
   were nearly level, 1.64 against 1.55. Three days later the contest opened the gap to 3.2
-  (<a href="#s11-6">&sect;&nbsp;1.6</a>). The first week after the contest, December 2&ndash;3, the first in which most <code>UberSDR Skimmer</code> nodes ran the releases of November 30 and later (<a href="#nov30">&sect;&nbsp;1.3</a>), closed the gap: pooled over its four hours, their caller share was 1.00 percent, 395 of 39,599 judged spots, against 0.96 for the controls, 52 of 5397, a ratio of 1.0. At 1900Z on December 2 the two were level, 0.87 against 0.86, and in both Thursday hours the <code>UberSDR Skimmer</code> nodes were below the controls, 0.74 against 1.01 and 0.86. It is the first week of the series without a gap, and one week.</p>
+  (<a href="#s11-6">&sect;&nbsp;1.6</a>). The first week after the contest, December 2&ndash;3, the first in which most <code>UberSDR Skimmer</code> nodes ran the releases of November 30 and later (<a href="#nov30">&sect;&nbsp;1.3</a>), closed the gap: pooled over its four hours, their caller share was 1.00 percent, 395 of 39,599 judged spots, against 0.96 for the controls, 52 of 5397, a ratio of 1.0. At 1900Z on December 2 the two were level, 0.87 against 0.86, and in both Thursday hours the <code>UberSDR Skimmer</code> nodes were below the controls, 0.74 against 1.01 and 0.86. It is the first week of the series without a gap; one week is a short record.</p>
   <div class="scroll">
     <table id="tab-cwt-history">
       <caption><strong>Table 3.</strong> CWops Test Hours: Off-consensus Spots and Misattributed Callers, October 14 to December 3.</caption>
@@ -876,8 +879,158 @@ th.n{text-align:center}
   3.51 percent.</p>
   <p>Release v2026.11.30-2 was published at 0233Z on November 30, two and a half hours after the
   contest ended. Its one change note describes this defect: in a contest, callers in a runner's
-  pile-up &ldquo;were often spotted as calling CQ.&rdquo; The figures here describe <code>UberSDR Skimmer</code> before that release, several of its nodes running unreleased development builds; whether the release works will
-  show in the CW contests that follow.</p>
+  pile-up &ldquo;were often spotted as calling CQ.&rdquo; The figures here describe <code>UberSDR Skimmer</code> before that release, several of its nodes running unreleased development builds; the next CW contest, the ARRL 160-Meter Contest, shows how it worked (<a href="#s11-7">&sect;&nbsp;1.7</a>).</p>
+
+    <h3 id="s11-7">1.7 · The ARRL 160-Meter Contest: The First Contest on the New Releases</h3>
+  <p>The ARRL 160-Meter Contest ran from 2200Z December 4 to 1600Z December 6, a week after CQ World-Wide
+  DX CW and the first CW contest since the releases of November 30 and later went into the field
+  (<a href="#s11-3">&sect;&nbsp;1.3</a>). On 160 m the RBN carried 858,306 CW spots in those 42 hours, 48 percent more than in the same
+  hours of the 2025 contest, 579,751, and the 37 <code>UberSDR Skimmer</code> nodes sent 30.3 percent of them
+  (<a href="#tab-arrl160">Table 8</a>).</p>
+  <p id="na-controls">The contest needs a reference set of its own. It is a North American contest on a band
+  that Europe hears weakly from North America, so the seven reference skimmers, five of them in Europe,
+  judged only 16,995 spots among them. A second set is used here, chosen by a rule fixed on the 2025 contest
+  before the 2026 figures were examined: the seven North American skimmers, not running <code>UberSDR Skimmer</code> and
+  showing VE3NEA's program in the RBN's node list, that judged the most 160 m spots in that contest. They are
+  <code>WZ7I</code>, <code>N9CO</code>, <code>W8WWV</code>, <code>W1NT-6</code>, <code>KM3T-5</code>,
+  <code>KW7MM-3</code>, and <code>W3LPL</code>; five were on the air in 2026, with 73,207 judged spots. In 2025
+  they ran 0.51 percent misattributed callers against 0.52 for all North American skimmers, so they are
+  typical rather than flattering (<a href="#appR-2">Appendix E.2</a>). <code>KM3T-5</code> is also one of the same-signal pair of
+  <a href="#pairs">&sect;&nbsp;2</a>.</p>
+  <div class="scroll">
+    <table id="tab-arrl160">
+      <caption><strong>Table 8.</strong> The ARRL 160-Meter Contest, 160 m CW: Off-consensus Spots by Group and Release.</caption>
+      <tr><th>Group</th><th class="n">Skimmers</th><th class="n">Judged Spots</th><th class="n">Off-consensus</th>
+        <th class="n">Garbles</th><th class="n">Runners Elsewhere</th><th class="n">Misattributed Callers</th></tr>
+      <tr><td><code>UberSDR Skimmer</code>, releases of November 30 and later</td><td class="n">26</td><td class="n">165,037</td><td class="n">2.76</td><td class="n">0.23</td><td class="n">1.67</td><td class="n">0.72</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;in North America</td><td class="n">17</td><td class="n">136,260</td><td class="n">2.63</td><td class="n">0.21</td><td class="n">1.71</td><td class="n">0.58</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;in Europe</td><td class="n">7</td><td class="n">28,751</td><td class="n">3.37</td><td class="n">0.32</td><td class="n">1.50</td><td class="n">1.38</td></tr>
+      <tr><td><code>UberSDR Skimmer</code>, earlier releases</td><td class="n">13</td><td class="n">58,859</td><td class="n">6.62</td><td class="n">1.02</td><td class="n">2.42</td><td class="n">2.20</td></tr>
+      <tr><td><code>UberSDR Skimmer</code>, all nodes</td><td class="n">37</td><td class="n">250,655</td><td class="n">3.67</td><td class="n">0.47</td><td class="n">1.82</td><td class="n">1.04</td></tr>
+      <tr><td>Other skimmers</td><td class="n">154</td><td class="n">550,215</td><td class="n">3.24</td><td class="n">0.85</td><td class="n">1.58</td><td class="n">0.71</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;in North America</td><td class="n">55</td><td class="n">442,725</td><td class="n">3.14</td><td class="n">0.80</td><td class="n">1.62</td><td class="n">0.63</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;in Europe</td><td class="n">73</td><td class="n">99,563</td><td class="n">3.60</td><td class="n">1.04</td><td class="n">1.45</td><td class="n">0.97</td></tr>
+      <tr><td>Reference skimmers</td><td class="n">5</td><td class="n">16,995</td><td class="n">3.57</td><td class="n">1.28</td><td class="n">1.47</td><td class="n">0.67</td></tr>
+      <tr><td>North American reference set</td><td class="n">5</td><td class="n">73,207</td><td class="n">2.55</td><td class="n">0.64</td><td class="n">1.34</td><td class="n">0.47</td></tr>
+      <tr><td>Other skimmers, 2025</td><td class="n">143</td><td class="n">537,290</td><td class="n">2.75</td><td class="n">0.75</td><td class="n">1.30</td><td class="n">0.59</td></tr>
+      <tr><td>North American reference set, 2025</td><td class="n">7</td><td class="n">102,676</td><td class="n">2.41</td><td class="n">0.69</td><td class="n">1.09</td><td class="n">0.51</td></tr>
+    </table>
+  </div>
+  <p class="note-small">Percent of judged CW spots on 160 m, 2200Z December 4 to 1600Z December 6, 2026, and
+  the same hours of December 5&ndash;7, 2025; beacon frequencies excluded. Each day's spots are judged
+  against that day's consensus and pooled over the contest; mechanisms as in <a href="#tab7">Table 2</a>,
+  unconfirmed calls not shown, so the columns do not add up to the off-consensus rate. The release each node
+  ran is taken from the RBN's node list for each day, so a node that updated during the contest counts under
+  each release it ran: the release rows hold 39 entries for 35 nodes, and two nodes listed as running <code>UberSDR Skimmer</code> but reporting VE3NEA's program, <code>KM3T-3</code> and <code>N2YCH</code>, are in the all-nodes
+  row only. Continent is the RBN node list's. Other skimmers leave out the seven reference skimmers. The North
+  American reference set is defined in the text; <code>KW7MM-3</code> and <code>W3LPL</code> did not spot on
+  160 m in 2026.</p>
+  <p>Taken together, the nodes on the releases of November 30 and later reported misattributed callers on
+  0.72 percent of their judged spots, 1191 of 165,037, against 0.71 for the other skimmers on the band, 3910
+  of 550,215. Their garbles, 0.23 percent, were about a quarter of the other skimmers' 0.85, and their
+  off-consensus rate, 2.76 percent, was below the other skimmers' 3.24; only runners reported on the wrong
+  frequency remained a little higher, 1.67 against 1.58 percent. In North America, the comparison that fits
+  this contest, they reported misattributed callers on 0.58 percent, against 0.63 for the other North
+  American skimmers and 0.47 for the North American reference set, and garbles on 0.21 percent, against 0.80
+  and 0.64. Skimmer by skimmer, their median was 0.60 percent, against 0.53 for the other North American
+  skimmers with at least 500 judged spots, and three of the 16 with that many, <code>N7OR</code> at 2.79 percent,
+  <code>N6TR</code> at 1.76, and <code>WS7I</code> at 1.39, ran above the others' upper quartile, which a
+  quarter of those others do by definition. A week earlier, in CQ World-Wide DX CW, the program's nodes had
+  reported 3.1 times the misattributed callers of VE3NEA's program (<a href="#s11-6">&sect;&nbsp;1.6</a>).</p>
+  <p>The excess that remained came from the nodes still on earlier releases: 2.20 percent misattributed
+  callers and 6.62 percent off-consensus, over 58,859 judged spots, highest on v2026.11.22, at 3.20 percent,
+  run by <code>EA8/DF4UE</code>, <code>EA8BFK</code>, and <code>EI4HQ</code>, and on v2026.11.29-3, at 2.72,
+  run by <code>K3FEF</code> and, until it updated, <code>GM0UDL</code>. Pooled without regard to release, the
+  37 nodes ran 1.04 percent, which is what a measure of the program that ignored releases would report.
+  From 2025 to 2026 the other skimmers' rate rose from 0.59 to 0.71 percent, with 48 percent more spots, while
+  the North American reference set's held, at 0.51 and 0.47.</p>
+  <h3 id="s11-8">1.8 · North America and Europe</h3>
+  <p>The European nodes on the new releases are the exception. In the contest the seven of them reported
+  misattributed callers on 1.38 percent of their judged 160 m spots, 396 of 28,751, against 0.97 for the 73
+  other European skimmers (<a href="#tab-arrl160">Table 8</a>). The contest is not the cause: on the quiet days
+  of November 30 to 2200Z December 4, on all bands, they reported them on 1.03 percent against 0.75, while in
+  North America the nodes on the same releases ran 0.70 against 0.82 (<a href="#tab-fixed-area">Table 9</a>).
+  Each of the seven ran at or above the other European skimmers' upper quartile on those days. Location does
+  not explain it. Five are in Great Britain, and they reported 1.10 percent against 0.72 for the other British
+  skimmers, none of which ran above 0.72; <code>PD2RPS</code>, in the Netherlands, reported 0.86 against 0.66
+  for the other Dutch skimmers. Their garbles were fewer than their neighbors', 0.95 percent against 1.54, as
+  in North America, so what still differs in Europe lies in the callers, not the decoding.</p>
+  <div class="scroll">
+    <table id="tab-fixed-area">
+      <caption><strong>Table 9.</strong> The Releases of November 30 and Later by Area: CW Quiet Days, November 30 to December 4.</caption>
+      <tr><th>Group</th><th class="n">Skimmers</th><th class="n">Judged Spots</th><th class="n">Off-consensus</th>
+        <th class="n">Garbles</th><th class="n">Misattributed Callers</th><th class="n">Median Skimmer</th></tr>
+      <tr><td><code>UberSDR Skimmer</code>, North America</td><td class="n">16</td><td class="n">78,050</td><td class="n">3.20</td><td class="n">1.09</td><td class="n">0.70</td><td class="n">0.74</td></tr>
+      <tr><td>Other skimmers, North America</td><td class="n">78</td><td class="n">403,300</td><td class="n">3.73</td><td class="n">1.60</td><td class="n">0.82</td><td class="n">0.71</td></tr>
+      <tr><td>North American reference set</td><td class="n">7</td><td class="n">61,990</td><td class="n">3.43</td><td class="n">1.68</td><td class="n">0.66</td><td class="n">0.67</td></tr>
+      <tr><td><code>UberSDR Skimmer</code>, Europe</td><td class="n">7</td><td class="n">69,219</td><td class="n">3.71</td><td class="n">0.95</td><td class="n">1.03</td><td class="n">0.99</td></tr>
+      <tr><td>Other skimmers, Europe</td><td class="n">103</td><td class="n">848,560</td><td class="n">3.74</td><td class="n">1.54</td><td class="n">0.75</td><td class="n">0.66</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;<code>UberSDR Skimmer</code>, Great Britain</td><td class="n">5</td><td class="n">46,146</td><td class="n">3.76</td><td class="n">0.94</td><td class="n">1.10</td><td class="n">0.99</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;Other skimmers, Great Britain</td><td class="n">10</td><td class="n">39,806</td><td class="n">3.38</td><td class="n">1.34</td><td class="n">0.72</td><td class="n">0.68</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;<code>PD2RPS</code>, the Netherlands</td><td class="n">1</td><td class="n">21,165</td><td class="n">3.59</td><td class="n">0.93</td><td class="n">0.86</td><td class="n">&hellip;</td></tr>
+      <tr><td class="sub">&nbsp;&nbsp;Other skimmers, the Netherlands</td><td class="n">7</td><td class="n">26,072</td><td class="n">2.95</td><td class="n">1.12</td><td class="n">0.66</td><td class="n">0.62</td></tr>
+    </table>
+  </div>
+  <p class="note-small">Percent of judged CW spots, all bands, beacon frequencies excluded, November 30 to
+  2200Z December 4, 2026; <code>UberSDR Skimmer</code> nodes counted only on days the RBN's node list shows them on
+  v2026.11.30-2 or later. Continent is the RBN node list's; Great Britain and the Netherlands go by callsign
+  prefix. Other skimmers leave out the seven reference skimmers and the <code>UberSDR Skimmer</code> nodes. The median is
+  over skimmers with at least 1000 judged spots (&hellip;: one skimmer). The contest figures are in
+  <a href="#tab-arrl160">Table 8</a>.</p>
+  <p id="eu-text">The spots alone cannot say why, but what the nodes read can. cluster.ubersdr.org keeps, for
+  seven days, the text behind each <code>UberSDR Skimmer</code> spot (<a href="#appF-6">Appendix C.6</a>), and for a sample of the ghost
+  CQs of December 1 to 6 from nodes on the new releases, 1070 from European nodes and 976 from North American ones,
+  it answers in three steps (<a href="#tab-eu-text">Table 10</a>).</p>
+  <p>First, the European ghosts are not a European truth outvoted by the rest of the network, as many of the Asian
+  skimmers' are (<a href="#appG-4">Appendix D.4</a>): in the same cell and slot, the European skimmers not running
+  <code>UberSDR Skimmer</code> gave the frequency to the network's runner in 79 percent of the ghosts on the quiet days and 88 percent on the
+  weekend, and to the spotted call in 14 and 4 percent; in North America the spotted call led locally more often,
+  in 28 and 21 percent. Second, the spotted call was seldom read just after a mangled copy of the runner's: a
+  fragment of the runner's call stood in the five words before it in 1 to 7 percent of the own-CQ ghosts, on both
+  continents. Third, and most often, the text is a CQ by the spotted station itself. About 60 percent of the ghosts
+  in Europe, and 65 to 69 percent in North America, read like &ldquo;CQ DE ON6QS ON6QS&rdquo;, with
+  <code>OT6E</code> holding the cell, or &ldquo;QRL? DE AF4T ? CQ TEST AF4T&rdquo;, with <code>N5JJ</code> holding
+  it, DE standing just before the call in 41 to 64 percent of them. By every sign in the text these are real CQs by
+  a second, usually weaker station within 100 Hz of the runner, which a consensus that allows one holder to a cell
+  and slot counts against the skimmer that reported it.</p>
+  <div class="scroll">
+    <table id="tab-eu-text">
+      <caption><strong>Table 10.</strong> What the Node Read: Ghost CQs on the Releases of November 30 and Later, December 1&ndash;6.</caption>
+      <tr><th></th><th class="n">Europe, Dec 1&ndash;4</th><th class="n">North America, Dec 1&ndash;4</th>
+        <th class="n">Europe, Dec 5&ndash;6</th><th class="n">North America, Dec 5&ndash;6</th></tr>
+      <tr><td>Ghost CQs sampled, with reading text</td><td class="n">463</td><td class="n">462</td><td class="n">607</td><td class="n">514</td></tr>
+      <tr><td>The station's own CQ</td><td class="n">60.5</td><td class="n">64.9</td><td class="n">55.5</td><td class="n">68.7</td></tr>
+      <tr><td>&nbsp;&nbsp;with DE just before the call</td><td class="n">64.2</td><td class="n">54.3</td><td class="n">44.5</td><td class="n">41.1</td></tr>
+      <tr><td>&nbsp;&nbsp;with a fragment of the runner's call before it</td><td class="n">1.4</td><td class="n">2.0</td><td class="n">7.1</td><td class="n">4.8</td></tr>
+      <tr><td>Read beside the runner's call</td><td class="n">8.9</td><td class="n">7.1</td><td class="n">15.0</td><td class="n">10.1</td></tr>
+      <tr><td>Runner's call not read</td><td class="n">13.6</td><td class="n">10.0</td><td class="n">18.6</td><td class="n">10.9</td></tr>
+      <tr><td>CQ read more than a minute before</td><td class="n">9.7</td><td class="n">13.9</td><td class="n">10.4</td><td class="n">9.3</td></tr>
+      <tr><td>Spotted call not in the text</td><td class="n">7.3</td><td class="n">4.1</td><td class="n">0.5</td><td class="n">1.0</td></tr>
+      <tr><td>Local skimmers give the cell to the runner</td><td class="n">79.0</td><td class="n">56.5</td><td class="n">88.1</td><td class="n">64.2</td></tr>
+      <tr><td>Local skimmers give the cell to the spotted call</td><td class="n">13.6</td><td class="n">27.9</td><td class="n">4.4</td><td class="n">21.0</td></tr>
+    </table>
+  </div>
+  <p class="note-small">Percent of the sampled ghost CQs (the first row: counts), from nodes on v2026.11.30-2 or
+  later by the RBN's node list, each matched to the node's cluster.ubersdr.org record of the same call within 90
+  seconds and 0.5 kHz; a random 350 (node, call) pairs of ghost CQs and 200 of correctly attributed CQs from each stratum, fetched on December 7 within the server's
+  seven-day window. Categories as in <a href="#appF-6">Appendix C.6</a>; the two indented rows are percent of the
+  own-CQ ghosts. <em>Local skimmers</em> are those not running <code>UberSDR Skimmer</code> on the node's own continent, in the
+  same band, 0.1 kHz cell, and five-minute slot; the rest of each column had no local skimmer in the cell or no
+  plurality. The correctly attributed CQs sampled the same way, 1019, held the runner's call in their text in 98 to
+  100 percent, on both continents.</p>
+  <p>On the quiet days, then, the European nodes' 1.03 percent divides into about 0.62 percent of judged spots
+  that read as a second station's own CQ and 0.41 that are misattributions in the full sense: read beside the
+  runner, with the runner's call unread, from a CQ read more than a minute before, or with the spotted call absent
+  from the text. In North America the same shares of 0.70 percent come to 0.45 and 0.25. How much of the European excess over the other European skimmers is of each kind cannot be told, because the
+  reading text of the other programs, which would show what they heard and did not report, is not public; and
+  whether reporting a second station's CQ is an error at all depends on whether a spot should name every station
+  calling CQ in a cell or only the one that holds it. The genuine
+  misattributions are the smaller part, an excess of about 0.15 points over the North American nodes, and they are
+  the European residual that the nightly check (<a href="#appI-7">&sect;&nbsp;5.7</a>) follows with the rest. What
+  else differs from node to node, settings and receiving equipment, cannot be separated from the program in spots
+  (<a href="#appG-2">Appendix D.2</a>): <code>G4ZFE</code>, which ran 0.62 percent before it changed to <code>UberSDR Skimmer</code>
+  (<a href="#s11-3">&sect;&nbsp;1.3</a>), ran 1.04 on the new releases, while <code>PD2RPS</code> went from 1.22
+  before its change to 0.86.</p>
 
   <h2 id="pairs">2 · Same Signal, Two Programs</h2>
   <p>The most direct comparison of two programs is two skimmers at one station on one signal. The
@@ -886,12 +1039,12 @@ th.n{text-align:center}
   running VE3NEA's program; and, from 1600Z on November 16, <code>KM3T-6</code>, running
   <code>UberSDR Skimmer</code>, with <code>KM3T-3</code>, running VE3NEA's, the last two reporting the
   same antenna to PSK Reporter. On one signal, a difference in what the two skimmers spot belongs to
-  the programs and their settings, not to the station (<a href="#tab23">Table 8</a>).</p>
+  the programs and their settings, not to the station (<a href="#tab23">Table 11</a>).</p>
 </div>
 
   <div class="scroll">
     <table id="tab23">
-      <caption><strong>Table 8.</strong> Misattributed Callers on the Same Signal, Two Programs at One Station.</caption>
+      <caption><strong>Table 11.</strong> Misattributed Callers on the Same Signal, Two Programs at One Station.</caption>
       <tr><th>Pair and Period</th><th>Skimmer</th><th>Program</th><th class="n">Judged Spots</th>
         <th class="n">Misattributed Callers</th></tr>
       <tr><td rowspan="2">CW, October 18 to November 9</td><td class="call">KM3T-2</td><td><code>UberSDR Skimmer</code></td>
@@ -910,19 +1063,35 @@ th.n{text-align:center}
         <td class="n"><span class="nb" style="min-width:7ch">48,208</span></td><td class="n"><span class="nb" style="min-width:12ch">782 (1.62%)</span></td></tr>
       <tr><td class="call">KM3T-3</td><td>VE3NEA</td>
         <td class="n"><span class="nb" style="min-width:7ch">41,263</span></td><td class="n"><span class="nb" style="min-width:12ch">305 (0.74%)</span></td></tr>
+      <tr><td rowspan="2">CW, December 2 to 2200Z December 4, releases of November 30 and later</td><td class="call">KM3T-6</td><td><code>UberSDR Skimmer</code></td>
+        <td class="n"><span class="nb" style="min-width:7ch">7915</span></td><td class="n"><span class="nb" style="min-width:12ch">49 (0.62%)</span></td></tr>
+      <tr><td class="call">KM3T-3</td><td>VE3NEA</td>
+        <td class="n"><span class="nb" style="min-width:7ch">7208</span></td><td class="n"><span class="nb" style="min-width:12ch">43 (0.60%)</span></td></tr>
+      <tr><td rowspan="2">CW, December 2 to 2200Z December 4, releases of November 30 and later</td><td class="call">KM3T-2</td><td><code>UberSDR Skimmer</code></td>
+        <td class="n"><span class="nb" style="min-width:7ch">7437</span></td><td class="n"><span class="nb" style="min-width:12ch">42 (0.56%)</span></td></tr>
+      <tr><td class="call">KM3T-5</td><td>VE3NEA</td>
+        <td class="n"><span class="nb" style="min-width:7ch">7118</span></td><td class="n"><span class="nb" style="min-width:12ch">43 (0.60%)</span></td></tr>
+      <tr><td rowspan="2">160 m, ARRL 160-Meter Contest</td><td class="call">KM3T-6</td><td><code>UberSDR Skimmer</code></td>
+        <td class="n"><span class="nb" style="min-width:7ch">13,930</span></td><td class="n"><span class="nb" style="min-width:12ch">84 (0.60%)</span></td></tr>
+      <tr><td class="call">KM3T-3</td><td>VE3NEA</td>
+        <td class="n"><span class="nb" style="min-width:7ch">12,847</span></td><td class="n"><span class="nb" style="min-width:12ch">53 (0.41%)</span></td></tr>
+      <tr><td rowspan="2">160 m, ARRL 160-Meter Contest</td><td class="call">KM3T-2</td><td><code>UberSDR Skimmer</code></td>
+        <td class="n"><span class="nb" style="min-width:7ch">15,066</span></td><td class="n"><span class="nb" style="min-width:12ch">81 (0.54%)</span></td></tr>
+      <tr><td class="call">KM3T-5</td><td>VE3NEA</td>
+        <td class="n"><span class="nb" style="min-width:7ch">13,101</span></td><td class="n"><span class="nb" style="min-width:12ch">50 (0.38%)</span></td></tr>
     </table>
   </div>
   <p class="note-small">Percent of judged spots; misattributed callers by the caller test of
   <a href="#tab7">Table 2</a>, CW beacon frequencies excluded. The reference skimmers ran 0.67
-  percent in CW from October 18 to November 9 (3145 of 467,156), 0.69 percent from 1600Z on November 16 to November 18 (246 of 35,514), and 0.81 percent over the quiet days of November 19 to December 4 (1742 of 213,863). Those days leave out CQ World-Wide DX CW and the ARRL 160-Meter Contest, whose pairs are in <a href="#s11-6">&sect;&nbsp;1.6</a>, and include the first days of the releases of November 30 and December 1 (<a href="#nov30">&sect;&nbsp;1.3</a>).</p>
+  percent in CW from October 18 to November 9 (3145 of 467,156), 0.69 percent from 1600Z on November 16 to November 18 (246 of 35,514), and 0.81 percent over the quiet days of November 19 to December 4 (1742 of 213,863). Those days leave out CQ World-Wide DX CW and the ARRL 160-Meter Contest, whose pairs are in <a href="#s11-6">&sect;&nbsp;1.6</a>, and include the first days of the releases of November 30 and December 1 (<a href="#nov30">&sect;&nbsp;1.3</a>). From December 2, when both <code>UberSDR Skimmer</code> nodes at KM3T ran those releases, to 2200Z December 4, the reference skimmers ran 0.79 percent (266 of 33,522); in the ARRL 160-Meter Contest, on 160 m, the North American reference set of <a href="#s11-7">&sect;&nbsp;1.7</a> ran 0.47 percent.</p>
 
 <div class="col">
-  <p>In RTTY the two programs now agree on the same signal. In CW <code>UberSDR Skimmer</code> reports nearly twice as
-  many misattributed callers as VE3NEA's at the same station, while sending only about 5 percent more
+  <p>In RTTY the two programs agree on the same signal, and in CW they now do as well. Until the releases of November 30, <code>UberSDR Skimmer</code> reported nearly twice as many misattributed callers as VE3NEA's at the same station in CW, while sending only about 5 percent more
   CW spots in all from October 18 to November 9, 102,438 against 97,974, or about 15 percent more
   outside the Sweepstakes weekend. Misattributed callers rose by 72 percent for about 5 percent more
   spots, so they are not the price of hearing more. <code>KM3T-5</code>'s CW output fell from November
   10, so the longer comparison stops at November 9. The gap outlasted the release of November 16: over the quiet days of November 19 to December 4, <code>KM3T-6</code> reported 2.2 times <code>KM3T-3</code>'s rate and <code>KM3T-2</code> 1.6 times <code>KM3T-5</code>'s.</p>
+  <p id="pairs-fixed">It closed with the releases of November 30 and later. From December 2, when both <code>UberSDR Skimmer</code> nodes ran them, to 2200Z December 4, <code>KM3T-6</code> reported misattributed callers on 0.62 percent of its judged spots against <code>KM3T-3</code>'s 0.60, and <code>KM3T-2</code> on 0.56 against <code>KM3T-5</code>'s 0.60, with fewer garbles in both pairs, 1.16 against 1.69 percent and 0.93 against 1.83 (<a href="#tab23">Table 11</a>). In the ARRL 160-Meter Contest, on 160 m, the <code>UberSDR Skimmer</code> nodes reported somewhat more misattributed callers, 0.60 against 0.41 percent and 0.54 against 0.38, on 84 and 81 spots against 53 and 50, but far fewer garbles, 0.12 against 0.80 and 0.13 against 0.93, and fewer off-consensus spots in all, 2.66 against 2.91 and 2.58 against 2.69. On the same signal the two programs now make about as many errors, distributed differently: <code>UberSDR Skimmer</code> fewer garbles, VE3NEA's program, on 160 m in the contest, fewer misattributed callers. Three days of quiet bands and one contest are a short record, and the pairs are followed with the rest (<a href="#appI-7">&sect;&nbsp;5.7</a>).</p>
   <p>The pairing is inferred, not documented, and the spots alone cannot establish it. At HF a
   skimmer's signal-to-noise ratios are set by external noise and by its program's way of measuring
   them, not by the receiver: the two skimmers running <code>UberSDR Skimmer</code> agree with each other
@@ -940,9 +1109,7 @@ th.n{text-align:center}
   were never confirmed against 3; SparkGap and OpenSkimmer fell between them. Unconfirmed spots
   measure misread calls, not misattributed callers: as Karl notes, a caller labeled CQ by several
   skimmers confirms itself, so his measure cannot see the misattributions of
-  <a href="#s11">&sect;&nbsp;1</a> (<a href="#appH">&sect;&nbsp;3</a>). The two comparisons measure
-  different errors, and in both <code>UberSDR Skimmer</code>, as configured, makes more of them than
-  VE3NEA's program on the same signal. His covers four contest hours at one station, and its CQ-only
+  <a href="#s11">&sect;&nbsp;1</a> (<a href="#appH">&sect;&nbsp;3</a>). The two comparisons measure different errors, and in both <code>UberSDR Skimmer</code>, as configured then, made more of them than VE3NEA's program on the same signal. His covers four contest hours at one station, and its CQ-only
   scoring favors a skimmer that, like CW Skimmer, leaves many of its spots unlabeled. Two further
   cautions apply (<a href="https://groups.io/g/RBN-OPS/message/9634">RBN-OPS #9634</a>): his baseline was
   VE3NEA's single-receiver CW Skimmer 2.1, which can check calls against a list of known contest calls
@@ -954,9 +1121,7 @@ th.n{text-align:center}
   higher than for other skimmers, a median of 2.21 percent of judged spots from October 10 to
   November 6 against 1.34 for the 185 skimmers not running <code>UberSDR Skimmer</code>, but on the same signal the gap
   largely disappears: <code>KM3T-2</code> busted 1.79 percent of its judged spots against
-  <code>KM3T-5</code>'s 1.46, and <code>KM3T-6</code> 1.52 against <code>KM3T-3</code>'s 2.41, over
-  the periods of <a href="#tab23">Table 8</a>, while misattributed callers stayed about twice as
-  frequent or more. The <code>UberSDR Skimmer</code> nodes' higher bust rate goes with the nodes themselves, their sites and receiving equipment,
+  <code>KM3T-5</code>'s 1.46, and <code>KM3T-6</code> 1.52 against <code>KM3T-3</code>'s 2.41, over the periods of <a href="#tab23">Table 11</a> before the releases of November 30, while misattributed callers stayed about twice as frequent or more. The <code>UberSDR Skimmer</code> nodes' higher bust rate goes with the nodes themselves, their sites and receiving equipment,
   rather than with the program; the misattributed callers follow <code>UberSDR Skimmer</code> onto the same receiver. After release v2026.11.16-3
   (<a href="#s11-3">&sect;&nbsp;1.3</a>), on November 18, the nodes that had installed it busted
   1.59 percent of their judged spots, fewer than the 1.77 percent of nodes running VE3NEA's program,
@@ -975,10 +1140,7 @@ th.n{text-align:center}
   difference from it is therefore not a verdict in itself but a reason to examine carefully where
   reality and the truth lie. That objection bears on busts. It bears much less on misattributed callers: a misattributed
   caller is a callsign decoded correctly, a real station that other skimmers also report, and the
-  error lies in naming it as the station holding the frequency, a defect <code>UberSDR Skimmer</code>'s own changelog acknowledged in CW on October 27 (<a href="#s11-3">&sect;&nbsp;1.3</a>). Busts deserve
-  watching in every program, but it is the misattributed callers, the ghost CQs, that still set
-  <code>UberSDR Skimmer</code> apart and that need continued investigation with test data not inferable from the RBN, to establish
-  the root cause and avoidability of misattributions.</p>
+  error lies in naming it as the station holding the frequency, a defect <code>UberSDR Skimmer</code>'s own changelog acknowledged in CW on October 27 (<a href="#s11-3">&sect;&nbsp;1.3</a>). Busts deserve watching in every program, but it was the misattributed callers, the ghost CQs, that set <code>UberSDR Skimmer</code> apart until the releases of November 30, and that in Europe still do (<a href="#s11-8">&sect;&nbsp;1.8</a>); their root cause, and how far they are avoidable, still need test data that cannot be inferred from the RBN.</p>
 
   <h2 id="appH">3 · What a Confirmed Rate Cannot See</h2>
   <p>Another way to judge a skimmer is its <em>confirmed rate</em>: the share of its spots for which
@@ -988,12 +1150,12 @@ th.n{text-align:center}
   its 6955 spots confirmed, with the unconfirmed remainder sorted into calls unique to the node and
   potential junk, busted calls and callers spotted as CQ among them. I reproduced the method on the
   same archive day, and it matches his report to within a few spots on every line.
-  <a href="#tab21">Table 9</a> sets it beside this document's measure for <code>KM3T-2</code>, his
+  <a href="#tab21">Table 12</a> sets it beside this document's measure for <code>KM3T-2</code>, his
   reference skimmer <code>KM3T-3</code> at the same station, two nearby skimmers running VE3NEA's
   Skimmer Server, and <code>K3FEF</code>, another <code>UberSDR Skimmer</code> node.</p>
   <div class="scroll">
     <table id="tab21">
-      <caption><strong>Table 9.</strong> Confirmed Rate and Misattributed Callers, CW, 2026 November 15.</caption>
+      <caption><strong>Table 12.</strong> Confirmed Rate and Misattributed Callers, CW, 2026 November 15.</caption>
       <tr><th rowspan="2">Skimmer</th><th rowspan="2">Program</th><th colspan="2" class="n">Confirmed Rate</th><th colspan="3" class="n">This Document's Measure</th></tr>
       <tr><th class="n">CQ Spots</th><th class="n">Confirmed</th><th class="n">Off-consensus</th><th class="n">Callers</th><th class="n">Callers<br>Confirmed</th></tr>
       <tr><td><code>KM3T-2</code></td><td><code>UberSDR Skimmer</code></td><td class="n"><span class="nb" style="min-width:6ch">6955</span></td><td class="n"><span class="nb" style="min-width:6ch">98.6%</span></td><td class="n"><span class="nb" style="min-width:6ch">4.24%</span></td><td class="n"><span class="nb" style="min-width:6ch">0.67%</span></td><td class="n"><span class="nb" style="min-width:6ch">39 of 44</span></td></tr>
@@ -1070,7 +1232,7 @@ th.n{text-align:center}
   Busted, which matters for garbles but not for a caller whose call is unlike the runner's. I applied
   that rule to the RBN archive, which carries the same spots as the feed a cluster receives, together
   with two variants: requiring three or five distinct receivers other than the sender, the raised
-  thresholds proposed in its place. <a href="#tab24">Table 10</a> gives the share of spots marked Valid,
+  thresholds proposed in its place. <a href="#tab24">Table 13</a> gives the share of spots marked Valid,
   for the misattributed callers of the samples of <a href="#appF-1">Appendix C.1</a>, the first 10
   hours of the Sweepstakes and November 3 to 6, and, as the filter's cost, for the spots of the running
   stations themselves.</p>
@@ -1078,7 +1240,7 @@ th.n{text-align:center}
 
   <div class="scroll">
     <table id="tab24">
-      <caption><strong>Table 10.</strong> Spots Marked Valid by AR-Cluster's SKIMVALID Rule, CW.</caption>
+      <caption><strong>Table 13.</strong> Spots Marked Valid by AR-Cluster's SKIMVALID Rule, CW.</caption>
       <tr><th>Sample</th><th>Spots</th><th>Skimmers</th><th class="n">Judged Spots</th>
         <th class="n">AR-Cluster Rule</th><th class="n">3 Other Receivers</th><th class="n">5 Other Receivers</th></tr>
       <tr><td rowspan="4">Sweepstakes peak</td><td rowspan="2">Misattributed callers</td><td>Other skimmers</td>
@@ -1169,14 +1331,14 @@ th.n{text-align:center}
   </ol>
   <p>Signal reports are whole decibels, so a steady station can repeat a value on a few successive
   spots by chance, but over eight spots and an hour or more, with propagation changing, chance
-  agreement is rare: among skimmers not running <code>UberSDR Skimmer</code>, 0 to 0.24 percent of long runs were frozen on any day from October 1 to November 18, before new skimmers raised that share (<a href="#appI-6">&sect;&nbsp;5.6</a>). For the history in &sect;&nbsp;5.3 the <code>UberSDR Skimmer</code> nodes are taken as listed by December 4 and applied to every day, since the record of PSK Reporter's software table begins on
+  agreement is rare: among skimmers not running <code>UberSDR Skimmer</code>, 0 to 0.24 percent of long runs were frozen on any day from October 1 to November 18, before new skimmers raised that share (<a href="#appI-6">&sect;&nbsp;5.6</a>). For the history in &sect;&nbsp;5.3 the <code>UberSDR Skimmer</code> nodes are taken as listed by December 6 and applied to every day, since the record of PSK Reporter's software table begins on
   October 14; skimmers added later, some of them running VE3NEA's program, contribute long runs but
   no frozen ones, so the <code>UberSDR Skimmer</code> nodes' rate is if anything understated.</p>
 
   <h3 id="appI-3">5.3 · History</h3>
   <div class="scroll">
     <table id="tab22">
-      <caption><strong>Table 11.</strong> Frozen Signal Reports by Week, CW, October 1 to December 4.</caption>
+      <caption><strong>Table 14.</strong> Frozen Signal Reports by Week, CW, October 1 to December 6.</caption>
       <tr><th>Days</th><th class="n">UberSDR Skimmer: Frozen Runs</th><th class="n">UberSDR Skimmer Rate</th>
         <th class="n">Others: Frozen Runs</th><th class="n">Others' Rate</th></tr>
       <tr><td>Oct 1&ndash;2</td><td class="n"><span class="nb" style="min-width:12ch">0 of 322</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">1 of 1864</span></td><td class="n"><span class="nb" style="min-width:5ch">0.05%</span></td></tr>
@@ -1189,7 +1351,7 @@ th.n{text-align:center}
       <tr><td>Nov 13&ndash;19</td><td class="n"><span class="nb" style="min-width:12ch">417 of 10,416</span></td><td class="n"><span class="nb" style="min-width:5ch">4.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">5 of 19,895</span></td><td class="n"><span class="nb" style="min-width:5ch">0.03%</span></td></tr>
       <tr><td>Nov 20&ndash;26</td><td class="n"><span class="nb" style="min-width:12ch">30 of 11,670</span></td><td class="n"><span class="nb" style="min-width:5ch">0.26%</span></td><td class="n"><span class="nb" style="min-width:12ch">334 of 28,434</span></td><td class="n"><span class="nb" style="min-width:5ch">1.17%</span></td></tr>
       <tr><td>Nov 27&ndash;Dec 3</td><td class="n"><span class="nb" style="min-width:12ch">4 of 90,658</span></td><td class="n"><span class="nb" style="min-width:5ch">0.00%</span></td><td class="n"><span class="nb" style="min-width:12ch">510 of 234,703</span></td><td class="n"><span class="nb" style="min-width:5ch">0.22%</span></td></tr>
-      <tr><td>Dec 4</td><td class="n"><span class="nb" style="min-width:12ch">4 of 1811</span></td><td class="n"><span class="nb" style="min-width:5ch">0.22%</span></td><td class="n"><span class="nb" style="min-width:12ch">1 of 2270</span></td><td class="n"><span class="nb" style="min-width:5ch">0.04%</span></td></tr>
+      <tr><td>Dec 4&ndash;6</td><td class="n"><span class="nb" style="min-width:12ch">19 of 9868</span></td><td class="n"><span class="nb" style="min-width:5ch">0.19%</span></td><td class="n"><span class="nb" style="min-width:12ch">9 of 18,838</span></td><td class="n"><span class="nb" style="min-width:5ch">0.05%</span></td></tr>
     </table>
   </div>
   <p class="note-small">Long runs of eight or more spots (5.2); weeks run Friday to Thursday, with
@@ -1223,7 +1385,7 @@ th.n{text-align:center}
   release each ran at the time. November 18 is clearer: the nodes that the node list of November 19
   shows on v2026.11.16-3 or later froze 1 of 744 long runs, 0.13 percent, inside the 0 to 0.24
   percent of other skimmers, while those still on earlier releases froze 39 of 449, 8.7 percent.
-  The release fixed the defect. From November 21 the <code>UberSDR Skimmer</code> nodes' frozen share stayed below 0.5 percent on every day, and from November 28 to December 3 it was nil: 1 frozen run in the 86,081 long runs of CQ World-Wide DX CW, and none in the four days after. On December 4 there were 4 among 1811, from <code>K3GMQ</code>, <code>N2EPE</code>, and <code>K5TR</code>, three of them on beacons and all at a signal report of 2 dB, still below the threshold (<a href="#appI-7">&sect;&nbsp;5.7</a>).</p>
+  The release fixed the defect. From November 21 the <code>UberSDR Skimmer</code> nodes' frozen share stayed below 0.5 percent on every day, and from November 28 to December 3 it was nil: 1 frozen run in the 86,081 long runs of CQ World-Wide DX CW, and none in the four days after. On December 4 there were 4 among 1811, from <code>K3GMQ</code>, <code>N2EPE</code>, and <code>K5TR</code>, three of them on beacons and all at a signal report of 2 dB, still below the threshold; on December 5, the first full day of the ARRL 160-Meter Contest, 6 among 4690, from five nodes on four releases; and on December 6, 9 among 3367 (<a href="#appI-7">&sect;&nbsp;5.7</a>).</p>
 
   <h3 id="appI-6">5.6 · A Fingerprint for the Program</h3>
   <p>Because other skimmers almost never freeze a run, a skimmer that does is very likely running
@@ -1241,19 +1403,21 @@ th.n{text-align:center}
   day. Each run records the day's frozen share for the <code>UberSDR Skimmer</code> nodes and for other skimmers, lists every
   <code>UberSDR Skimmer</code> node with a frozen run alongside the release the node list shows for it, and names those
   with ten or more long runs and none frozen. It declares the defect fixed when the <code>UberSDR Skimmer</code> nodes' share
-  falls to 0.5 percent or less, about twice the highest daily share among other skimmers.</p>
-  <p class="note-small">Status as of the December 4 archive: fixed. The <code>UberSDR Skimmer</code> nodes' share has been below the threshold on every day since November 21: nil from November 28 to December 3, with no frozen run among 3645 long runs from November 30 to December 3, and 0.22 percent on December 4. The other skimmers' share has been above the threshold on some days since November 19, for the reasons in <a href="#appI-6">&sect;&nbsp;5.6</a>, so the threshold no longer sits at twice their level.</p>
+  falls to 0.5 percent or less, about twice the highest daily share among other skimmers. The nightly RTTY checks also report the RTTY reference set of <a href="#appR-3">Appendix E.3</a> beside the reference skimmers (<a href="#appR-4">Appendix E.4</a>).</p>
+  <p class="note-small">Status as of the December 6 update: fixed. The <code>UberSDR Skimmer</code> nodes' share has been below the threshold on every day since November 21: nil from November 28 to December 3, with no frozen run among 3645 long runs from November 30 to December 3, and 0.22, 0.13, and 0.27 percent on December 4, 5, and 6. The other skimmers' share has been above the threshold on some days since November 19, for the reasons in <a href="#appI-6">&sect;&nbsp;5.6</a>, so the threshold no longer sits at twice their level.</p>
 
   <h2 id="reproduce">6 · Reproducing This</h2>
   <p>Every figure comes from public sources:</p>
   <ul>
-    <li>the RBN daily archives, read directly: the CW days from September 12 to December 4 (Sweepstakes from 2100Z November 7 to 0300Z November 9), CQ WW RTTY on September 26&ndash;27 and
+    <li>the RBN daily archives, read directly: the CW days from September 12 to December 6 (Sweepstakes from 2100Z November 7 to 0300Z November 9), CQ WW RTTY on September 26&ndash;27 and
     Makrothen on October 10&ndash;11 for <a href="#fig6">Figure 1</a>, and WAE DX RTTY on November
-    14&ndash;15 for <a href="#tab23">Table 8</a> and <a href="#appI-4">&sect;&nbsp;5.4</a>;</li>
-    <li>PSK Reporter's software table and the RBN's detailed node list, as of November 9, 11, 12, 16, 17, and 18 and every saved copy from then to December 5, for which skimmers run <code>UberSDR Skimmer</code> and which release each ran
+    14&ndash;15 for <a href="#tab23">Table 11</a> and <a href="#appI-4">&sect;&nbsp;5.4</a>;</li>
+    <li>PSK Reporter's software table and the RBN's detailed node list, as of November 9, 11, 12, 16, 17, and 18 and every saved copy from then to December 7, for which skimmers run <code>UberSDR Skimmer</code> and which release each ran
     (<a href="#appG">Appendix D</a>, <a href="#s11-3">&sect;&nbsp;1.3</a>);</li>
     <li><code>UberSDR Skimmer</code>'s public mirror and changelog, for the releases in
-    <a href="#s11-3">&sect;&nbsp;1.3</a>, and the OpenSkimmer and SparkGap source code, for
+    <a href="#s11-3">&sect;&nbsp;1.3</a>, and the OpenSkimmer and SparkGap source code and documentation, with SparkGap's changelog and pull request 116,
+    read again on December 6, and RBN-OPS (its feed of recent messages), the RBN's Aggregator page, issue 7 on
+    <code>UberSDR Skimmer</code>'s public mirror, and the RBN's detailed node list from December 2 to 7, for
     <a href="#appG-3">Appendix D.3</a>;</li>
     <li>for the CWops Test hours in <a href="#cwt">&sect;&nbsp;1.3</a>: the
     <a href="https://cwops.org/cwops-tests/">CWops schedule</a>, RBN archives of October 14 to
@@ -1265,8 +1429,9 @@ th.n{text-align:center}
     skimmer's continent;</li>
     <li>for <a href="#s11-6">&sect;&nbsp;1.6</a>: the RBN archives of CQ WW CW 2024 (November
     23&ndash;24), 2025 (November 29&ndash;30), and 2026 (November 28&ndash;29) and of November 19, 20, and
-    23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from
-    November 9 to 30;</li>
+    23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from November 9 to 30;</li>
+    <li>for <a href="#eu-text">&sect;&nbsp;1.8</a>: cluster.ubersdr.org's records of the sampled ghost and correctly attributed CQs of December 1 to 6, fetched on December 7 within its seven-day window;</li>    <li>for <a href="#appR">Appendix E</a>: the RBN archives of CQ WW RTTY 2025 (September 27&ndash;28) and 2026 (September 26&ndash;27), Makrothen (October 10&ndash;11), JARL WW RTTY (October 17&ndash;18), WAE DX RTTY (November 14&ndash;15), and the quiet days of October 12 to December 6, and every saved copy of the RBN's detailed node list;</li>
+    <li>for <a href="#s11-7">&sect;&nbsp;1.7</a> and <a href="#s11-8">&sect;&nbsp;1.8</a>: the RBN archives of December 4 to 6, 2026, and December 5 to 7, 2025, for the ARRL 160-Meter Contest, of November 30 to December 4, 2026, for the quiet days, and the RBN's detailed node list for each day, for release and continent;</li>
     <li>for <a href="#appF-6">Appendix C.6</a>: cluster.ubersdr.org's records of the sampled spots, fetched on
     November 30 and December 1 within its seven-day window, and the RBN archives of November 25 to 29; for <code>VE3EID</code>, the
     cluster's records of that call, fetched on December 3, and the RBN archives of November 28 and 29; and for the contest as a whole, every record cluster.ubersdr.org held of 2190 calls of the contest, fetched on December 3 before the contest left its window, about 3.3 million records;</li>
@@ -1280,7 +1445,7 @@ th.n{text-align:center}
     <a href="https://arcluster.org/user-guide/skimvalid-examples.html">"Inside SKIMVALID"</a>, RBN-OPS
     #9581 and #9597, and the RBN archives of November 2 to 8;</li>
     <li>for <a href="#appI">&sect;&nbsp;5</a>: Karel OK1CF's post
-    to the Topband reflector of November 15, issue 5 on <code>UberSDR Skimmer</code>'s public mirror, and the RBN archives from October 1 to December 4.</li>
+    to the Topband reflector of November 15, issue 5 on <code>UberSDR Skimmer</code>'s public mirror, and the RBN archives from October 1 to December 6.</li>
   </ul>
   <p>The Python scripts that reproduce every result in this document are available on request;
   contact information is in the footer.</p>
@@ -1343,11 +1508,11 @@ th.n{text-align:center}
   it, weighting every day by its count of judged spots, because a rate derived
   from 300 spots is considerably less reliable than one derived from 11,000.
   There is no single date of transition; four skimmers show clear transitions,
-  in two pairs (<a href="#tab10">Table 12</a> and <a href="#fig9">Figure 3</a>):</p>
+  in two pairs (<a href="#tab10">Table 15</a> and <a href="#fig9">Figure 3</a>):</p>
 
   <div class="scroll">
     <table id="tab10">
-      <caption><strong>Table 12.</strong> Per-skimmer Transition Dates, CW.</caption>
+      <caption><strong>Table 15.</strong> Per-skimmer Transition Dates, CW.</caption>
       <tr><th>Skimmer</th><th>Operator</th><th>Transition</th><th class="n">Before<br><span class="unit">(pp)</span></th>
         <th class="n">After<br><span class="unit">(pp)</span></th><th class="n">Standardized<br>Separation Statistic</th><th>Daily Ranges</th></tr>
       <tr><td class="call">KC2DAC</td><td>…</td>
@@ -1455,7 +1620,7 @@ th.n{text-align:center}
   <h2 id="appE">Appendix B · The CW Record: No Comparable Break</h2>
   <p>The measurement of <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#appD">Makrothen Appendix C</a>, applied to three benchmark CW contests,
   ARRL DX CW (third full weekend of February), CQ WPX CW (last full weekend of May), and CQ WW CW
-  (last full weekend of November), gives the comparison the RTTY record needs (<a href="#tab13">Table 13</a> and
+  (last full weekend of November), gives the comparison the RTTY record needs (<a href="#tab13">Table 16</a> and
   <a href="#fig12">Figure 4</a>). The archive reaches back to 2009 for CW, but through 2010 there
   were too few skimmers and too little could be judged, so the series starts in 2011; by then
   there were 75 to 96 CW skimmers in each contest, and there are some 240 now.</p>
@@ -1502,7 +1667,7 @@ th.n{text-align:center}
   (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#appD">Makrothen Appendix C</a>).</p>
   <div class="scroll fit">
     <table class="fit" id="tab13">
-      <caption><strong>Table 13.</strong> CW Off-consensus Rate and Caller Share by Year, Benchmark Contests.</caption>
+      <caption><strong>Table 16.</strong> CW Off-consensus Rate and Caller Share by Year, Benchmark Contests.</caption>
       <tr><th rowspan="2">Year</th><th colspan="2" class="n">ARRL DX CW</th><th colspan="2" class="n">CQ WPX CW</th><th colspan="2" class="n">CQ WW CW</th></tr>
       <tr><th class="n">Median<br>Skimmer</th><th class="n">Caller</th><th class="n">Median<br>Skimmer</th><th class="n">Caller</th><th class="n">Median<br>Skimmer</th><th class="n">Caller</th></tr>
       <tr><td>2011</td><td class="n"><span class="nb" style="min-width:4ch">5.7</span></td><td class="n"><span class="nb" style="min-width:4ch">1.63</span></td><td class="n"><span class="nb" style="min-width:4ch">9.1</span></td><td class="n"><span class="nb" style="min-width:4ch">2.26</span></td><td class="n"><span class="nb" style="min-width:4ch">4.1</span></td><td class="n"><span class="nb" style="min-width:4ch">0.91</span></td></tr>
@@ -1538,7 +1703,7 @@ th.n{text-align:center}
     1.15 million CW spots were a sixth to a tenth of the 6.4 to 12.8 million of the benchmark
     contests of 2022 to 2026, with fewer skimmers behind each decided cell (a median of 9, against
     13 to 16), so its point does not compare like for like with the others. Hover a point for its
-    value; <a href="#tab13">Table 13</a> gives the figures.</figcaption>
+    value; <a href="#tab13">Table 16</a> gives the figures.</figcaption>
   </figure>
 
   <h2 id="appF">Appendix C · Misattributed Callers on a Busy CW Band</h2>
@@ -1559,7 +1724,7 @@ th.n{text-align:center}
   five-minute slot on one 100 Hz frequency. For a loud runner, one backed by 30 to 79 skimmers,
   at least one skimmer not running <code>UberSDR Skimmer</code> reported a misattributed caller in 12.5 to 12.9 percent
   of its slots during the Sweepstakes peak, against 6.5 to 7.0 percent on the quiet days
-  (<a href="#tab14">Table 14</a>). With 12 slots an hour, that is about 1.5 slots an hour of
+  (<a href="#tab14">Table 17</a>). With 12 slots an hour, that is about 1.5 slots an hour of
   running at the peak, against about 0.8 on the quiet days. The share stops rising once about
   20 skimmers back the runner, because the caller rate per spot falls as the runner gets louder,
   from 1.66 percent to 0.24: the extra skimmers mostly report the runner itself, and the
@@ -1571,7 +1736,7 @@ th.n{text-align:center}
   quiet-day share.</p>
   <div class="scroll">
     <table id="tab14">
-      <caption><strong>Table 14.</strong> Five-Minute Slots with at Least One Misattributed Caller, by Runner Loudness, CW.</caption>
+      <caption><strong>Table 17.</strong> Five-Minute Slots with at Least One Misattributed Caller, by Runner Loudness, CW.</caption>
       <tr><th rowspan="2">Skimmers Backing<br>the Runner</th><th colspan="4" class="n">Sweepstakes, First 10 Hours</th><th colspan="3" class="n">Quiet Days, November 3&ndash;6</th></tr>
       <tr><th class="n">Slots</th><th class="n">Other Skimmers</th><th class="n">Caller Rate<br>per Spot</th><th class="n">UberSDR Skimmer<br>Nodes</th>
         <th class="n">Slots</th><th class="n">Other Skimmers</th><th class="n">UberSDR Skimmer<br>Nodes</th></tr>
@@ -1595,12 +1760,12 @@ th.n{text-align:center}
   callers, each a callsign at one 100 Hz frequency, and keeping only North American skimmers,
   roughly what a filtered North American cluster feed passes, the median window during the
   Sweepstakes peak held 15 to 21 misattributed callers from skimmers not running <code>UberSDR Skimmer</code> for every
-  100 runners on 40, 20, and 15 m (<a href="#tab15">Table 15</a>): 18 among 106 runners on 40 m,
+  100 runners on 40, 20, and 15 m (<a href="#tab15">Table 18</a>): 18 among 106 runners on 40 m,
   20 among 118 on 20 m, and 16 among 118 on 15 m. On the quiet days the same bandmap showed none
   or one. The <code>UberSDR Skimmer</code> nodes added another 13 to 17 on each of those three bands at the peak.</p>
   <div class="scroll">
     <table id="tab15">
-      <caption><strong>Table 15.</strong> Misattributed Callers on a 10-Minute Bandmap, North American Skimmers, CW.</caption>
+      <caption><strong>Table 18.</strong> Misattributed Callers on a 10-Minute Bandmap, North American Skimmers, CW.</caption>
       <tr><th rowspan="2">Band</th><th colspan="4" class="n">Sweepstakes, First 10 Hours</th><th colspan="3" class="n">Quiet Days, November 3&ndash;6</th></tr>
       <tr><th class="n">Runners</th><th class="n">Callers,<br>Other Skimmers</th><th class="n">Callers, UberSDR<br>Skimmer Nodes</th><th class="n">Other per<br>100 Runners</th>
         <th class="n">Runners</th><th class="n">Callers,<br>Other Skimmers</th><th class="n">Other per<br>100 Runners</th></tr>
@@ -1714,7 +1879,7 @@ th.n{text-align:center}
   within 10 minutes, so one such event is not enough. Its guard
   against a garbled runner's call, which would block the case outright, is off by default.</p>
   <p>If this case is common, a skimmer should misattribute callers mostly when it is not copying the
-  runner. <a href="#tab16">Table 16</a> tests that with each skimmer's own spots: for every
+  runner. <a href="#tab16">Table 19</a> tests that with each skimmer's own spots: for every
   misattributed caller in the samples of <a href="#appF-1">C.1</a>, it asks whether the same
   skimmer had itself spotted the runner, within 300 Hz, in the 10 minutes before, only in the 10
   minutes after, or in neither. VE3NEA's Skimmer Server spots a station at most once in 10 minutes,
@@ -1722,7 +1887,7 @@ th.n{text-align:center}
   span; no spot of the runner there means the skimmer was not copying the runner's call.</p>
   <div class="scroll">
     <table id="tab16">
-      <caption><strong>Table 16.</strong> Misattributed Callers by Whether the Same Skimmer Had Spotted the Runner, CW.</caption>
+      <caption><strong>Table 19.</strong> Misattributed Callers by Whether the Same Skimmer Had Spotted the Runner, CW.</caption>
       <tr><th rowspan="2">Skimmers and Sample</th><th rowspan="2" class="n">Misattributed<br>Callers</th><th colspan="3" class="n">Runner Spotted by the Same Skimmer</th></tr>
       <tr><th class="n">Before</th><th class="n">Only After</th><th class="n">Neither</th></tr>
       <tr><td>Other skimmers, Sweepstakes peak</td><td class="n"><span class="nb" style="min-width:6ch">5854</span></td><td class="n"><span class="nb" style="min-width:6ch">37.7%</span></td><td class="n"><span class="nb" style="min-width:6ch">21.9%</span></td><td class="n"><span class="nb" style="min-width:6ch">40.4%</span></td></tr>
@@ -1801,7 +1966,7 @@ th.n{text-align:center}
   and it can be measured. If another station's signal in the channel copying the runner is what puts a caller's call
   behind a stray CQ (<a href="#appF-3">C.3</a>), misattributed callers should rise when another
   station stays on the runner's frequency. A misattributed caller appears in the runner's cell
-  once and is gone; a competing station stays. <a href="#tab17">Table 17</a> therefore counts as a
+  once and is gone; a competing station stays. <a href="#tab17">Table 20</a> therefore counts as a
   competitor a station other than the runner, and not a garble of its call, that was spotted in the
   runner's 100 Hz cell or an adjacent one in both the current five-minute slot and the one before,
   by at least two skimmers other than the one being judged, and compares the competitor's median
@@ -1809,7 +1974,7 @@ th.n{text-align:center}
   first 10 hours of the Sweepstakes and the quiet days of November 3 to 6.</p>
   <div class="scroll">
     <table id="tab17">
-      <caption><strong>Table 17.</strong> Misattributed Callers by Persistent Competing Station, CW.</caption>
+      <caption><strong>Table 20.</strong> Misattributed Callers by Persistent Competing Station, CW.</caption>
       <tr><th rowspan="2">Persistent Competitor</th><th colspan="2" class="n">Other Skimmers</th><th colspan="2" class="n">UberSDR Skimmer<br>Nodes</th></tr>
       <tr><th class="n">Sweepstakes,<br>First 10 Hours</th><th class="n">Quiet Days</th><th class="n">Sweepstakes,<br>First 10 Hours</th><th class="n">Quiet Days</th></tr>
       <tr><td>None</td><td class="n"><span class="nb" style="min-width:6ch">0.77%</span></td><td class="n"><span class="nb" style="min-width:6ch">0.78%</span></td><td class="n"><span class="nb" style="min-width:6ch">3.15%</span></td><td class="n"><span class="nb" style="min-width:6ch">1.80%</span></td></tr>
@@ -1878,10 +2043,10 @@ th.n{text-align:center}
   and call from the quiet weekdays of November 25 to 27 and 1000 from CQ World-Wide DX CW, fetched one at a
   time, I read the text each node gave as the basis of its CQ and counted the skimmers running VE3NEA's
   program that spotted the same call within 10 minutes and 0.1 kHz, one of that program's re-spot cycles
-  (<a href="#tab-ghost-reasons">Table 18</a>).</p>
+  (<a href="#tab-ghost-reasons">Table 21</a>).</p>
   <div class="scroll">
     <table id="tab-ghost-reasons">
-      <caption><strong>Table 18.</strong> What <code>UberSDR Skimmer</code> Read When It Misattributed a Caller, November 25&ndash;29.</caption>
+      <caption><strong>Table 21.</strong> What <code>UberSDR Skimmer</code> Read When It Misattributed a Caller, November 25&ndash;29.</caption>
       <tr><th rowspan="2">The Text That Made It a CQ</th><th colspan="3" class="n">Quiet Weekdays, November 25&ndash;27</th>
         <th colspan="3" class="n">CQ World-Wide DX CW</th></tr>
       <tr><th class="n">Share</th><th class="n">VE3NEA &ge;1</th><th class="n">VE3NEA &ge;3</th>
@@ -1935,7 +2100,7 @@ th.n{text-align:center}
   moment, not a held frequency: 83 percent were a single record that the node never repeated, while a correctly
   attributed CQ ran a median of 3 records over 20 minutes, and 45 percent lasted half an hour or more. Fourth, the
   runner was seldom unknown. In 275 sampled contest cases whose text did not hold the runner's call, the row
-  &ldquo;the runner's call not read&rdquo; of <a href="#tab-ghost-reasons">Table 18</a>, the node had itself recorded
+  &ldquo;the runner's call not read&rdquo; of <a href="#tab-ghost-reasons">Table 21</a>, the node had itself recorded
   the runner calling CQ or signing DE within 0.5 kHz and 10 minutes in 215 (78 percent), and had no record of it in
   53 (19 percent): most of that row is not a runner unheard but a runner the node already held and did not use. The
   correctly attributed CQs are limited to the calls fetched, so the contrasts are indicative, not exact.</p>
@@ -2010,10 +2175,10 @@ th.n{text-align:center}
   (<a href="https://www.dxatlas.com/CwSkimmer/Files/CwSkimmer.pdf">CW Skimmer manual</a>), and a
   <em>spot filter</em> that sends either all spots or CQ spots only. How many clean decodes a callsign
     needs before it is spotted depends on the level and on
-  whether the call is on the operator's watch list or in Skimmer Server's pattern file of known callsign patterns (<a href="#tab18">Table 19</a>): at Normal, a call the pattern file does not
+  whether the call is on the operator's watch list or in Skimmer Server's pattern file of known callsign patterns (<a href="#tab18">Table 22</a>): at Normal, a call the pattern file does not
   know must be decoded five times, at Minimal twice, and at Aggressive it is never spotted. Joining the list of
   November 9 to the same CW rates (206 of the 237 skimmers appear on it) shows neither setting
-  separating the callers (<a href="#tab19">Tables 20</a> and <a href="#tab20">21</a>). The filter
+  separating the callers (<a href="#tab19">Tables 23</a> and <a href="#tab20">24</a>). The filter
   makes no difference in any category; skimmers set to send CQ spots only report callers at
   nearly the same rate as the rest, 0.63 against 0.73 percent. A caller misattributed as a runner
   is still sent as a CQ spot and passes the filter, consistent with the defect lying in the
@@ -2025,13 +2190,13 @@ th.n{text-align:center}
   the 168 at Normal, mostly garbles, 1.77 against 1.21 percent (Mann&ndash;Whitney p of
   1 &times; 10<sup>&minus;6</sup>), while their callers differ only marginally (p of 0.04, above
   the 0.01 that testing five mechanisms at once requires). The three at Aggressive, which rejects
-  more callsigns, have the fewest garbles, 0.38 percent. Both fit <a href="#tab18">Table 19</a>: a misdecode that no
+  more callsigns, have the fewest garbles, 0.38 percent. Both fit <a href="#tab18">Table 22</a>: a misdecode that no
   known pattern matches needs two clean decodes at Minimal rather than five, and is never
   spotted at Aggressive. Whether the Minimal level itself admits
   the garbles, or something else those 16 stations share, the spots cannot say.</p>
   <div class="scroll">
     <table id="tab18">
-      <caption><strong>Table 19.</strong> Clean Decodes a Callsign Needs before Skimmer Server Spots It, by Validation Level.</caption>
+      <caption><strong>Table 22.</strong> Clean Decodes a Callsign Needs before Skimmer Server Spots It, by Validation Level.</caption>
       <tr><th>Callsign</th><th class="n">Minimal</th><th class="n">Normal</th><th class="n">Aggressive</th><th class="n">Paranoid</th></tr>
       <tr><td>On the watch list</td><td class="n"><span class="nb" style="min-width:5ch">1</span></td><td class="n"><span class="nb" style="min-width:5ch">1</span></td><td class="n"><span class="nb" style="min-width:5ch">2</span></td><td class="n"><span class="nb" style="min-width:5ch">2</span></td></tr>
       <tr><td>In the pattern file, marked + (common)</td><td class="n"><span class="nb" style="min-width:5ch">2</span></td><td class="n"><span class="nb" style="min-width:5ch">2</span></td><td class="n"><span class="nb" style="min-width:5ch">4</span></td><td class="n"><span class="nb" style="min-width:5ch">never</span></td></tr>
@@ -2049,7 +2214,7 @@ th.n{text-align:center}
   has no default. Decodes are counted in Skimmer Server's 256-character sample buffer.</p>
   <div class="scroll">
     <table id="tab19">
-      <caption><strong>Table 20.</strong> CW Off-consensus Spots by Mechanism and Spot Filter, November 1&ndash;7.</caption>
+      <caption><strong>Table 23.</strong> CW Off-consensus Spots by Mechanism and Spot Filter, November 1&ndash;7.</caption>
       <tr><th>Spot Filter</th><th class="n">Skimmers</th><th class="n">Garble</th><th class="n">Runner Elsewhere</th>
         <th class="n">Caller</th><th class="n">Unconfirmed</th><th class="n">Off-consensus</th></tr>
       <tr><td>ALL spots</td><td class="n"><span class="nb" style="min-width:3ch">146</span></td><td class="n"><span class="nb" style="min-width:4ch">1.32</span></td><td class="n"><span class="nb" style="min-width:4ch">1.25</span></td><td class="n"><span class="nb" style="min-width:4ch">0.73</span></td><td class="n"><span class="nb" style="min-width:4ch">0.16</span></td><td class="n"><span class="nb" style="min-width:4ch">3.43</span></td></tr>
@@ -2067,7 +2232,7 @@ th.n{text-align:center}
   snapshot, so a skimmer that changed them during the week would be misfiled.</p>
   <div class="scroll">
     <table id="tab20">
-      <caption><strong>Table 21.</strong> CW Off-consensus Spots by Mechanism and Validation Level, November 1&ndash;7, <code>UberSDR Skimmer</code> Nodes Excluded.</caption>
+      <caption><strong>Table 24.</strong> CW Off-consensus Spots by Mechanism and Validation Level, November 1&ndash;7, <code>UberSDR Skimmer</code> Nodes Excluded.</caption>
       <tr><th>Validation Level</th><th class="n">Skimmers</th><th class="n">Garble</th><th class="n">Runner Elsewhere</th>
         <th class="n">Caller</th><th class="n">Unconfirmed</th><th class="n">Off-consensus</th></tr>
       <tr><td>Normal</td><td class="n"><span class="nb" style="min-width:3ch">168</span></td><td class="n"><span class="nb" style="min-width:4ch">1.21</span></td><td class="n"><span class="nb" style="min-width:4ch">1.20</span></td><td class="n"><span class="nb" style="min-width:4ch">0.68</span></td><td class="n"><span class="nb" style="min-width:4ch">0.14</span></td><td class="n"><span class="nb" style="min-width:4ch">3.34</span></td></tr>
@@ -2075,7 +2240,7 @@ th.n{text-align:center}
       <tr><td>Aggressive</td><td class="n"><span class="nb" style="min-width:3ch">3</span></td><td class="n"><span class="nb" style="min-width:4ch">0.38</span></td><td class="n"><span class="nb" style="min-width:4ch">1.28</span></td><td class="n"><span class="nb" style="min-width:4ch">0.45</span></td><td class="n"><span class="nb" style="min-width:4ch">0.02</span></td><td class="n"><span class="nb" style="min-width:4ch">2.11</span></td></tr>
     </table>
   </div>
-  <p class="note-small">As <a href="#tab19">Table 20</a>, without the <code>UberSDR Skimmer</code>
+  <p class="note-small">As <a href="#tab19">Table 23</a>, without the <code>UberSDR Skimmer</code>
   nodes, all of which report the Normal level. Two-sided Mann&ndash;Whitney p, Minimal
   against Normal: off-consensus 7 &times; 10<sup>&minus;5</sup>, garble 1 &times; 10<sup>&minus;6</sup>,
   runner elsewhere 0.03, caller 0.04, unconfirmed 0.0002. The three at Aggressive are too few to
@@ -2095,10 +2260,11 @@ th.n{text-align:center}
   (<a href="https://groups.io/g/RBN-OPS/message/9696">RBN-OPS #9696</a>). What else the Aggregator checks
   is not published. Programs that report to the RBN directly, as <code>UberSDR Skimmer</code> and SparkGap
   do, name themselves and all report Aggregator 6.7, which is likewise their own claim. It follows that a program
-  other than VE3NEA's that reaches the RBN through the Aggregator is accepted only by presenting itself as
+  other than VE3NEA's that reaches the RBN through the released Aggregator, version 6, is accepted only by presenting itself as
   VE3NEA's, and is listed as <code>v.1.6.0.145</code> whatever it runs; only a program that reports directly,
-  through the RBN's own reporting library as SparkGap's feeder does or through a reporter of its own as
-  <code>UberSDR Skimmer</code> does, appears under its own name (<em>added 2026 December 5</em>). The version string records how a
+  through a feeder of its own as SparkGap and
+  <code>UberSDR Skimmer</code> do (<a href="#direct-upload">Appendix D.3</a>), appears under its own name (<em>added 2026 December 5</em>). Aggregator 7, in beta since December 2, is to
+  change that (<a href="#aggregator7">Appendix D.3</a>). The version string records how a
   skimmer is connected as much as what it runs. Three nodes on the roster have changed between the two names since
   November 9: <code>WT8P</code>, <code>N2YCH</code>, and <code>VK2RH</code>, which was listed as <code>UberSDR Skimmer</code>
   v2026.12.03 for six hours on December 4 and as <code>v.1.6.0.145</code> before and after, with an Aggregator 6.5
@@ -2109,7 +2275,7 @@ th.n{text-align:center}
   one call on one band in one five-minute slot, skimmers running VE3NEA's program report the same speed:
   of the 210 others reporting &ldquo;v.1.6&rdquo; over November 25 to 29, 202 differ from the median by nothing
   at all. <code>UberSDR Skimmer</code> nodes differ by 3.3 percent and VKV Skimmer nodes by 5.0
-  (<a href="#tab-fingerprint">Table 22</a>), and the test sees through a label: <code>UberSDR Skimmer</code>
+  (<a href="#tab-fingerprint">Table 25</a>), and the test sees through a label: <code>UberSDR Skimmer</code>
   nodes that reported &ldquo;v.1.6.0.145&rdquo; before their program began naming itself in November differ
   by 2.9 to 3.6 percent like the rest. How VE3NEA's program is fed does not move its readings: <code>N3VLF</code>,
   which ran VE3NEA's Skimmer Server through <code>UberSDR Skimmer</code>'s add-on, differs by nothing. Eight of
@@ -2126,13 +2292,15 @@ th.n{text-align:center}
   days of November 25 to 27 alone), with a spread of signal reports wider than any VE3NEA node's, and
   <code>MM9SQL</code>, first seen during CQ World-Wide DX CW, by 9.4 percent, reading speeds 8.7 percent
   high, with signal reports on <code>UberSDR Skimmer</code>'s scale rather than VE3NEA's. Their behavior says they do not run
-  VE3NEA's program, though only the RBN, which sees each skimmer's full sign-on, could say what they do run.
+  VE3NEA's program, and nothing the RBN receives can say what they do run: through the Aggregator, version 6, a
+  program is accepted only under Skimmer Server's name and version, as above, and a direct feeder reports whatever
+  name and version it chooses (<a href="#appG-3">Appendix D.3</a>). Only their operators know.
   <code>KC0VKN</code>, which reports &ldquo;1.0&rdquo; and claims no program, matches none of the known ones,
   re-spotting about every 5.5 minutes rather than 10. All three are the skimmers above 15 percent misattributed
   callers in CQ World-Wide DX CW (<a href="#s11-6">&sect;&nbsp;1.6</a>).</p>
   <div class="scroll">
     <table id="tab-fingerprint">
-      <caption><strong>Table 22.</strong> Program Fingerprints in CW Spots, November 25&ndash;29.</caption>
+      <caption><strong>Table 25.</strong> Program Fingerprints in CW Spots, November 25&ndash;29.</caption>
       <tr><th>Program or Skimmer</th><th class="n">Skimmers</th><th class="n">Speed Difference</th>
         <th class="n">Signal Report Offset</th><th class="n">Signal Report Spread</th>
         <th class="n">Finer than 100 Hz</th><th class="n">Re-spot Interval</th></tr>
@@ -2178,6 +2346,54 @@ th.n{text-align:center}
   the network median, and has stayed there. Whether the node ran
   <a href="https://github.com/khkremer/OpenSkimmer">OpenSkimmer</a>, the RBN archive cannot
   definitively say, but the node was very likely running OpenSkimmer in development.</p>
+  <p id="direct-upload"><em>Added 2026 December 6.</em> How a program other than VE3NEA's reaches the RBN is
+  documented only by the programs themselves. The RBN publishes its Aggregator, a Windows program
+  (<a href="https://www.reversebeacon.net/pages/Aggregator+34">Reverse Beacon Network, The RBN Aggregator</a>), and no
+  interface for reporting without it. The two programs here take the two routes of
+  <a href="#appG-2">Appendix D.2</a>. OpenSkimmer feeds through the Aggregator: its Telnet output copies CW
+  Skimmer's, sign-on banner and <code>SETT</code> reply included, so that the Aggregator takes it as a primary
+  skimmer, and its documentation shows how to run the Aggregator under Wine on Linux
+  (<a href="https://github.com/khkremer/OpenSkimmer">OpenSkimmer</a>); <code>K5KHK</code> is listed as Skimmer Server
+  <code>v.1.6.0.145</code>, as that route requires. SparkGap has used both. On 2026 April 29 its changelog
+  recorded a &ldquo;SkimSrv impersonation&rdquo;, Skimmer Server's banner, settings reply, and prompt, so that the
+  Aggregator accepts its output, and on the same day a direct feeder whose wire format was &ldquo;derived from a
+  local capture&rdquo; of the Aggregator's own traffic: a sign-in post repeated as a heartbeat, and a post of each
+  batch of spots (<a href="https://github.com/hotairfred/SparkGap/blob/main/CHANGELOG.md">SparkGap changelog</a>). Its present
+  feeder, merged on October 30 and run live by beta testers since, takes the two fields the RBN checks on a feeder,
+  a hash for the sign-in and a hash over each batch's calls, from a small library, <code>librbn2_auth.so</code>,
+  built for Linux on x86_64 and aarch64
+  (<a href="https://github.com/hotairfred/SparkGap/blob/main/docs/rbn-auth-library.md">SparkGap, RBN auth library</a>). The library
+  is not a publication of the RBN's. It is in neither SparkGap's source nor any public place: a SparkGap
+  contributor, Chris WX7V, builds it and supplies it to testers on request, and SparkGap's documentation deliberately omits
+  the hash method and the sign-in details (<a href="https://github.com/hotairfred/SparkGap/pull/116">SparkGap pull request
+  116</a>). WX7V states there that the RBN knows of this approach and accepts it for beta and live
+  tests, and that other Linux projects use it because the Aggregator runs only on Windows; the RBN's own pages
+  say nothing about it, and he is also the voice of the next Aggregator (below). A direct feeder also chooses the Aggregator version it reports: SparkGap's
+  reports 6.7, as the same pull request says other direct feeders do, so the 6.7 of every program in the node
+  list other than VE3NEA's says nothing about an Aggregator. <code>UberSDR Skimmer</code>'s reporter is built into a program whose
+  source is private; its documentation says that it reports to the RBN as the Aggregator does and that it needs
+  the station's call and locator, but not how it identifies itself to the RBN or whether it uses the same
+  library (<a href="https://github.com/madpsy/ubersdr_skimmer_public"><code>UberSDR Skimmer</code> public mirror</a>). Who may report directly, and what
+  the RBN checks of a direct feeder beyond those two fields, is not public.</p>
+  <p id="aggregator7"><em>Added 2026 December 7.</em> A new Aggregator is on its way. On December 2 Chris WX7V
+  announced on RBN-OPS that &ldquo;we're working on version 7 of Aggregator&rdquo;, for Linux and the Raspberry Pi
+  as well as Windows. Like the present one it takes spots from one or more skimmers, applies validation rules,
+  and posts them to the RBN, and any skimmer that offers the Telnet interface of CW Skimmer and Skimmer Server
+  should be able to connect: a sign-in banner giving its own software name and version, a reply to
+  <code>SKIMMER/SETT</code> with the spans it monitors, and spots as &ldquo;DX de&rdquo; lines
+  (<a href="https://groups.io/g/RBN-OPS/message/9742">RBN-OPS #9742</a>, which quotes the announcement). Testers join by asking him
+  (<a href="https://groups.io/g/RBN-OPS/message/9761">RBN-OPS #9761</a>). The node list dates the betas: Aggregator <code>Agg_v7.0b1</code> first
+  appears on December 2 on two of his nodes, b2 and b3 on December 4, and b4 on December 5. On December 7 six
+  nodes reported <code>Agg_v7.0b4</code>, <code>W3OA-2</code> and <code>W3OA-3</code> and four of his, among them
+  SparkGap under its own name on <code>WX7V</code> and <code>WX7V-2</code>; a 6.8b1 has run on <code>N4SBJ</code>,
+  <code>W3OA-1</code>, and <code>OK2PMU</code> since November 12. The RBN's Aggregator page still gives 6.7 as the
+  current version, and no release date has been published. In preparation, <code>UberSDR Skimmer</code> changed its Telnet banner in
+  v2026.12.03, at his request, to &ldquo;Skimmer Server UberSDR-v2026.12.03 is operated by&rdquo;, keeping the
+  words &ldquo;Skimmer Server&rdquo; that Aggregator 6 requires and putting its own name and release where the
+  version goes (<a href="https://github.com/madpsy/ubersdr_skimmer_public/issues/7">issue 7 on its public mirror</a>); no node
+  showed it in the list by December 7. Once version 7 is released and installed, the version string of
+  <a href="#appG-2">Appendix D.2</a> will name the program on either route, though only for nodes that upgrade,
+  and it will remain the skimmer's own claim, which the behavioral tests of that appendix still check.</p>
   <h3 id="appG-4">D.4 · An Excess Shared by Location, Not Program: Asia</h3>
   <p>The 18 skimmers in Asia ran a median off-consensus rate of 9.5 percent and a
   median caller rate of 5.4 percent, against 3.2 and 0.6 percent for the 126 in Europe and 3.5
@@ -2199,8 +2415,104 @@ th.n{text-align:center}
   and 2.9 of that kind, and on 15 m almost nothing. In daylight hours in Japan, 40 m alone accounts for 62
   percent of all such spots.</p>
 
+  <h2 id="appR">Appendix E · Reference Sets</h2>
+  <p>Added 2026 December 7. Every rate in this document is read against skimmers running VE3NEA's program on the
+  same frequencies at the same times, and which skimmers those are matters as much as the rate. Three sets are
+  used. Each is fixed once chosen: a member that leaves the air is reported as thin, not replaced, so that a set's
+  rate never moves because its membership did.</p>
+
+  <h3 id="appR-1">E.1 · The Seven Reference Skimmers</h3>
+  <p>The seven reference skimmers of <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#tab1">Makrothen Table 1</a>, <code>OE9GHV</code>, <code>HB9EMP</code>, <code>S50ARX</code>, <code>AA4PA</code>, <code>RN4WA</code>, <code>K9LC</code>, and
+  <code>SZ1A</code>, are this document's controls throughout &sect;&sect;&nbsp;1 to 5, five in Europe and two in
+  North America. In CW they are among the busiest skimmers on the network. In RTTY they are thinner than they look:
+  in CQ WW RTTY 2025, three of them, <code>HB9EMP</code>, <code>S50ARX</code>, and <code>AA4PA</code>, sent no
+  RTTY spots and <code>SZ1A</code> sent 1031, so a comparison of RTTY across years rests on two or three of
+  them.</p>
+
+  <h3 id="appR-2">E.2 · The North American Reference Set</h3>
+  <p>The ARRL 160-Meter Contest is a North American contest on a band that Europe hears weakly, so
+  <a href="#na-controls">&sect;&nbsp;1.7</a> uses a set chosen by a rule fixed on the 2025 contest: the seven North
+  American skimmers, not running <code>UberSDR Skimmer</code> and showing VE3NEA's program in the RBN's node list, that judged the most
+  160 m spots in that contest. They are <code>WZ7I</code>, <code>N9CO</code>, <code>W8WWV</code>, <code>W1NT-6</code>, <code>KM3T-5</code>, <code>KW7MM-3</code>, and
+  <code>W3LPL</code>. In 2025 they ran 0.51 percent misattributed callers against 0.52 for all North American
+  skimmers, typical rather than flattering. The set serves North American contests on 160 m.</p>
+
+  <h3 id="appR-3">E.3 · The RTTY Reference Set</h3>
+  <p>The RTTY set is chosen by a rule fixed on CQ WW RTTY 2025, a year before <code>UberSDR Skimmer</code> existed. Rank every skimmer by the
+  RTTY spots it sent in that contest, and take the first seven that pass four tests. A skimmer must not be an <code>UberSDR Skimmer</code>
+  node, nor another node of an operator who runs one, since one operator's nodes can share a station and an
+  installation. It must never have been listed in the RBN's node list with a program other than VE3NEA's. Its
+  receiver clock error, measured as in <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s9">Makrothen &sect;&nbsp;9</a>, must be 2 ppm or less in
+  both CQ WW RTTY 2025 and 2026; 2 ppm is 56 Hz at 28 MHz, about half an RBN cell. And it must have at least 300
+  judged RTTY spots in CQ WW RTTY 2026, also before <code>UberSDR Skimmer</code> decoded RTTY, so that the set is still on the air. None of
+  the tests looks at a skimmer's off-consensus rate.</p>
+  <p>The tests remove 19 of the first 29 senders of 2025. <code>G4ZFE</code>, <code>YO5LD</code>, and <code>K1RA</code> now run
+  <code>UberSDR Skimmer</code>, and <code>MM0ZBH-2</code> and <code>KM3T-5</code> share an operator with nodes that do; <code>OH8KA</code>
+  now runs VKV Skimmer, and <code>NG7M</code> has reported a bare &ldquo;1.6&rdquo;; <code>WZ7I</code>, second in
+  2025, had a clock error of +2.4 ppm in 2026, and <code>ON7KEC</code>, <code>CN3A</code>, and <code>DL8TG</code>
+  were over the limit in one year or the other; and <code>OH2BBT</code>, <code>W3RGA</code>, <code>W3OA</code>, <code>VE3EID</code>, <code>DO4DXA</code>, <code>KW7MM-7</code>, <code>N2QT</code>, and
+  <code>WV4P</code> sent no RTTY in CQ WW RTTY 2026. The set is <code>CT1EYQ</code>, <code>KW7MM</code>, <code>WC2L</code>, <code>K9LC</code>, <code>AC0C-1</code>, <code>W6YX</code>, and
+  <code>OE9GHV</code>: five in North America and two in Europe, the reverse of the seven reference skimmers, with
+  <code>K9LC</code> and <code>OE9GHV</code> in both. <code>S50U</code>, <code>PA5KT-4</code>, and <code>N6TV</code>,
+  the next three, are alternates, named so that a replacement, if one is ever needed, is not chosen after the fact.
+  <code>KW7MM</code> sent no RTTY at Makrothen, JARL WW RTTY, or WAE DX RTTY, so in those contests the set has six
+  members.</p>
+  <div class="scroll">
+    <table id="tab-rtty-refs">
+      <caption><strong>Table 26.</strong> The RTTY Contests of 2026 against the RTTY Reference Set.</caption>
+      <tr><th>Group</th><th class="n">Skimmers</th><th class="n">Judged Spots</th><th class="n">Off-consensus</th>
+        <th class="n">Misattributed Callers</th></tr>
+      <tr><td colspan="5" class="grp">CQ WW RTTY, September 26&ndash;27, before the defect</td></tr>
+      <tr><td class="sub">Nodes that later ran <code>UberSDR Skimmer</code></td><td class="n">2</td><td class="n">64,345</td><td class="n">5.38</td><td class="n">1.15</td></tr>
+      <tr><td class="sub">Reference skimmers</td><td class="n">6</td><td class="n">165,893</td><td class="n">5.74</td><td class="n">0.93</td></tr>
+      <tr><td class="sub">RTTY reference set</td><td class="n">7</td><td class="n">210,796</td><td class="n">4.88</td><td class="n">1.02</td></tr>
+      <tr><td class="sub">All others</td><td class="n">56</td><td class="n">989,150</td><td class="n">5.77</td><td class="n">1.09</td></tr>
+      <tr><td colspan="5" class="grp">Makrothen, October 10&ndash;11, its three 8-hour periods</td></tr>
+      <tr><td class="sub"><code>UberSDR Skimmer</code> nodes</td><td class="n">8</td><td class="n">45,033</td><td class="n">44.50</td><td class="n">28.08</td></tr>
+      <tr><td class="sub">Reference skimmers</td><td class="n">7</td><td class="n">26,766</td><td class="n">5.08</td><td class="n">1.09</td></tr>
+      <tr><td class="sub">RTTY reference set</td><td class="n">6</td><td class="n">27,505</td><td class="n">3.89</td><td class="n">0.62</td></tr>
+      <tr><td class="sub">All others</td><td class="n">28</td><td class="n">89,001</td><td class="n">3.99</td><td class="n">0.83</td></tr>
+      <tr><td colspan="5" class="grp">JARL WW RTTY, October 17&ndash;18</td></tr>
+      <tr><td class="sub"><code>UberSDR Skimmer</code> nodes</td><td class="n">11</td><td class="n">124,909</td><td class="n">4.75</td><td class="n">1.46</td></tr>
+      <tr><td class="sub">Reference skimmers</td><td class="n">6</td><td class="n">65,998</td><td class="n">3.80</td><td class="n">0.60</td></tr>
+      <tr><td class="sub">RTTY reference set</td><td class="n">6</td><td class="n">65,552</td><td class="n">3.01</td><td class="n">0.44</td></tr>
+      <tr><td class="sub">All others</td><td class="n">42</td><td class="n">264,963</td><td class="n">3.34</td><td class="n">0.61</td></tr>
+      <tr><td colspan="5" class="grp">WAE DX RTTY, November 14&ndash;15</td></tr>
+      <tr><td class="sub"><code>UberSDR Skimmer</code> nodes</td><td class="n">26</td><td class="n">438,316</td><td class="n">2.94</td><td class="n">0.44</td></tr>
+      <tr><td class="sub">Reference skimmers</td><td class="n">6</td><td class="n">74,150</td><td class="n">3.72</td><td class="n">0.42</td></tr>
+      <tr><td class="sub">RTTY reference set</td><td class="n">6</td><td class="n">86,565</td><td class="n">3.27</td><td class="n">0.44</td></tr>
+      <tr><td class="sub">All others</td><td class="n">47</td><td class="n">414,524</td><td class="n">3.35</td><td class="n">0.46</td></tr>
+    </table>
+  </div>
+  <p class="note-small">Medians over the skimmers of each group with at least 300 judged RTTY spots, percent of
+  judged spots; cells and verdicts as in <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s2">Makrothen &sect;&nbsp;2</a> (band, 0.1 kHz, five-minute
+  slot, decided at four skimmers, each archive day on its own), misattributed callers by the caller test of
+  <a href="#tab7">Table 2</a>, clock errors not removed. Makrothen counts only its three 8-hour periods.
+  <code>UberSDR Skimmer</code> nodes are the roster as of each contest's last day, <code>KM3T-3</code>, <code>KM3T-5</code>, and
+  <code>WT8P</code> excepted, and, before the roster begins on October 14, the eight of
+  <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s3">Makrothen &sect;&nbsp;3</a>; in CQ WW RTTY 2026 they had not yet changed, and only two had 300
+  judged spots. All others are every other skimmer, both reference sets included.</p>
+  <p>Measured against the set, nothing in the RTTY record changes, and the excess, where there was one, is larger.
+  Before the defect, the two nodes that later ran <code>UberSDR Skimmer</code> were within the field: 5.38 percent off-consensus, against
+  4.88 for the set and 5.77 for all others. Over the Makrothen periods the eight reported misattributed callers on
+  a median of 28.08 percent of their judged spots, 45 times the set's 0.62, where against the reference skimmers
+  it was 26 times. At JARL WW RTTY the remaining excess was 3.3 times the set's rate, against 2.4 times the
+  reference skimmers'. At WAE DX RTTY the <code>UberSDR Skimmer</code> nodes matched the set at 0.44 percent: fixed by either measure
+  (<a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s15">Makrothen &sect;&nbsp;15</a>). The set itself runs 0.5 to 1.2 points below the reference
+  skimmers in off-consensus spots, in every contest, and close to the median of all others, 0.1 to 0.9 points
+  below it. How much of that is its North American majority, the spots cannot say.</p>
+
+  <h3 id="appR-4">E.4 · Tracking</h3>
+  <p>The nightly checks (<a href="#appI-7">&sect;&nbsp;5.7</a>) report the RTTY set beside the reference
+  skimmers those checks have used since October: the day's RTTY rates, the quiet days since JARL WW RTTY pooled together, and the Weekly RTTY Test window each Friday from 0140 to 0220Z. Their verdicts still scale on the original
+  reference, so that the record stays continuous, and the set is the check on it. Pooled over the quiet days of
+  October 19 to December 6, the set reported misattributed callers on 1.61 percent of 11,223 judged RTTY spots,
+  against 2.97 percent on the quiet days of October 12 to 16, before the fix; the original reference, the seven with <code>PI4CC</code> in place of <code>SZ1A</code>, reported 1.84 percent of 18,914, against 3.36. A weekly window holds only a few hundred judged spots for either set, so
+  it is read over many weeks, not one. The CW checks keep the seven reference skimmers, and the North American set
+  returns for North American contests on 160 m.</p>
+
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 December 4. Document v1.55.</p>
+  Network archives through 2026 December 6. Document v1.63.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>

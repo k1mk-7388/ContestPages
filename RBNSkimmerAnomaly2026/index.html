@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Investigation into 2026 Makrothen RBN Anomaly</title>
-<!-- seo:begin -->
-<meta property="og:site_name" content="K1TTT Contest Pages">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Investigation into 2026 Makrothen RBN Anomaly", "description": "Eight RBN skimmers on new software reported callers as runners in the 2026 Makrothen RTTY contest: the defect, its fix, and confirmation through WAE DX RTTY.", "url": "https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "K1TTT Contest Pages", "url": "https://k1mk-7388.github.io/ContestPages/"}, "author": {"@type": "Person", "name": "K1MK"}}</script>
-<!-- seo:end -->
 <meta name="description" content="Eight RBN skimmers on new software reported callers as runners in the 2026 Makrothen RTTY contest: the defect, its fix, and confirmation through WAE DX RTTY.">
 <meta name="author" content="Michael Keane K1MK">
 <meta name="copyright" content="Copyright 2026 Michael Keane K1MK. All rights reserved.">
@@ -307,8 +303,7 @@ th.n{text-align:center}
   high-rate skimmers in <a href="#tab1">Table 1</a>. <em>The <code>UberSDR Skimmer</code> roster</em>,
   or <em>the roster</em> for short, means every skimmer that PSK Reporter's software table
   (<a href="#s10">&sect;&nbsp;10</a>) has listed as running <code>UberSDR Skimmer</code>, or,
-  from November 8, that the RBN's own node list shows running it (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#appG-1">CW document Appendix
-  D.1</a>): a skimmer joins it on the day it is first listed and stays on it afterward, so for
+  from November 8, that the RBN's own node list shows running it (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#appG-2">CW document Appendix D.2</a>): a skimmer joins it on the day it is first listed and stays on it afterward, so for
   any date the roster is the skimmers listed by then. Its members are skimmer callsigns, not
   operators. Through November 12 the node list added no skimmer that PSK Reporter had not
   already listed. <em>Reference skimmers</em>, also called the controls,
@@ -920,9 +915,7 @@ th.n{text-align:center}
   <em>erratic</em> means that no
   single clock error fits. The table lists 39 skimmers, 10 of them 10 ppm or more off at some point.
   Its last column repeats the measurement over WAE DX RTTY, four weeks after JARL. Most of the steady
-  errors were unchanged, and three skimmers had changed again: <code>VU2OY-9</code> read correctly,
-  after the calibration fix of <a href="#s8">&sect;&nbsp;8</a>, <code>DL5RMH</code> too, and
-  <code>LB9KJ-1</code>, corrected after JARL, read +14.3 ppm, its correction not having held.</p>
+  errors were unchanged, and three skimmers had changed again: <code>VU2OY-9</code>, after the calibration fix of <a href="#s8">&sect;&nbsp;8</a>, and <code>DL5RMH</code> now read correctly, and <code>LB9KJ-1</code>, corrected after JARL, read +14.3 ppm, its correction not having held.</p>
 </div>
 
   <div class="scroll fit">
@@ -1092,10 +1085,7 @@ th.n{text-align:center}
   running the program, and during that contest four of
   those skimmers became clean, each in a single step at a different hour, which is
   consistent with a software update rather than with a change at the receiving
-  station (<a href="#s15">&sect;&nbsp;15</a>). Because I have no instance of
-  one operator running RTTY on <code>UberSDR Skimmer</code> and on another program
-  simultaneously, I cannot exclude some contribution from the way operators
-  configured it.</p>
+  station (<a href="#s15">&sect;&nbsp;15</a>). Because at Makrothen I had no instance of one operator running RTTY on <code>UberSDR Skimmer</code> and on another program simultaneously, I cannot exclude some contribution from the way operators configured it; the first such instance, at WAE DX RTTY, found the two programs in agreement (<a href="#s15-3">&sect;&nbsp;15.3</a>).</p>
 
   <div class="note">
     <p><strong>What the software history shows, and what it does not.</strong>
@@ -1150,8 +1140,7 @@ th.n{text-align:center}
 
   <h2 id="s11">11 · A Smaller, Persistent Excess in CW</h2>
   <p>RBN nodes running <code>UberSDR Skimmer</code>, the eight among them, also ran a smaller excess of off-consensus
-  spots in CW, chiefly callers misattributed as runners, which the RTTY fix did not touch. Unlike
-  the RTTY defect, it has not ended. It is followed, with a second defect confined to CW and the
+  spots in CW, chiefly callers misattributed as runners, which the RTTY fix did not touch. Unlike the RTTY defect, it outlasted the RTTY fix by weeks, until releases of November 30 and later brought it to the rate of VE3NEA's program in North America and narrowed it in Europe (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11">CW document &sect;&nbsp;1</a>). It is followed, with a second defect confined to CW and the
   checks on what a busy CW band produces with no defect at all, in a separate and continuing
   document, <a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/"><em>Investigations into the Quality of CW Spots on the Reverse Beacon Network</em></a>.</p>
 
@@ -1361,8 +1350,7 @@ th.n{text-align:center}
     <li><strong>Released October 27, 1331Z (v2026.10.27-3, in the mirror's
     changelog).</strong> "Callers answering a CW runner were sometimes spotted as
     calling CQ on the runner's frequency": the same defect in CW, fixed 10 days
-    after the RTTY one. <a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11-3">CW document &sect;&nbsp;1.3</a> finds no effect in
-    the spots so far.</li>
+    after the RTTY one. <a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11-3">CW document &sect;&nbsp;1.3</a> finds no effect in the spots; the CW fix came with the releases of November 30.</li>
   </ul>
   <p>The developer described the defect on the RBN-OPS list on October 15 at
   1633Z, in this document's terms: "I should be able to solve the issue with
@@ -1565,8 +1553,7 @@ th.n{text-align:center}
   VE3NEA's program, very likely on one receiver and antenna. Over WAE DX RTTY they reported
   misattributed callers on 0.43 and 0.42 percent of their judged spots, 80 of 18,403 and 61 of
   14,595. In CW, from October 18 to November 9, the same two ran 1.19 and 0.64 percent, 1011 of
-  84,880 and 588 of 91,814: on the same signal the two programs now agree in RTTY and still differ
-  by nearly a factor of two in CW. The station's newest skimmer, <code>KM3T-6</code>, running
+  84,880 and 588 of 91,814: on the same signal the two programs agreed in RTTY and, until the releases of November 30, differed by nearly a factor of two in CW (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#pairs">CW document &sect;&nbsp;2</a>). The station's newest skimmer, <code>KM3T-6</code>, running
   <code>UberSDR Skimmer</code> and reporting the same antenna as <code>KM3T-3</code>, which runs
   VE3NEA's program, shows the same in CW: from its first spots at 1600Z on November 16 through
   November 18, 84 callers in 7049 judged spots, 1.19 percent, against 38 in 7731, 0.49 percent,
@@ -1696,7 +1683,7 @@ th.n{text-align:center}
   version even in PSK Reporter's table, and a test build reports under the
   same callsign as a release. The RBN's node list goes further, identifying
   every <code>UberSDR Skimmer</code> node as VE3NEA's CW Skimmer Server,
-  version v.1.6.0.145 (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#appG-1">CW document Appendix D.1</a>). A release of November 8 changed
+  version v.1.6.0.145 (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#appG-2">CW document Appendix D.2</a>). A release of November 8 changed
   that: a node running it names the program and its release on the node list, and 14 nodes
   did so there by November 12, 12 with <code>UberSDR Skimmer v2026.11.08</code> and 2 with the
   later <code>v2026.11.12-2</code>. Only after
@@ -1845,8 +1832,7 @@ th.n{text-align:center}
       suggesting that the RTTY correction did not address its cause. Separate
       causes are plausible, but establishing them would require the source code
       (&sect;&sect;&nbsp;<a href="#s13">13</a>&ndash;<a href="#s15">15</a>). A CW
-      fix for the same defect followed on October 27, with no effect in the spots, and over the whole of Sweepstakes the CW caller share rose; a release of November 16 cut it by about a quarter to a third, but in CQ World-Wide DX CW the program's nodes reported three times as many misattributed callers as VE3NEA's program
-      (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11-3">CW document &sect;&nbsp;1.3</a>). In the network's CW statistics, nearly flat for
+      fix for the same defect followed on October 27, with no effect in the spots, and over the whole of Sweepstakes the CW caller share rose; a release of November 16 cut it by about a quarter to a third, but in CQ World-Wide DX CW the program's nodes reported three times as many misattributed callers as VE3NEA's program (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11-6">CW document &sect;&nbsp;1.6</a>). The releases of November 30 and later brought it to VE3NEA's program's rate in North America and narrowed it in Europe (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11">CW document &sect;&nbsp;1</a>). In the network's CW statistics, nearly flat for
       15 years, the eight were diluted to invisibility until CQ World-Wide DX CW 2026 (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#appE">CW document Appendix B</a>).</li>
       <li><strong>What it shows is a missing boundary.</strong> Development
       and testing proceeded without an effective boundary between experimental
@@ -1899,8 +1885,7 @@ th.n{text-align:center}
     invalid contacts, lost multipliers, and wasted time, is documented by their
     own reports (<a href="#s13">&sect;&nbsp;13</a>) but
     not measured here; <a href="#s12">&sect;&nbsp;12</a>'s multiplier count is a
-    proxy. The cause of the CW excess, which persisted after the RTTY
-    correction, and the cause of <code>KM3T-5</code>'s latency at CQ WW have
+    proxy. The cause of the CW excess, which persisted after the RTTY correction, is known only from the developer's release notes of November 30 (<a href="https://k1mk-7388.github.io/ContestPages/RBNCWSpotQuality/#s11-6">CW document &sect;&nbsp;1.6</a>), and the cause of <code>KM3T-5</code>'s latency at CQ WW have
     not been established.</li>
     <li><strong>Sample sizes.</strong> The weekends differ in size (1,427,694
     RTTY spots in CQ WW, 192,802 in Makrothen's three periods, 528,626 in JARL WW RTTY, and
@@ -2182,17 +2167,13 @@ th.n{text-align:center}
   2025–26 record either.</p>
   <p>A second skimmer at the same site helps narrow where the anomaly originated.
   <code>KM3T-2</code> runs at Dave KM3T's QTH alongside
-  <code>KM3T-5</code>, on its own receiver and antenna, and during CQ WW decoded CW only. It
+  <code>KM3T-5</code>, and during CQ WW decoded CW only. It
   was clean in every hour of the weekend: its CW runner-naming share stayed
   within about five points of the regional peers' throughout, with 5 stale
   spots in 6108. (<code>KM3T-2</code> has since moved to <code>UberSDR
   Skimmer</code>: PSK Reporter listed it by October 17, and at JARL its RTTY
   was elevated until midday on the 17th.)
-  The two installations shared the site and broad weather conditions, but
-  their separate antennas and receivers could respond differently. Their
-  contrasting behavior points toward an anomaly specific to <code>KM3T-5</code>'s
-  installation, which the spots cannot divide into receiver, antenna, and
-  computer, although simultaneous latency in two modes is characteristic of a
+  The two shared the site and its weather, and very likely a receiver and antenna (<a href="#s15-3">&sect;&nbsp;15.3</a>), though that pairing is inferred, not documented. Their contrasting behavior points toward an anomaly specific to <code>KM3T-5</code>'s installation, which the spots cannot divide into receiver, antenna, and computer, although simultaneous latency in two modes is characteristic of a
   processing backlog.</p>
   <p>The RBN archive does not record what software a skimmer ran, and
   <code>KM3T-5</code> was not reporting to PSK Reporter during CQ WW, so no
@@ -2206,11 +2187,9 @@ th.n{text-align:center}
   on every day checked before September 25, including CQ WW RTTY 2025, CQ WPX RTTY 2026, and SARTG in August, came on the air at 1912Z on September 25, the
   eve of CQ WW RTTY, and sent 69,346 RTTY spots over the contest weekend, more
   than <code>KM3T-5</code>. It then spotted CW daily, with a little RTTY,
-  until October 10, and again from October 14 to 16, and has sent nothing
-  since. It sat out both later contests in RTTY: on October 10, the first day
+  until October 10, and again from October 14 to 16, then nothing until October 31, when it returned, mostly in CW. It sat out Makrothen and JARL in RTTY: on October 10, the first day
   of Makrothen, it sent 7765 CW spots and no RTTY, stopping at 2100Z, and
-  nothing on the 11th; at JARL it was off the air altogether. CQ WW RTTY was
-  the only contest in which it decoded RTTY. It never appears in PSK
+  nothing on the 11th; at JARL it was off the air altogether. Since its return it has sent a little RTTY, 392 spots on the first day of the Russian WW Multimode and 1235 over WAE DX RTTY, against 69,346 at CQ WW RTTY. It never appears in PSK
   Reporter's software table, so its software is unknown.</p>
   <p>Its 10.2 percent off-consensus rate at CQ WW had two components. The 4.6 points of garbles,
   its decoder's own
@@ -2844,7 +2823,7 @@ th.n{text-align:center}
   judged spot, and the network without the eight falls in line with them.</p>
 
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 November 18. Document v7.04, final.</p>
+  Network archives through 2026 November 18. Document v7.05, final.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
