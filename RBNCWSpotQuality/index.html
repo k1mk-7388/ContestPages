@@ -1078,6 +1078,23 @@ th.n{text-align:center}
   the slashed calls in 5 to 7 percent of their spots, and those on v2026.11.18-2, before it, in 15 to 18. The nightly check now flags any call whose beginning <code>UberSDR Skimmer</code> spots as a CQ
   ten times as often as the other programs do; besides <code>II2ZME</code>'s calls it flagged
   <code>VP2V/WE9G</code> and <code>UR5ZEP/A</code> on December 7, also mostly from the December releases.</p>
+  <p id="split-general">The regression is the extreme of an older and smaller defect. From November 1 to December 9
+  the program split other calls at a word break it decoded inside them and spotted the first half, as its nodes'
+  text on cluster.ubersdr.org shows: &ldquo;DE OK2B AL&rdquo;, &ldquo;CQDE WA4A M TK&rdquo;, &ldquo;DE EA5C SN&rdquo;,
+  &ldquo;CQCQDE TM60K EX&rdquo;, &ldquo;DE VP2V /WE9G K&rdquo;, the break at the same place on several nodes in the
+  same second, so that something in the sending sets it off. Every program clips some calls, and over all of them the
+  program's share of fragments is the other programs' share; what differs is a set of calls it splits and they do
+  not. On the calls it spotted this way at least five times in a day, as at least half its spots of the call, it
+  spotted the fragment in 81 to 92 percent of its spots on every numbered release from v2026.11.08 to v2026.12.04,
+  on the nodes with the most such spots old releases included (<code>EI4HQ</code> 117 of 148, <code>MM0ZBH</code> 104
+  of 126, <code>ON6URE-1</code> 98 of 114); VE3NEA's program spotted the fragment in 1.5 to 2.4 percent of its spots
+  of the same calls, and the other programs in about 3. The calls are chosen by the program's fragments, so its share
+  is high in part by construction; the other programs' is not. Such calls appear from November 6, about 3 a day for
+  each 100,000 of the program's CQ spots, and about 10 on quiet days from November 17; whether a release of mid-November
+  raised the rate cannot be separated from the program's growing number of nodes. What the December releases
+  changed is that for <code>II2ZME</code>'s slashed calls the program never put the two halves back together. Not
+  every call the nightly check flags is a fragment: <code>RO3Z</code>, read as &ldquo;DX DE RO3Z RO3Z RO3Z&rdquo;, is
+  a call of its own, and the operator of <code>KR4PMB/AG</code> signs the home call at the end of a contact.</p>
   <p>The classification of &sect;&nbsp;1.3 counts a fragment as a misattributed caller: <code>II2Z</code> is
   more than two edits from <code>II2ZME/3</code>, so it is not a garble, and four or more skimmers spotted it, so it
   is corroborated, though nearly all of them ran the same program. It is a garble of the runner's call, and from this
@@ -1488,8 +1505,9 @@ th.n{text-align:center}
     <li>for <a href="#s11-9">&sect;&nbsp;1.9</a>: the RBN archives of November 1 to December 9, the RBN's detailed
     node list for each day, and cluster.ubersdr.org's records of 80 sampled (spotted call, node) pairs from the
     cells <code>II2ZME</code> held on December 7 to 9, fetched on December 10 within its seven-day window,
-    QRZ.com's page for <code>II2ZME</code>, and <code>UberSDR Skimmer</code>'s release notes of v2026.12.01 and
-    v2026.12.03;</li>
+    QRZ.com's page for <code>II2ZME</code>, <code>UberSDR Skimmer</code>'s release notes of v2026.12.01 and
+    v2026.12.03, and cluster.ubersdr.org's records of ten other fragments the nightly check flagged from December 4
+    to 9, fetched on December 10;</li>
     <li>for <a href="#s11-6">&sect;&nbsp;1.6</a>: the RBN archives of CQ WW CW 2024 (November
     23&ndash;24), 2025 (November 29&ndash;30), and 2026 (November 28&ndash;29) and of November 19, 20, and
     23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from November 9 to 30;</li>
@@ -2614,7 +2632,7 @@ th.n{text-align:center}
   returns for North American contests on 160 m.</p>
 
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 December 9. Document v1.70.</p>
+  Network archives through 2026 December 9. Document v1.71.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
