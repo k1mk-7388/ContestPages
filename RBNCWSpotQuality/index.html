@@ -214,6 +214,7 @@ th.n{text-align:center}
   how often another skimmer confirms it; how often a cluster's quality filter lets it through; and
   whether its signal report is a measurement at all. The largest part of the excess was callers misattributed as runners: from October 10 to November 6 the <code>UberSDR Skimmer</code> nodes reported them on a median of 1.83 percent of their judged CW spots, against 0.76 percent for the reference skimmers. The excess outlasted CW fixes released on October 27 and November 16 (<a href="#s11-3">&sect;&nbsp;1.3</a>), and in CQ World-Wide DX CW, November 28&ndash;29, it nearly doubled the misattributed callers of the whole network (<a href="#s11-6">&sect;&nbsp;1.6</a>). In the first days of December, 42 nodes were running the program and sending nearly a quarter of all CW spots.</p>
   <p class="standfirst"><strong>The releases of November 30 and later mark a milestone: in North America, where most of its nodes are, <code>UberSDR Skimmer</code> now performs at least as well as VE3NEA's CW Skimmer Server, the RBN's de facto baseline.</strong> Over the quiet days that followed, and in the first CWops Tests after CQ World-Wide DX CW, the nodes running those releases reported misattributed callers at the reference skimmers' rate (<a href="#s11-3">&sect;&nbsp;1.3</a>). In the ARRL 160-Meter Contest of December 4&ndash;6, the first CW contest since, the North American nodes on those releases reported them on 0.58 percent of their judged spots, against 0.63 for the other North American skimmers and 0.47 for a North American reference set chosen for the contest; they garbled a quarter to a third as often as either, and disagreed with the consensus less often than the other North American skimmers (<a href="#s11-7">&sect;&nbsp;1.7</a>). On the same signal at one station, the gap of about two to one has closed (<a href="#pairs">&sect;&nbsp;2</a>). In Europe the releases narrowed the excess without closing it: the seven European nodes running them still reported about 1.4 times the misattributed callers of the other skimmers in Europe, and in Great Britain of the other British skimmers, on quiet days and in the contest alike. In the text those nodes decoded, most of the difference reads as real CQs by a second station sharing the runner's frequency, which a consensus of one station to a frequency cannot credit, and a smaller part, about 0.15 points, as misattribution (<a href="#s11-8">&sect;&nbsp;1.8</a>). The rest of the excess on the network comes from nodes still on earlier releases. All of this rests on a week of quiet days, one week of CWops Tests, and one contest on one band; it is checked every night (<a href="#appI-7">&sect;&nbsp;5.7</a>) and will be confirmed or qualified by the contests of the winter.</p>
+  <p class="standfirst" id="regression-standfirst"><strong>Continued monitoring has found a regression in the releases of December 1 and later.</strong> Since December 5 the Italian special-event station <code>II2ZME</code>, with 16 activators signing /1, /3, /7, and /9, has run pile-ups from 160 to 10 m. All but one of the <code>UberSDR Skimmer</code> nodes on v2026.12.01 or later split its slashed calls in two and spots the first half, <code>II2Z</code>, as a station calling CQ: every time, on every day, in every hour, at every code speed, whoever is operating. Nodes on the November releases do so in 5 to 18 percent of their spots of those calls, and all other skimmers in under 1 percent; two nodes that updated on December 7 went from 7 and 21 percent to every spot. Other portable calls, <code>W1AW/7</code> and <code>FY/DK7PE</code> among them, are spotted as before; what in these calls trips the program is not known, and its release notes describe no change to how calls are read (<a href="#s11-9">&sect;&nbsp;1.9</a>). Counted as a misattributed caller, as the classification of this document counts it, the fragment raised the program's rate on December 7 to 9 to 1.04 percent in North America and 2.09 in Europe; counted as the garble it is, the North American parity holds.</p>
   <p class="standfirst">A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 fixed it (<a href="#appI">&sect;&nbsp;5</a>). A confirmed rate,
   the usual check on a skimmer's quality, cannot see misattributed callers
   (<a href="#appH">&sect;&nbsp;3</a>); a cluster's quality filter stops most of them at a contest's peak,
@@ -240,7 +241,7 @@ th.n{text-align:center}
   outlasted the RTTY fix by six weeks and is followed here. Despite uninformed speculation to the contrary,
   the misattributed-caller problem was recognized and brought under control in RTTY in October; the
   evidence through December 9 is that the releases of November 30 and later have brought it under control
-  in CW in North America, and narrowed it in Europe (<a href="#s11-7">&sect;&nbsp;1.7</a>, <a href="#s11-8">&sect;&nbsp;1.8</a>). This document records how the CW
+  in CW in North America, and narrowed it in Europe (<a href="#s11-7">&sect;&nbsp;1.7</a>, <a href="#s11-8">&sect;&nbsp;1.8</a>), though the releases of December 1 and later brought a decoding regression of their own (<a href="#s11-9">&sect;&nbsp;1.9</a>). This document records how the CW
   excess was found, measured, and largely resolved, and keeps watching that it stays so.</p>
   <p id="false-positive">In the language of classification, a ghost CQ is a <em>false
   positive</em>. A skimmer does two things with a signal: it decodes the callsign, and it classifies
@@ -312,7 +313,7 @@ th.n{text-align:center}
     from late September through CQ World-Wide DX CW, across two CW fixes. On the releases of November 30
     and later it is gone in North America, where the program's nodes now report misattributed callers at
     the rate of the other skimmers there and garble fewer calls (<a href="#s11-7">&sect;&nbsp;1.7</a>); in Europe it is reduced to about 1.4 times that of the other skimmers there, most of it real CQs by a second station sharing a runner's frequency (<a href="#s11-8">&sect;&nbsp;1.8</a>); nodes still on earlier releases carry the old
-    excess. From December 5 a special-event station's call, which the program read as two words and spotted by its first half, raised the measured rate on every release; counted as the garble it is, the North American parity held through December 9, while in Europe the excess stood at about 1.8 times (<a href="#s11-9">&sect;&nbsp;1.9</a>). The subsections keep the measurements of each stage as they were made.</p>
+    excess. <strong>From December 5 the nightly monitoring found a regression:</strong> on all but one node, the releases of December 1 and later split a special-event station's slashed calls in two on every spot and report the first half as a station calling CQ, where earlier releases did so in 5 to 18 percent and other programs in under 1 (<a href="#s11-9">&sect;&nbsp;1.9</a>). Counted as the garble it is, the North American parity held through December 9, while in Europe the excess stood at about 1.8 times. The subsections keep the measurements of each stage as they were made.</p>
   </div>
   <p>The eight skimmers of the Makrothen investigation spot CW as well as RTTY, between 3246 and
   14,298 CW spots each over the weekend of October 10&ndash;11, so <a href="https://k1mk-7388.github.io/ContestPages/RBNSkimmerAnomaly2026/#s2">the test that found the RTTY
@@ -1031,7 +1032,7 @@ th.n{text-align:center}
   (<a href="#s11-3">&sect;&nbsp;1.3</a>), ran 1.04 on the new releases, while <code>PD2RPS</code> went from 1.22
   before its change to 0.86.</p>
 
-  <h3 id="s11-9">1.9 · A Call Split in Two: December 7 to 9</h3>
+  <h3 id="s11-9">1.9 · A Regression: Slashed Calls Split in Two from v2026.12.01</h3>
   <p><em>Added 2026 December 10.</em> On the quiet days of December 7 to 9 the <code>UberSDR Skimmer</code> nodes
   on the releases of November 30 and later reported misattributed callers on 1.04 percent of their judged spots in
   North America, against 0.81 for the other skimmers there, and on 2.09 percent in Europe, against 0.79: by the
@@ -1050,6 +1051,33 @@ th.n{text-align:center}
   do not read like VE3NEA's program (Appendix D.2). In the cells the station held, 844 of the 998 misattributions
   by nodes on the new releases were the start of its call, <code>II2Z</code> 824 times and
   <code>II2ZM</code> 20; on the quiet days of November 30 to December 4 fragments of the holder's call were 19 of the same nodes' 1328 misattributions.</p>
+  <p id="split-regression">The misreading belongs to the program's releases, not to the senders. QRZ.com lists 16
+  activators for <code>II2ZME</code>, read by the other skimmers at 24 to 35 words per minute, and the other
+  programs split none of them: of their spots of the station's slashed calls, 0.4 to 0.9 percent were the fragment
+  on each of /1, /3, /7, and /9. All but one of the <code>UberSDR Skimmer</code> nodes on v2026.12.01 and later spotted the slashed
+  calls as <code>II2Z</code> every time, on every day from December 5 to 9: <code>PD2RPS</code> 208 times of 208,
+  <code>MM9PSY</code> 177 of 177, <code>G4IRN</code> 128 of 128, and none of them ever spotted one whole. The same
+  nodes spotted the bare <code>II2ZME</code> correctly, <code>PD2RPS</code> 56 times of 57. The nodes on November
+  releases split the slashed calls in 5 to 18 percent of their spots (<code>EI4HQ</code> on v2026.11.22,
+  <code>MM0ZBH</code> on v2026.11.30-3, <code>K3FEF</code> on v2026.11.29-3, <code>ON6URE-1</code> and
+  <code>ON6URE-2</code> on v2026.11.18-2). Two nodes changed release during the event, and show the change on one
+  receiver and one signal: <code>EA8/DF4UE</code>, on v2026.11.22, split 11 of 159 on December 5 and 6, and on
+  v2026.12.04 from December 7 all 104; <code>EA8BFK</code> went from 24 of 115 to all 80. The first node seen
+  splitting every spot ran v2026.12.01 (<code>KM3T-6</code>, 7 of 7 on December 5), and the latest release seen
+  splitting few is v2026.11.30-3. The exception, <code>GM0UDL</code>, split about 45 percent on both sides of its update to v2026.12.04,
+  for reasons not known. Code speed made no difference: hours read at 24&ndash;27, 28&ndash;31, and
+  32&ndash;35 words per minute were split in 40, 36, and 31 percent of the program's spots, all releases together.</p>
+  <p>Nor does the regression take every slashed call. The nodes on the December releases spotted <code>W1AW/7</code>,
+  <code>FY/DK7PE</code>, and <code>TI8/N7ZG</code> as the other skimmers did, and slashed calls made up 2.5 to 3.0
+  percent of their CQ spots on December 3, 7, and 9, against 3.0 to 4.4 for VE3NEA's program, the difference on
+  December 7 and 9 being mostly <code>II2ZME</code>'s calls. What in this station's calls trips the program is not
+  known. The release notes of v2026.12.01 describe no change to how calls are read; those of v2026.12.03 list as
+  fixed the inserted slashes of &sect;&nbsp;1.6 (&ldquo;misread calls such as TU/R3A, EST/R3A and CR3A/5 were
+  spotted&rdquo;). Nor does the regression follow the program's CW neural network, on by default since
+  v2026.11.21-2: the nodes on v2026.11.22 to v2026.11.30-3, which run it unless their operators turn it off, split
+  the slashed calls in 5 to 7 percent of their spots, and those on v2026.11.18-2, before it, in 15 to 18. The nightly check now flags any call whose beginning <code>UberSDR Skimmer</code> spots as a CQ
+  ten times as often as the other programs do; besides <code>II2ZME</code>'s calls it flagged
+  <code>VP2V/WE9G</code> and <code>UR5ZEP/A</code> on December 7, also mostly from the December releases.</p>
   <p>The classification of &sect;&nbsp;1.3 counts a fragment as a misattributed caller: <code>II2Z</code> is
   more than two edits from <code>II2ZME/3</code>, so it is not a garble, and four or more skimmers spotted it, so it
   is corroborated, though nearly all of them ran the same program. It is a garble of the runner's call, and from this
@@ -1457,9 +1485,11 @@ th.n{text-align:center}
     <li>for the same-continent Sweepstakes baseline in <a href="#ss-continent">&sect;&nbsp;1.3</a>:
     the RBN archives of November 3&ndash;9 and the RBN node list of November 18, which gives each
     skimmer's continent;</li>
-    <li>for <a href="#s11-9">&sect;&nbsp;1.9</a>: the RBN archives of November 30 to December 9, the RBN's detailed
+    <li>for <a href="#s11-9">&sect;&nbsp;1.9</a>: the RBN archives of November 1 to December 9, the RBN's detailed
     node list for each day, and cluster.ubersdr.org's records of 80 sampled (spotted call, node) pairs from the
-    cells <code>II2ZME</code> held on December 7 to 9, fetched on December 10 within its seven-day window;</li>
+    cells <code>II2ZME</code> held on December 7 to 9, fetched on December 10 within its seven-day window,
+    QRZ.com's page for <code>II2ZME</code>, and <code>UberSDR Skimmer</code>'s release notes of v2026.12.01 and
+    v2026.12.03;</li>
     <li>for <a href="#s11-6">&sect;&nbsp;1.6</a>: the RBN archives of CQ WW CW 2024 (November
     23&ndash;24), 2025 (November 29&ndash;30), and 2026 (November 28&ndash;29) and of November 19, 20, and
     23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from November 9 to 30;</li>
@@ -2584,7 +2614,7 @@ th.n{text-align:center}
   returns for North American contests on 160 m.</p>
 
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 December 9. Document v1.68.</p>
+  Network archives through 2026 December 9. Document v1.70.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
