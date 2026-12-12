@@ -1097,6 +1097,41 @@ th.n{text-align:center}
   which is also the first half of the <code>EA5CSN</code> quoted above; each was spotted as a CQ by 11 to 55 other
   skimmers away from the longer call, where the genuine splits had 7 or fewer. From
   December 10 the check passes over a call that ten or more other skimmers spot on its own.</p>
+  <p id="split-where"><em>Added 2026 December 12.</em> Where in a call <code>UberSDR Skimmer</code> breaks it has a pattern, though a
+  weak one. From November 1 to December 9 it split 135 calls in the way just described, and the other programs
+  clipped 1893 calls that they spotted whole more often than not, 2020 clips in all. Each break can be set against the other places
+  the same call could have broken, a fragment of three characters or more with the digit, which allows for the
+  letters the calls happen to contain. Every program breaks before a slash far more than by chance, 3.2 times for
+  <code>UberSDR Skimmer</code> and 4.1 for the others, leaving the home call of a portable. Before a letter the two
+  differ. The other programs lose the last character, 1.8 times as often as chance, and seldom break across a run
+  of four or more dahs: that is the end of a transmission going missing. <code>UberSDR Skimmer</code> drops one
+  character or two about equally often, and three or more at 0.42 times chance, so its break falls inside the
+  call. In Morse, it seldom breaks where a dah ends the character kept and a dit begins the next: 14 times
+  against 25.7 expected (p&nbsp;=&nbsp;0.001), the only such pattern of about 20 compared that survives allowance
+  for their number; it leans toward breaks before a character that begins with a dah (70 against 60,
+  p&nbsp;=&nbsp;0.01). The stronger tendency is not in the Morse but in the result. Of its 116 breaks before a
+  letter, 47 left a fragment that is a call in Super Check Partial's <code>MASTER.SCP</code>, 41 percent,
+  against 22 expected from the other places the same calls could have broken, 2.1 times chance; the other
+  programs' clips are known calls 1.6 times chance. A split is more likely where the first half is a call the
+  program knows. What the spots cannot show is the sender's timing, and a slightly long space between two
+  characters, read as the space between words, would break a call wherever the sender left one.</p>
+  <p id="split-ii2zme"><code>II2ZME</code>'s slashed calls break against the program's usual place and with its
+  preference for known calls. The program drops four characters, <code>ME/7</code>, two before the slash rather than at it, where
+  its other splits drop one or two; the join, Z (<code>--..</code>) to M (<code>--</code>), is an ordinary one. But
+  the first half, <code>II2Z</code>, is a call: <code>MASTER.SCP</code> lists it, and does not list
+  <code>II2ZME</code>, and what is left, <code>ME/7</code>, is no call at all. The program's own records say as
+  much. Of the 1289 spots of <code>II2Z</code> on cluster.ubersdr.org from December 7 to 9, 148 give the call as
+  known from <code>SCP</code> and 1141 as learned. In 970 of them, 75 percent, the decoded text holds
+  &ldquo;II2Z ME/7&rdquo; with a space: the reader wrote the break, and of the two words the spot took the call it
+  knew. In 326 the whole call appears in the text too, as in &ldquo;CQ DE II2ZME/7 II2ZME/7 UP CQ DE II2Z&rdquo;,
+  and 196 end at <code>II2Z</code>, the spot taken before the rest of the call arrived. In these records the nodes
+  on v2026.12.01 and later spotted <code>II2Z</code> 1215 times against 170 for the whole slashed call, those on
+  earlier releases 74 times against 971. Two things remain unexplained. The same nodes read the bare
+  <code>II2ZME</code> correctly; the one difference seen in the sending is that the operators of the slashed calls
+  sent &ldquo;CQ DE&rdquo; before the call in 31 percent of the texts, those of the bare call in 3, which is a
+  difference, not a demonstrated cause. And no release note of the program describes a preference for known calls
+  in CW: its notes mention <code>MASTER.SCP</code> only for checking RTTY calls (v2026.11.15-3), and those of
+  v2026.12.01 describe no change to how calls are read.</p>
   <p>The classification of &sect;&nbsp;1.3 counts a fragment as a misattributed caller: <code>II2Z</code> is
   more than two edits from <code>II2ZME/3</code>, so it is not a garble, and four or more skimmers spotted it, so it
   is corroborated, though nearly all of them ran the same program. It is a garble of the runner's call, and from this
@@ -1553,7 +1588,7 @@ th.n{text-align:center}
     <li>for the same-continent Sweepstakes baseline in <a href="#ss-continent">&sect;&nbsp;1.3</a>:
     the RBN archives of November 3&ndash;9 and the RBN node list of November 18, which gives each
     skimmer's continent;</li>
-    <li>for <a href="#s11-9">&sect;&nbsp;1.9</a>: the RBN archives of November 1 to December 9, the RBN's detailed
+    <li>for <a href="#s11-9">&sect;&nbsp;1.9</a>: the RBN archives of November 1 to December 9, Super Check Partial's <code>MASTER.SCP</code> of 2026 December 11, the RBN's detailed
     node list for each day, and cluster.ubersdr.org's records of 80 sampled (spotted call, node) pairs from the
     cells <code>II2ZME</code> held on December 7 to 9, fetched on December 10 within its seven-day window,
     QRZ.com's page for <code>II2ZME</code>, <code>UberSDR Skimmer</code>'s release notes of v2026.12.01 and
@@ -2691,7 +2726,7 @@ th.n{text-align:center}
   returns for North American contests on 160 m.</p>
 
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 December 10. Document v1.74.</p>
+  Network archives through 2026 December 10. Document v1.75.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
