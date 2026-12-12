@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15m Great Circle Activity — ARRL RTTY Rou
+<!-- seo:begin -->
+<meta name="description" content="ARRL RTTY Roundup 2027: 15m activity seen from K1TTT (FN32) across the UTC day, a rolling 30-minute window of about 83 days of spots on an azimuthal map.">
+<link rel="canonical" href="https://k1mk-7388.github.io/ContestPages/ARRLRU2027/polar-15m.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K1TTT Contest Pages">
+<meta property="og:title" content="15m Great Circle Activity — ARRL RTTY Roundup 2027">
+<meta property="og:description" content="ARRL RTTY Roundup 2027: 15m activity seen from K1TTT (FN32) across the UTC day, a rolling 30-minute window of about 83 days of spots on an azimuthal map.">
+<meta property="og:url" content="https://k1mk-7388.github.io/ContestPages/ARRLRU2027/polar-15m.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "15m Great Circle Activity — ARRL RTTY Roundup 2027", "description": "ARRL RTTY Roundup 2027: 15m activity seen from K1TTT (FN32) across the UTC day, a rolling 30-minute window of about 83 days of spots on an azimuthal map.", "url": "https://k1mk-7388.github.io/ContestPages/ARRLRU2027/polar-15m.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "K1TTT Contest Pages", "url": "https://k1mk-7388.github.io/ContestPages/"}, "author": {"@type": "Person", "name": "K1MK"}}</script>
+<!-- seo:end -->ndup 2027</title>
+<style>
+body{margin:0;background:#0b0e14;color:#c8cede;
+  font:13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px}
+h1{font-size:17px;font-weight:650;margin:0 0 2px}
+.sub{color:#7d8598;font-size:12px;margin:0 0 10px}
+#stage{display:block;width:100%;max-width:940px;margin:0 auto;
+  border-radius:10px;background:#cfe3f2}
+.bar{display:flex;gap:14px;align-items:center;margin:10px 0 4px;
+  flex-wrap:wrap}
+button{background:#1d2534;color:#c8cede;border:1px solid #303b52;
+  border-radius:6px;padding:5px 14px;font:inherit;cursor:pointer}
+button:hover{background:#273248}
+input[type=range]{width:220px;accent-color:#e8a33d}
+.clock{font:600 15px ui-monospace,Consolas,monospace;color:#e8a33d;
+  min-width:96px}
+.lbl{color:#7d8598;font-size:12px}
+</style>
+<div class="wrap">
+<h1>15m activity — rolling 30-minute window</h1>
+<p class="sub">Spots to/from FN32&nbsp;±&nbsp;1 grid square, 83.3 days
+pooled by UTC time of day (2026-09-20 07:32:00 .. 2026-12-12 14:47:12). Azimuthal equidistant centered on
+K1TTT (FN32LL): bearing reads straight off the map and distance is
+radial. The faint lattice is the grid-field grid.
+The 30-minute window slides 1 minute per frame, 1440 frames looping the
+day from 1800Z to 1800Z (the contest clock); the clock shows the
+window's center. Each active square is drawn at its true
+2°×1° footprint and colored on a heat ramp by log spot count
+(normalized to the day's busiest square) raised to the contrast
+exponent &gamma; — default 2.5, slider below; &gamma;=1 is the bare log,
+and the linear toggle swaps the log for v/vmax (the drawn windows span
+~4 dex, so linear shows only where the volume is).
+The raw day/night swing is real: 15m Europe runs 50–60× between its
+afternoon peak and 03Z. Shading is drawn for the contest date (2–3 Jan): a light
+band from sunset to the end of nautical twilight (sun 12° down), full
+night beyond, with the sun at the subsolar point. Auroral ovals are the nominal Kp≈2 extent (66–74°
+geomagnetic).</p>
+<canvas id="stage" width="1400" height="1400"></canvas>
+<div class="bar">
+  <button id="play">Pause</button>
+  <span class="clock" id="clock"></span>
+  <input type="range" id="scrub" min="0" max="1439" value="0">
+  <span class="lbl">speed</span>
+  <input type="range" id="speed" min="5" max="60" value="24" style="width:110px">
+  <span class="lbl" id="fps"></span>
+  <span class="lbl">contrast</span>
+  <input type="range" id="gam" min="10" max="40" value="25" style="width:110px">
+  <span class="lbl" id="gaml"></span>
+  <span class="lbl"><label><input type="radio" name="scale" id="sclog" checked> log</label>
+  <label><input type="radio" name="scale" id="sclin"> linear</label></span>
+</div>
+</div>
+<script src="../polar-countries.js"></script>
+<script src="polar-15m.data.js"></script>
+<script>
+'use strict';
+const GRIDS=window.POLAR_GRIDS, COUNTRIES=window.POLAR_COUNTRIES, NB=1440, WIN=30;
+const RINGS='none', OVERLAY='grid';
+const ZONES=[], ZLAB=[];
+const cv=document.getElementById('stage'), g=cv.getContext('2d');
+const W=cv.width, CX=W/2, CY=W/2, R=W/2-46;      // r: 0 at K1TTT, R at antipode
+const RAD=Math.PI/180, HLAT=42.4792*RAD, HLON=-73.0417*RAD;
+const SH=Math.sin(HLAT), CHm=Math.cos(HLAT);
+function proj(lat,lon){
+  const p=lat*RAD, dl=lon*RAD-HLON;
+  const sp=Math.sin(p), cp=Math.cos(p), cd=Math.cos(dl);
+  const cosd=Math.min(1,Math.max(-1,SH*sp+CHm*cp*cd));
+  const d=Math.acos(cosd);
+  const az=Math.atan2(Math.sin(dl)*cp, CHm*sp-SH*cp*cd);
+  const r=d/Math.PI*R;
+  return [CX+r*Math.sin(az), CY-r*Math.cos(az)]; // north up, east right
+}
+function cellPath(q){
+  // the square's true 2x1-degree footprint, lon edges subdivided so the
+  // parallels curve; built once as a Path2D per square
+  const lo=(q.charCodeAt(0)-65)*20-180+(+q[2])*2;
+  const la=(q.charCodeAt(1)-65)*10-90+(+q[3]);
+  const P=[[la,lo],[la,lo+1],[la,lo+2],[la+1,lo+2],[la+1,lo+1],[la+1,lo]];
+  const p=new Path2D();
+  P.forEach(([lat,lon],i)=>{const[x,y]=proj(lat,lon); i?p.lineTo(x,y):p.moveTo(x,y);});
+  p.closePath(); return p;
+}
+function ramp(t){
+  let r,gg,bb;
+  if(t<0.5){const u=t*2; r=255-20*u; gg=225-115*u; bb=140-110*u;}
+  else{const u=(t-0.5)*2; r=235-85*u; gg=110-100*u; bb=30-20*u;}
+  return `rgba(${r|0},${gg|0},${bb|0},${0.45+0.5*t})`;
+}
+// ---- static background, drawn once ----
+const bg=document.createElement('canvas'); bg.width=bg.height=W;
+const b=bg.getContext('2d');
+(function(){
+  b.fillStyle='#cfe3f2'; b.fillRect(0,0,W,W);
+  b.beginPath(); b.arc(CX,CY,R,0,7); b.fillStyle='#c6def0'; b.fill();
+  // countries: fill + outline. Long straight segments in lon/lat (treaty
+  // borders, the 49th parallel) must curve in a polar projection, so every
+  // segment is subdivided to ~2-degree steps before projecting.
+  function addRing(ring){
+    for(let i=0;i<ring.length;i++){
+      const [lo1,la1]=ring[i];
+      if(!i){const[x,y]=proj(la1,lo1); b.moveTo(x,y); continue;}
+      const [lo0,la0]=ring[i-1];
+      const n=Math.max(1,Math.ceil(Math.max(Math.abs(lo1-lo0),Math.abs(la1-la0))/2));
+      for(let s=1;s<=n;s++){
+        const[x,y]=proj(la0+(la1-la0)*s/n, lo0+(lo1-lo0)*s/n);
+        b.lineTo(x,y);
+      }
+    }
+    b.closePath();
+  }
+  b.fillStyle='#d5e8cf';
+  b.strokeStyle='rgba(90,110,90,.6)'; b.lineWidth=0.9;
+  for(const poly of COUNTRIES){
+    b.beginPath();
+    for(const ring of poly) addRing(ring);
+    b.fill('evenodd'); b.stroke();
+  }
+  // graticule and named parallels are curves in this frame: sample them
+  function sampled(fn,n){b.beginPath();
+    for(let i=0;i<=n;i++){const[x,y]=proj(...fn(i/n)); i?b.lineTo(x,y):b.moveTo(x,y);}
+    b.stroke();}
+  const parallel=(lat,style,dash,w)=>{b.save();b.setLineDash(dash);
+    b.strokeStyle=style;b.lineWidth=w;
+    sampled(t=>[lat,-180+360*t],420);b.restore();};
+  if(OVERLAY!=='waz'){
+    // field lattice: 20-degree meridians, 10-degree parallels
+    b.strokeStyle='rgba(60,80,110,.20)'; b.lineWidth=1;
+    for(let lon=-180;lon<180;lon+=20) sampled(t=>[-90+180*t,lon],200);
+    for(let lat=-80;lat<=80;lat+=10)
+      parallel(lat,'rgba(60,80,110,.20)',[],1);
+  }else{
+    // CQ zone boundaries -- the multipliers in this contest. Segments are
+    // subdivided like the country outlines so boundaries that run along a
+    // meridian curve correctly instead of cutting a chord.
+    b.save();
+    b.strokeStyle='rgba(150,40,120,.55)'; b.lineWidth=1.2;
+    b.lineJoin='round';
+    for(const ring of ZONES){
+      b.beginPath();
+      for(let i=0;i<ring.length;i++){
+        const [lo1,la1]=ring[i];
+        if(!i){const[x,y]=proj(la1,lo1); b.moveTo(x,y); continue;}
+        const [lo0,la0]=ring[i-1];
+        const n=Math.max(1,Math.ceil(Math.max(Math.abs(lo1-lo0),
+                                              Math.abs(la1-la0))/2));
+        for(let k=1;k<=n;k++){
+          const[x,y]=proj(la0+(la1-la0)*k/n, lo0+(lo1-lo0)*k/n);
+          b.lineTo(x,y);
+        }
+      }
+      b.closePath(); b.stroke();
+    }
+    b.restore();
+  }
+  parallel(0,'rgba(45,65,95,.55)',[],1.6);          // equator
+  parallel(66.56,'rgba(40,90,170,.55)',[6,5],1.2);    // arctic circle
+  parallel(-66.56,'rgba(40,90,170,.55)',[6,5],1.2);   // antarctic circle
+  // Distance is radial in this projection, so constant-range bands are exact
+  // circles. Under WW Digi rules they are the point steps, and worth the ink.
+  // CQ WW scores by continent, where range buys nothing, so RINGS==='none'
+  // drops them rather than drawing six circles over the activity that no
+  // decision depends on.
+  b.font='12px system-ui,sans-serif';
+  b.textAlign='center'; b.textBaseline='middle';
+  for(let k=1;RINGS!=='none'&&k<=6;k++){
+    const r=3000*k/20015*R;
+    const lab=RINGS==='pts' ? (k+1)+' pts' : (3*k)+'k km';
+    b.save(); b.strokeStyle='rgba(185,105,10,.65)'; b.setLineDash([7,5]);
+    b.lineWidth=1.5; b.beginPath(); b.arc(CX,CY,r,0,7); b.stroke(); b.restore();
+    b.save(); b.font='700 14px system-ui,sans-serif';
+    b.strokeStyle='rgba(255,255,255,.9)'; b.lineWidth=3.5; b.lineJoin='round';
+    b.strokeText(lab, CX, CY-r-10);
+    b.fillStyle='rgba(150,80,0,.95)';
+    b.fillText(lab, CX, CY-r-10); b.restore();
+  }
+  // the bearing ring: a solid black rim with ticks every 10 degrees and
+  // labels every 30
+  b.strokeStyle='#000'; b.lineWidth=2.2;
+  b.beginPath(); b.arc(CX,CY,R,0,7); b.stroke();
+  b.lineWidth=1.4;
+  for(let az=0;az<360;az+=10){
+    const a=az*RAD, s=Math.sin(a), c=Math.cos(a), t=az%30?6:11;
+    b.beginPath(); b.moveTo(CX+R*s,CY-R*c);
+    b.lineTo(CX+(R+t)*s,CY-(R+t)*c); b.stroke();
+    if(az%30===0){b.fillStyle='#000';
+      b.font='600 13px system-ui,sans-serif';
+      b.fillText(String(az),CX+(R+28)*s,CY-(R+28)*c);
+      b.font='12px system-ui,sans-serif';}
+  }
+  // auroral ovals, Kp~2: 66..74 deg geomagnetic around the dipole poles
+  const gmN=[80.9,-72.7], gmS=[-80.9,107.3];
+  function gmRing(pole,colat){
+    const [plat,plon]=pole, out=[];
+    const p1=plat*Math.PI/180, l1=plon*Math.PI/180, d=colat*Math.PI/180;
+    for(let i=0;i<=128;i++){
+      const az=i/128*2*Math.PI;
+      const lat=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(az));
+      const lon=l1+Math.atan2(Math.sin(az)*Math.sin(d)*Math.cos(p1),
+                              Math.cos(d)-Math.sin(p1)*Math.sin(lat));
+      out.push([lat*180/Math.PI,((lon*180/Math.PI+540)%360)-180]);
+    }
+    return out;
+  }
+  for(const pole of [gmN,gmS]){
+    const inner=gmRing(pole,16), outer=gmRing(pole,24);   // 74 and 66 gm lat
+    b.beginPath();
+    outer.forEach(([lat,lon],i)=>{const[x,y]=proj(lat,lon); i?b.lineTo(x,y):b.moveTo(x,y);});
+    inner.slice().reverse().forEach(([lat,lon])=>{const[x,y]=proj(lat,lon); b.lineTo(x,y);});
+    b.closePath(); b.fillStyle='rgba(20,140,80,.12)'; b.fill();
+    for(const ring of [inner,outer]){
+      b.beginPath();
+      ring.forEach(([lat,lon],i)=>{const[x,y]=proj(lat,lon); i?b.lineTo(x,y):b.moveTo(x,y);});
+      b.strokeStyle='rgba(20,140,80,.5)'; b.setLineDash([3,4]);
+      b.lineWidth=1.1; b.stroke(); b.setLineDash([]);
+    }
+  }
+  // field labels, skipped near the rim where the lattice collapses
+  b.fillStyle='rgba(70,80,95,.5)'; b.textAlign='center';
+  b.textBaseline='middle'; b.font='11px system-ui,sans-serif';
+  if(OVERLAY!=='waz'){
+    for(let f1=0;f1<18;f1++)for(let f2=0;f2<18;f2++){
+      const lat=f2*10-90+5, lon=f1*20-180+10;
+      const[x,y]=proj(lat,lon);
+      if(Math.hypot(x-CX,y-CY)>0.93*R)continue;   // antipode smear zone
+      b.fillText(String.fromCharCode(65+f1)+String.fromCharCode(65+f2),x,y);
+    }
+  }
+  // Zone numbers are NOT drawn here: the background is painted under the
+  // activity, and the densest zones -- exactly the ones worth labeling --
+  // would be buried by their own dots. They go on the foreground instead.
+  // color legend, bottom-left corner outside the map circle
+  b.save();
+  for(let i=0;i<=140;i++){
+    b.fillStyle=ramp(i/140); b.fillRect(34+i,W-56,1,14);
+  }
+  b.strokeStyle='rgba(60,70,85,.8)'; b.lineWidth=1;
+  b.strokeRect(33.5,W-56.5,142,15);
+  b.fillStyle='rgba(55,65,80,.95)'; b.font='12px system-ui,sans-serif';
+  b.textAlign='left'; b.fillText('few', 34, W-66);
+  b.textAlign='right'; b.fillText('busiest', 175, W-66);
+  b.textAlign='center';
+  b.restore();
+  // home
+  const[hx,hy]=proj(42.48,-73.04);
+  b.strokeStyle='#c22318'; b.lineWidth=1.8;
+  b.beginPath(); b.moveTo(hx-7,hy); b.lineTo(hx+7,hy);
+  b.moveTo(hx,hy-7); b.lineTo(hx,hy+7); b.stroke();
+})();
+// ---- animation ----
+// decode the base64 Uint16 histograms, then precompute rolling sums
+function dec(s){const b=atob(s), n=b.length>>1, a=new Uint16Array(n);
+  for(let i=0;i<n;i++)a[i]=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);
+  return a;}
+const CELL={}, WS={};
+let vmax=1;
+for(const q in GRIDS){
+  CELL[q]=cellPath(q);
+  const h=dec(GRIDS[q]), w=new Float32Array(NB);
+  let s=0; for(let i=0;i<WIN;i++)s+=h[i];
+  for(let i=0;i<NB;i++){w[i]=s; if(s>vmax)vmax=s; s+=h[(i+WIN)%NB]-h[i];}
+  WS[q]=w;
+}
+const LM=Math.log1p(vmax);
+let frame=0, playing=true, fps=24, acc=0, last=0, GAM=2.5, LIN=false;
+const scrub=document.getElementById('scrub'), clock=document.getElementById('clock');
+// Solar terminator for the contest date (29-30 Aug, declination +9.2deg),
+// at the window's central time. The night side is the great circle 90deg
+// from the subsolar point; in this projection that is a closed curve, and
+// which side is night is decided by testing the antisolar point.
+const DECL=-22.9;
+function shadeNight(f){
+  const h=((f+15)%1440)/60, lonss=(12-h)*15, p1=DECL*RAD, l1=lonss*RAD;
+  const[ax,ay]=proj(-DECL,lonss+180);          // antisolar point = mid-night
+  // A ring of constant sun elevation is a small circle at colatitude
+  // 90+e from the subsolar point. Adaptive sampling as before: segments
+  // bisect until short in pixels, so the curve stays smooth through the
+  // map antipode around local sunrise/sunset.
+  function ring(colat){
+    const cd=Math.cos(colat*RAD), sd=Math.sin(colat*RAD);
+    function tp(az){
+      const sl=Math.sin(p1)*cd+Math.cos(p1)*sd*Math.cos(az);
+      const lat=Math.asin(sl);
+      const lon=l1+Math.atan2(Math.sin(az)*sd*Math.cos(p1),cd-Math.sin(p1)*sl);
+      return proj(lat/RAD,lon/RAD);
+    }
+    const pts=[];
+    function seg(a0,P0,a1,P1,d){
+      if(d>=11||Math.hypot(P1[0]-P0[0],P1[1]-P0[1])<6){pts.push(P1);return;}
+      const am=(a0+a1)/2, Pm=tp(am);
+      seg(a0,P0,am,Pm,d+1); seg(am,Pm,a1,P1,d+1);
+    }
+    let P0=tp(0); pts.push(P0);
+    for(let i=1;i<=180;i++){
+      const a1=i/180*2*Math.PI, P1=tp(a1);
+      seg((i-1)/180*2*Math.PI,P0,a1,P1,0); P0=P1;
+    }
+    return pts;
+  }
+  // Fill the side of the ring holding the antisolar point (sun below -e).
+  function shade(colat,fill,stroke,dash){
+    const pts=ring(colat);
+    const trace=()=>{g.moveTo(pts[0][0],pts[0][1]);
+      for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
+      g.closePath();};
+    g.save();
+    g.beginPath(); trace();
+    g.fillStyle=fill; g.strokeStyle=stroke; g.lineWidth=1.2;
+    if(dash)g.setLineDash(dash);
+    if(g.isPointInPath(ax,ay)){ g.fill(); g.stroke(); }
+    else{
+      g.stroke();
+      g.beginPath(); g.arc(CX,CY,R,0,7); trace();
+      g.fill('evenodd');
+    }
+    g.restore();
+  }
+  // twilight band: sunset to the end of nautical twilight (sun 12 deg
+  // down), then full night beyond -- the shades stack
+  shade(90,'rgba(15,25,60,.14)','rgba(150,100,10,.55)');
+  shade(102,'rgba(15,25,60,.22)','rgba(120,90,20,.45)',[5,4]);
+  // the sun: a marker at the subsolar point, always on the day side
+  const[sx,sy]=proj(DECL,lonss);
+  g.save();
+  g.strokeStyle='rgba(200,140,0,.9)'; g.lineWidth=1.6;
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4;
+    g.beginPath(); g.moveTo(sx+9*Math.cos(a),sy+9*Math.sin(a));
+    g.lineTo(sx+13*Math.cos(a),sy+13*Math.sin(a)); g.stroke();
+  }
+  g.beginPath(); g.arc(sx,sy,6,0,7);
+  g.fillStyle='#f6c453'; g.fill();
+  g.strokeStyle='rgba(180,110,0,.95)'; g.lineWidth=1.4; g.stroke();
+  g.restore();
+}
+function draw(f){
+  const m=(f+1080)%NB;   // frame 0 = the contest start hour
+  g.clearRect(0,0,W,W); g.drawImage(bg,0,0);
+  shadeNight(m);
+  g.save();
+  for(const q in GRIDS){
+    const v=WS[q][m];
+    if(!v)continue;
+    const t=Math.pow(LIN?v/vmax:Math.log1p(v)/LM,GAM);
+    g.fillStyle=ramp(t); g.fill(CELL[q]);
+  }
+  g.restore();
+  if(OVERLAY==='waz'){
+    g.save();
+    g.font='700 15px system-ui,sans-serif';
+    g.textAlign='center'; g.textBaseline='middle';
+    g.lineJoin='round';
+    for(const [n,lat,lon] of ZLAB){
+      const[x,y]=proj(lat,lon);
+      if(Math.hypot(x-CX,y-CY)>0.95*R)continue;   // antipode smear zone
+      g.strokeStyle='rgba(255,255,255,.9)'; g.lineWidth=3.5;
+      g.strokeText(String(n),x,y);
+      g.fillStyle='rgba(120,20,95,.95)'; g.fillText(String(n),x,y);
+    }
+    g.restore();
+  }
+  const mc=(m+15)%1440;                        // center of the 30-min window
+  const hh=n=>String(Math.floor(n/60)).padStart(2,'0')+String(n%60).padStart(2,'0');
+  clock.textContent=hh(mc)+'Z';
+  scrub.value=f;
+}
+function tick(t){
+  if(playing){acc+=(t-last);
+    if(acc>1000/fps){frame=(frame+1)%NB; acc=0; draw(frame);}}
+  last=t; requestAnimationFrame(tick);
+}
+document.getElementById('play').onclick=e=>{
+  playing=!playing; e.target.textContent=playing?'Pause':'Play';};
+scrub.oninput=e=>{playing=false;
+  document.getElementById('play').textContent='Play';
+  frame=+e.target.value; draw(frame);};
+const spd=document.getElementById('speed'),
+      fpsl=document.getElementById('fps');
+spd.oninput=e=>{fps=+e.target.value; fpsl.textContent=fps+' fps';};
+fpsl.textContent=fps+' fps';
+const gam=document.getElementById('gam'),
+      gaml=document.getElementById('gaml');
+gam.oninput=e=>{GAM=+e.target.value/10; gaml.textContent=GAM.toFixed(1);
+  if(!playing)draw(frame);};
+gaml.textContent=GAM.toFixed(1);
+const sclin=document.getElementById('sclin');
+for(const el of document.getElementsByName('scale'))
+  el.onchange=()=>{LIN=sclin.checked; if(!playing)draw(frame);};
+const hf=location.hash.match(/f=(\d+)/);
+if(hf){frame=Math.min(NB-1,+hf[1]); playing=false;
+  document.getElementById('play').textContent='Play';}
+if(/\blin\b/.test(location.hash)){LIN=true; sclin.checked=true;}
+const hg=location.hash.match(/g=(\d+)/);
+if(hg){GAM=+hg[1]/10; gam.value=hg[1]; gaml.textContent=GAM.toFixed(1);}
+draw(frame); requestAnimationFrame(tick);
+</script>
