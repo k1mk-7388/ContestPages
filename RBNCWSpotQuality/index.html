@@ -214,7 +214,7 @@ th.n{text-align:center}
   how often another skimmer confirms it; how often a cluster's quality filter lets it through; and
   whether its signal report is a measurement at all. The largest part of the excess was callers misattributed as runners: from October 10 to November 6 the <code>UberSDR Skimmer</code> nodes reported them on a median of 1.83 percent of their judged CW spots, against 0.76 percent for the reference skimmers. The excess outlasted CW fixes released on October 27 and November 16 (<a href="#s11-3">&sect;&nbsp;1.3</a>), and in CQ World-Wide DX CW, November 28&ndash;29, it nearly doubled the misattributed callers of the whole network (<a href="#s11-6">&sect;&nbsp;1.6</a>). In late December about 50 nodes were running the program and sending more than a fifth of the network's judged CW spots.</p>
   <p class="standfirst"><strong>The releases of November 30 and later mark a milestone: in North America, where most of its nodes are, <code>UberSDR Skimmer</code> came level with VE3NEA's CW Skimmer Server, the RBN's de facto baseline, and in contests it has stayed level; on quiet days a smaller excess has since appeared.</strong> Over the quiet days that followed, and in the first CWops Tests after CQ World-Wide DX CW, the nodes running those releases reported misattributed callers at the reference skimmers' rate (<a href="#s11-3">&sect;&nbsp;1.3</a>). In the ARRL 160-Meter Contest of December 4&ndash;6, the first CW contest since, the North American nodes on those releases reported them on 0.58 percent of their judged spots, against 0.63 for the other North American skimmers and 0.47 for a North American reference set chosen for the contest; they garbled a quarter to a third as often as either, and disagreed with the consensus less often than the other North American skimmers (<a href="#s11-7">&sect;&nbsp;1.7</a>). On the same signal at one station, the gap of about two to one closed; it has since stayed closed in one of the two pairs that can show it, and reopened in the other (<a href="#pairs">&sect;&nbsp;2</a>). In Europe the releases narrowed the excess without closing it: the seven European nodes running them still reported about 1.4 times the misattributed callers of the other skimmers in Europe, and in Great Britain of the other British skimmers, on quiet days and in the contest alike. In the text those nodes decoded, most of the difference reads as real CQs by a second station sharing the runner's frequency, which a consensus of one station to a frequency cannot credit, and a smaller part, about 0.15 points, as misattribution (<a href="#s11-8">&sect;&nbsp;1.8</a>). The rest of the excess on the network comes from nodes still on earlier releases. All of this rested at first on a week of quiet days, one week of CWops Tests, and one contest on one band. The nightly check (<a href="#appI-7">&sect;&nbsp;5.7</a>) has followed it since, and qualifies it. In North America the parity held through December 13. On the ten quiet days from December 14 to 25 the program's nodes there reported misattributed callers on 0.96 percent of their judged spots against 0.74 for the other North American skimmers, 1.3 times, where before the releases it was about twice; in Europe they ran 0.94 against 0.80, 1.2 times. On the busy weekends the two were level or nearly so: in North America 0.96 against 0.95 on December 19 and 20, and 1.24 against 1.41 on December 26 and 27, the weekend of the Stew Perry Topband Distance Challenge. In the CWops Tests of December 9 to 24 the program's nodes ran below the CW reference set in every week (<a href="#split-dec28">&sect;&nbsp;1.9</a>, <a href="#cwt">&sect;&nbsp;1.3</a>).</p>
-  <p class="standfirst" id="regression-standfirst"><strong>Continued monitoring has found a regression in the releases of December 1 and later.</strong> From December 5 to 20 the Italian special-event station <code>II2ZME</code>, with 16 activators signing /1, /3, /7, and /9, ran pile-ups from 160 to 10 m. All but one of the <code>UberSDR Skimmer</code> nodes on v2026.12.01 or later split its slashed calls in two and spotted the first half, <code>II2Z</code>, as a station calling CQ: when first measured, on December 5 to 9, every time, on every day, in every hour, at every code speed, whoever was operating. Nodes on the November releases did so in 5 to 18 percent of their spots of those calls, and all other skimmers in under 1 percent; two nodes that updated on December 7 went from 7 and 21 percent to every spot. Other portable calls, <code>W1AW/7</code> and <code>FY/DK7PE</code> among them, are spotted as before; what in these calls trips the program is not known, and its release notes describe no change to how calls are read (<a href="#s11-9">&sect;&nbsp;1.9</a>). Counted as a misattributed caller, by the classification the tables of &sect;&sect;&nbsp;1 to 5 use, the fragment raised the program's rate on December 7 to 9 to 1.04 percent in North America and 2.09 in Europe. It is a garble, a misreading of the runner's own call, and this document's December figures and the nightly check now count it as one (<a href="#split-dec16">&sect;&nbsp;1.9</a>). The event is over, but the program still splits other calls, and it has a second, older defect with slashed calls: it almost never spots one whole unless the suffix is a single digit, P, M, MM, B, or QRP. Of <code>W1AW/5NM</code>, <code>VE2PID/W7</code>, and their like it spots only the beginning (<a href="#suffix-dec28">&sect;&nbsp;1.9</a>).</p>
+  <p class="standfirst" id="regression-standfirst"><strong>Continued monitoring has found a regression in the releases of December 1 and later.</strong> From December 5 to 20 the Italian special-event station <code>II2ZME</code>, with 16 activators signing /1, /3, /7, and /9, ran pile-ups from 160 to 10 m. All but one of the <code>UberSDR Skimmer</code> nodes on v2026.12.01 or later split its slashed calls in two and spotted the first half, <code>II2Z</code>, as a station calling CQ: when first measured, on December 5 to 9, every time, on every day, in every hour, at every code speed, whoever was operating. Nodes on the November releases did so in 5 to 18 percent of their spots of those calls, and all other skimmers in under 1 percent; two nodes that updated on December 7 went from 7 and 21 percent to every spot. Other portable calls, <code>W1AW/7</code> and <code>FY/DK7PE</code> among them, are spotted as before; what in these calls trips the program is not known, and its release notes describe no change to how calls are read (<a href="#s11-9">&sect;&nbsp;1.9</a>). Counted as a misattributed caller, by the classification the tables of &sect;&sect;&nbsp;1 to 5 use, the fragment raised the program's rate on December 7 to 9 to 1.04 percent in North America and 2.09 in Europe. It is a garble, a misreading of the runner's own call, and this document's December figures and the nightly check now count it as one (<a href="#split-dec16">&sect;&nbsp;1.9</a>). The event is over, but the program still splits other calls, and it has a second, older defect with slashed calls: it almost never spots one whole unless what follows the slash is a single digit, P, M, MM, B, or QRP. Of <code>W1AW/5NM</code>, <code>VE2PID/W7</code>, and their like it spots only the beginning (<a href="#suffix-dec28">&sect;&nbsp;1.9</a>). <a href="#appW">Appendix F</a> follows those <code>W1AW</code> calls through the RBN itself, which assigned a foreign country to every one it archived whole.</p>
   <p class="standfirst">A second defect, also confined to CW, froze the signal reports of re-spots from about October 3 until a release of November 16 fixed it (<a href="#appI">&sect;&nbsp;5</a>). A confirmed rate,
   the usual check on a skimmer's quality, cannot see misattributed callers
   (<a href="#appH">&sect;&nbsp;3</a>); a cluster's quality filter stops most of them at a contest's peak,
@@ -304,7 +304,7 @@ th.n{text-align:center}
   <a href="#appB">Appendix A</a> gives the detail behind the CW excess;
   <a href="#appE">Appendix B</a> sets it against the network's long-term CW record;
   <a href="#appF">Appendix C</a> measures how many misattributed callers a busy CW band shows with
-  no defect; <a href="#appG">Appendix D</a> holds the search for other groups of skimmers with an excess, and the spots the RBN distributes but does not archive; and <a href="#appR">Appendix E</a> defines the reference sets every rate is read against, and how the nightly checks follow them.</p>
+  no defect; <a href="#appG">Appendix D</a> holds the search for other groups of skimmers with an excess, and the spots the RBN distributes but does not archive; and <a href="#appR">Appendix E</a> defines the reference sets every rate is read against, and how the nightly checks follow them. <a href="#appW">Appendix F</a> is about the RBN and not about one program: what it made of <code>W1AW</code> operating from many states at once.</p>
   <p class="meta">RBN data through 2026 December 27</p>
 
   <h2 id="s11">1 · The CW Excess and Its Resolution</h2>
@@ -1213,16 +1213,16 @@ th.n{text-align:center}
   52 times on December 24, v2026.12.23 included, where the other skimmers did so in 5.0 percent and none. The release notes of v2026.12.22-2, v2026.12.23, and v2026.12.27-4
   say nothing of it.</p>
   <p id="suffix-dec28">A second defect with slashed calls is older and simpler. From December 1 to 27, in the cells that a call with a
-  suffix held, as decided by the other skimmers alone, <code>UberSDR Skimmer</code> nodes on all releases spotted the call whole 45,574 times when the
-  suffix was a single digit, P, M, MM, B, or QRP. When it was anything else they did so once, against 7858 spots of the call's beginning: never
+  portable designation or other ending after the slash held, as decided by the other skimmers alone, <code>UberSDR Skimmer</code> nodes on all releases spotted the call whole 45,574 times when that
+  ending was a single digit, P, M, MM, B, or QRP. When it was anything else they did so once, against 7858 spots of the call's beginning: never
   <code>VE2PID/W7</code>, <code>IK2UWA/IN3</code>, <code>IV3JWY/N</code>, <code>KR4PMB/AG</code>, or <code>UR5ZEP/A</code>. The other skimmers spotted such calls
   whole 25,136 times and cut them short 3499. A prefix before the call, as in <code>FY/DK7PE</code>, is spotted whole. It is not a regression of
   December: from November 11 to 27, <code>UberSDR Skimmer</code> nodes spotted calls ending in a prefix and digit, like <code>K6RC/KL7</code>, whole 3 times and cut short 403.
   It looks like a rule in the program rather than a misreading, but the spots cannot say so, and the release notes do not mention one. It mattered little until
   December 23, when <code>W1AW</code> was on the air from several states at once under calls like <code>W1AW/5NM</code> and <code>W1AW/4GA</code>. The program's nodes spotted
-  none of those with a state in the suffix whole, and most of them as plain <code>W1AW</code>, a real call that names the wrong station; the other skimmers spotted
+  none of those with a state in the portable designation whole, and most of them as plain <code>W1AW</code>, a real call that names the wrong station; the other skimmers spotted
   them whole in 84 percent of theirs. Counted as garbles, these took the program's North American nodes from 1.24 percent garbled on
-  December 16 to 18 to 3.62 on December 21 to 25, against 2.18 for the other skimmers there.</p>
+  December 16 to 18 to 3.62 on December 21 to 25, against 2.18 for the other skimmers there. What became of these calls on the RBN is in <a href="#appW">Appendix F</a>.</p>
 
   <h2 id="pairs">2 · Same Signal, Two Programs</h2>
   <p>The most direct comparison of two programs is two skimmers at one station on one signal. The
@@ -1704,6 +1704,10 @@ th.n{text-align:center}
     23&ndash;24), 2025 (November 29&ndash;30), and 2026 (November 28&ndash;29) and of November 19, 20, and
     23 to 27, 2026, <code>UberSDR Skimmer</code>'s public mirror, and every saved copy of the RBN's detailed node list from November 9 to 30;</li>
     <li>for <a href="#eu-text">&sect;&nbsp;1.8</a>: cluster.ubersdr.org's records of the sampled ghost and correctly attributed CQs of December 1 to 6, fetched on December 7 within its seven-day window;</li>    <li>for <a href="#appR">Appendix E</a>: the RBN archives of CQ WW RTTY 2025 (September 27&ndash;28) and 2026 (September 26&ndash;27), Makrothen (October 10&ndash;11), JARL WW RTTY (October 17&ndash;18), WAE DX RTTY (November 14&ndash;15), the OK DX RTTY Contest (December 19), and the quiet days of October 12 to December 25, the CW days of October 10 to November 6 and November 19 to December 27, and every saved copy of the RBN's detailed node list;</li>
+    <li>for <a href="#appW">Appendix F</a>: the RBN archives of December 15 to 27, the WC2L AR-Cluster node's stream of December 23 and 24, cluster.ubersdr.org's records of the <code>W1AW</code> calls,
+    fetched on December 28 within its seven-day window, the RBN's detailed node list for each day, the ARRL's
+    <a href="https://www.arrl.org/news/all-states-on-board-for-arrl-america250-grand-finale-december-23-31">announcement</a>, AD1C's <a href="https://www.country-files.com/">country files</a> of December 24, and the ITU's
+    <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Documents/fxm-art19-sec3.pdf">extract of Article 19, Section III</a>;</li>
     <li>for <a href="#s11-7">&sect;&nbsp;1.7</a> and <a href="#s11-8">&sect;&nbsp;1.8</a>: the RBN archives of December 4 to 6, 2026, and December 5 to 7, 2025, for the ARRL 160-Meter Contest, of November 30 to December 4, 2026, for the quiet days, and the RBN's detailed node list for each day, for release and continent;</li>
     <li>for <a href="#appF-6">Appendix C.6</a>: cluster.ubersdr.org's records of the sampled spots, fetched on
     November 30 and December 1 within its seven-day window, and the RBN archives of November 25 to 29; for <code>VE3EID</code>, the
@@ -2954,8 +2958,97 @@ th.n{text-align:center}
   member's caller rate is never a reason. The other CW checks, and the tables of &sect;&sect;&nbsp;1 to 5, keep the
   seven, so that their series stay continuous.</p>
 
+  <h2 id="appW">Appendix F · W1AW from Every State</h2>
+  <p>The ARRL closed its America250 year with <code>W1AW</code> on the air from all 50 states, Puerto Rico, and Guam, from 0000Z December 23 to 2359Z
+  December 31. Several states in one call area were on at once, so most stations signed a three-character portable designation, the
+  call-area digit and the two-letter state abbreviation: <code>W1AW/5NM</code> for New Mexico, <code>W1AW/4GA</code> for Georgia. The ARRL's
+  <a href="https://www.arrl.org/news/all-states-on-board-for-arrl-america250-grand-finale-december-23-31">announcement</a> calls it a suffix; it is a
+  portable designation, and the difference matters below. This appendix covers the first five days, December 23 to 27, in CW and RTTY, the modes the RBN archived.</p>
+  <h3 id="appW-1">F.1 · A Foreign Country for Every One</h3>
+  <p>The RBN records a country for every spot it archives. In those five days its archive holds 18,688 spots of <code>W1AW</code> with a whole three-character
+  designation, and it assigned every one of them to a foreign country (<a href="#tab29">Table 29</a>). Not one was assigned to the United States. By continent, 9855 went to
+  Africa, 5026 to Asia, 2839 to Oceania, 472 to South America, and 496 to other countries of North America. The false entries swamped the true ones: 2601 of the 2603 spots the archive assigns to Nigeria in those
+  days are of <code>W1AW</code> or a misreading of it, and so are 93 percent of those for the Philippines, 96 percent of those for Liberia, and 72 percent of those for Zambia.</p>
+  <div class="scroll">
+    <table id="tab29">
+      <caption><strong>Table 29.</strong> The Country the RBN Assigned to <code>W1AW</code> with a Three-Character Portable Designation, December 23&ndash;27.</caption>
+      <tr><th>Country Assigned</th><th>Portable Designation</th><th class="n">Spots</th></tr>
+      <tr><td>Philippines</td><td><code>/4GA</code>, <code>/4FL</code></td><td class="n">2835</td></tr>
+      <tr><td>Nigeria</td><td><code>/5NM</code></td><td class="n">2569</td></tr>
+      <tr><td>Algeria</td><td><code>/7WA</code>, <code>/7WY</code>, <code>/7UT</code></td><td class="n">2432</td></tr>
+      <tr><td>Liberia</td><td><code>/5LA</code>, <code>/5MS</code></td><td class="n">1834</td></tr>
+      <tr><td>Japan</td><td><code>/8MI</code>, <code>/7MT</code></td><td class="n">1825</td></tr>
+      <tr><td>Zambia</td><td><code>/9IL</code>, <code>/9IN</code></td><td class="n">1424</td></tr>
+      <tr><td>West Malaysia</td><td><code>/9WI</code></td><td class="n">1133</td></tr>
+      <tr><td>Botswana</td><td><code>/8OH</code></td><td class="n">1019</td></tr>
+      <tr><td>Azerbaijan</td><td><code>/4KY</code></td><td class="n">795</td></tr>
+      <tr><td>China</td><td><code>/3PA</code>, <code>/3MD</code></td><td class="n">790</td></tr>
+      <tr><td>Peru</td><td><code>/4TN</code></td><td class="n">472</td></tr>
+      <tr><td>Sri Lanka</td><td><code>/4SC</code></td><td class="n">423</td></tr>
+      <tr><td>Mauritania</td><td><code>/5TX</code></td><td class="n">400</td></tr>
+      <tr><td>Mexico</td><td><code>/4AL</code></td><td class="n">264</td></tr>
+      <tr><td>Haiti</td><td><code>/4VA</code></td><td class="n">230</td></tr>
+      <tr><td>Libya</td><td><code>/5AR</code></td><td class="n">168</td></tr>
+      <tr><td>India</td><td><code>/8WV</code></td><td class="n">43</td></tr>
+      <tr><td>Yemen</td><td><code>/7OR</code></td><td class="n">12</td></tr>
+      <tr><td>Various</td><td>misread states, such as <code>/9TL</code> and <code>/8ME</code></td><td class="n">20</td></tr>
+      <tr><td>United States</td><td>none</td><td class="n">0</td></tr>
+      <tr><td>All</td><td></td><td class="n">18,688</td></tr>
+    </table>
+  </div>
+  <p>The country files AD1C issued on December 24, the event's second day, list 47 of the 48 contiguous-state calls one by one as the United States; <code>W1AW/6CA</code> is
+  missing. They had no effect on the archive: every whole spot of December 25, 26, and 27 is foreign too.</p>
+  <h3 id="appW-2">F.2 · What Article 19 Says</h3>
+  <p>None of these countries could have been right. Article 19 of the ITU Radio Regulations, <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Documents/fxm-art19-sec3.pdf">Section III</a>,
+  forms an amateur call sign (No. 19.68) from one character, which must be B, F, G, I, K, M, N, R, or W, or from two characters, followed in either case by a single digit
+  and then the rest of the call. The series 5NA to 5NZ is allocated to Nigeria, but a Nigerian amateur call has a digit after <code>5N</code>. In <code>5NM</code> the next character is a letter, so
+  <code>5NM</code> is not a valid amateur prefix, of Nigeria or of any other country.</p>
+  <p>There is one exception. In a half series, where the first two characters are allocated to more than one country, No. 19.68.1 requires the first three to identify the
+  nationality, with the digit after them. Among the series that begin with a digit only 3D is divided, 3DA to 3DM to Eswatini and 3DN to 3DZ to Fiji. The only actual conflicts between
+  a call-area digit with a postal abbreviation and an amateur prefix are therefore <code>/3DE</code>, Delaware, and <code>/3DC</code>, the District of Columbia, both in Eswatini's half.</p>
+  <p>The series that begin with 2 are a case of their own. All of them are allocated to the United Kingdom, and No. 19.50.1 lets the 2 alone identify the nationality, as it does
+  the letters above. But No. 19.68 leaves 2 out of the single characters that a digit may follow, so a British call that begins with 2 needs a letter before the digit.
+  <code>2E0XYX</code> has one, and complies: two characters, a digit, and three letters, the digit 0 being allowed to amateur stations by No. 19.69.
+  <code>2NY</code> and <code>2NJ</code>, New York and New Jersey, lie in the British block as <code>5NM</code> lies in the Nigerian, and fail in the same way, with a letter where the
+  digit belongs. They met the opposite fate. The country files list eight prefixes beginning with 2, and 2N is not among them; so
+  <code>/2NY</code> matched no country and is missing from the archive (<a href="#appW-3">F.3</a>), where <code>/5NM</code> became Nigeria. Which of the two befell a state
+  depended on the prefixes the files happen to list, not on the ITU's allocations.</p>
+  <p>The RBN and most amateur software do not make the distinction. Their results are those of a program that takes the longest listed prefix that begins the designation, finds <code>5N</code>, and
+  stops, without asking whether what follows could belong to an amateur call. Such a rule is readily spoofed. It fails at both ends here: it gives a country to designations that
+  cannot have one, and, to judge by the archive, finds none for <code>/3DE</code>, the one state whose designation does fall in a genuine three-character series.
+  A test drawn from Article 19 is short: a digit and two letters after the slash, unless they are in the 3D series, are not a country, and the call before the slash decides. It would have
+  corrected all 18,688 spots. It would also have cost nothing: from December 15 to 27 the archive has 61 spots of calls other than
+  <code>W1AW</code> with an ending of that form, none of them evidently a real operation from abroad; <code>II2ZME/7UP</code>, assigned to Algeria, is typical.
+  A list of calls, such as the country files now carry, corrects one event.</p>
+  <h3 id="appW-3">F.3 · The States the Archive Does Not Have</h3>
+  <p>No designation from call areas 0, 1, and 2 is in the archive whole, nor are <code>/3DE</code> and <code>/4NC</code>. The skimmers are not the reason. The WC2L
+  AR-Cluster node relays the RBN's spots as they are sent, and I have its stream without a break for December 23 and 24. In it <code>W1AW/1MA</code> was spotted whole
+  1692 times and <code>W1AW/4NC</code> 2061 times on those two days; in the archive, neither once. The 12 such calls spotted at least five times account for 8099
+  spots in the stream, and the archive has none of them, while it has every call whose designation resolves to a country. What the missing designations have in common is that
+  they begin with no listed prefix. Nearly every other call the stream has and the archive lacks is of the same kind, a misreading such as <code>O6DN</code> or
+  <code>2S8HH</code> that belongs to no country. The RBN evidently distributes such spots but does not archive them. A count drawn from the
+  archive alone therefore misses whole states, and would wrongly blame the skimmers.</p>
+  <h3 id="appW-4">F.4 · What the Skimmers Reported</h3>
+  <p>For the same two days I took the state each station was sending from the text the <code>UberSDR Skimmer</code> nodes decoded, requiring at least two nodes and seven in ten of those that read
+  a state to agree, or from a whole spot, and separated the stations by how they sent the call. <a href="#tab30">Table 30</a> gives the result.</p>
+  <div class="scroll">
+    <table id="tab30">
+      <caption><strong>Table 30.</strong> How Skimmers Spotted <code>W1AW</code> with a Three-Character Portable Designation, CW, as Relayed by WC2L, December 23&ndash;24.</caption>
+      <tr><th>Sent</th><th>Program</th><th class="n">Spots</th><th class="n">Whole</th><th class="n">Digit Only</th><th class="n">Plain <code>W1AW</code></th><th class="n">Other</th></tr>
+      <tr><td>Without a gap</td><td>Other programs</td><td class="n">20,774</td><td class="n">70.3%</td><td class="n">15.6%</td><td class="n">10.2%</td><td class="n">3.9%</td></tr>
+      <tr><td>Without a gap</td><td><code>UberSDR Skimmer</code></td><td class="n">6594</td><td class="n">0.0%</td><td class="n">20.8%</td><td class="n">73.7%</td><td class="n">5.4%</td></tr>
+      <tr><td>With a gap before the state</td><td>Other programs</td><td class="n">6423</td><td class="n">0.1%</td><td class="n">95.8%</td><td class="n">2.2%</td><td class="n">1.9%</td></tr>
+      <tr><td>With a gap before the state</td><td><code>UberSDR Skimmer</code></td><td class="n">2176</td><td class="n">0.0%</td><td class="n">97.4%</td><td class="n">1.7%</td><td class="n">1.0%</td></tr>
+    </table>
+  </div>
+  <p>When the designation was sent without a gap, the skimmers running other programs spotted it whole in 66 percent of their spots where it resembles a foreign prefix and in 75 percent where it does not.
+  The <code>UberSDR Skimmer</code> nodes never did. They reported mostly plain <code>W1AW</code>, which names no state, although the text they decoded often had it. That is the defect of
+  <a href="#suffix-dec28">&sect;&nbsp;1.9</a>, seen here in the spots as distributed and not only as archived.</p>
+  <p>The operators had a part in it. Many left a gap before the state, sending <code>W1AW/1 MA</code>, and then every program reported <code>W1AW/1</code>: a fair reading of what was
+  sent, but one that several states shared. Averaged over the five-minute periods of the five days with a <code>W1AW</code> station whose state I could tell, about four states were on at once; the most was 12.</p>
+
   <p class="foot">Prepared by K1MK (contact: k1mk at alum.mit.edu) · analysis of Reverse Beacon
-  Network archives through 2026 December 27. Document v1.79.</p>
+  Network archives through 2026 December 27. Document v1.81.</p>
   <p class="foot">Copyright &copy; 2026 Michael Keane K1MK. All rights reserved.</p>
 </div>
 </div>
