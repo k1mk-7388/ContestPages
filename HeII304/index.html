@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>He II 30.4 nm Solar Irradiance, F10.7, and the MUF</title>
+<!-- seo:begin -->
+<meta name="description" content="Daily He II 30.4 nm solar irradiance from GOES by Carrington rotation, with F10.7, Millstone Hill foF2, and the MUF and LUF from K1TTT to Berlin.">
+<link rel="canonical" href="https://k1mk-7388.github.io/ContestPages/HeII304/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K1TTT Contest Pages">
+<meta property="og:title" content="He II 30.4 nm Solar Irradiance, F10.7, and the MUF">
+<meta property="og:description" content="Daily He II 30.4 nm solar irradiance from GOES by Carrington rotation, with F10.7, Millstone Hill foF2, and the MUF and LUF from K1TTT to Berlin.">
+<meta property="og:url" content="https://k1mk-7388.github.io/ContestPages/HeII304/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "He II 30.4 nm Solar Irradiance, F10.7, and the MUF", "description": "Daily He II 30.4 nm solar irradiance from GOES by Carrington rotation, with F10.7, Millstone Hill foF2, and the MUF and LUF from K1TTT to Berlin.", "url": "https://k1mk-7388.github.io/ContestPages/HeII304/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "K1TTT Contest Pages", "url": "https://k1mk-7388.github.io/ContestPages/"}, "author": {"@type": "Person", "name": "K1MK"}}</script>
+<!-- seo:end -->
+<style>
+:root{color-scheme:light;--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;
+--page:#faf9f7;--color-panel:#ffffff;--ink:#191713;--cds-text-secondary:#4d483f;--color-fg-muted:#4d483f;
+--color-border-line:#d8d4cc;--cds-border:#d8d4cc;--cds-chart-axis:#a8a49b;--cds-chart-grid:#e8e6e0;
+--cds-chart-muted:#a8a49b;--cds-chart-reference:#4d483f;--cds-surface-popover:#ffffff;
+--cds-shadow-popover:0 2px 10px rgba(0,0,0,.16);--cds-radius:8px;
+--cds-font-size-title:28px;--cds-font-size-heading:18px;--cds-font-size-body:14.5px;--cds-font-size-caption:12.5px;
+--cds-font-weight-medium:600;--cds-gap-xs:5px;--cds-gap-sm:7px;--cds-gap-md:12px;--cds-gap-lg:20px;
+--cds-pad-xs:5px;--cds-pad-sm:7px;--cds-pad-md:11px;--cds-pad-lg:17px;--font-anthropic-serif:inherit}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;
+--series-4:#d28e05;--page:#14130f;--color-panel:#1d1b16;--ink:#eeeadf;--cds-text-secondary:#b6b0a1;
+--color-fg-muted:#b6b0a1;--color-border-line:#3a372e;--cds-border:#3a372e;--cds-chart-axis:#6b675c;
+--cds-chart-grid:#2e2b24;--cds-chart-muted:#7d786b;--cds-chart-reference:#b6b0a1;--cds-surface-popover:#28251e}}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--page);color:var(--ink)}
+.pubnav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:8px 20px;font:12px/1.4 system-ui,sans-serif;
+border-bottom:1px solid rgba(128,128,128,.35)}
+.pubnav a{color:inherit;opacity:.75;text-decoration:none}.pubnav a:hover{opacity:1;text-decoration:underline}
+.pubnav .here{font-weight:700}.pubnav .brand{font-weight:700;margin-right:8px}
+.hw{max-width:1100px;margin:0 auto;padding:30px 20px 60px}
+.hw .e3-title{font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+[hidden]{display:none!important}
+.hw .e3-chart{min-height:0}
+.dash-select{font:inherit;color:var(--ink);background:var(--color-panel);border:1px solid var(--cds-border);border-radius:6px;padding:4px 7px}
+
+  .e3 { display: flex; flex-direction: column; gap: var(--cds-gap-lg); max-width: 1100px; }
+  .e3-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .e3-take { font-size: var(--cds-font-size-body); margin: 0; line-height: 1.5; }
+  .e3-controls { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: center; }
+  .e3-controls label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; gap: var(--cds-gap-sm); align-items: center; }
+  .e3-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .e3-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .e3-chart { position: relative; min-height: 360px; }
+  .e3-chart svg { display: block; width: 100%; }
+  .e3-chart .tick text, .e3-chart .e3-lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .e3-chart .domain { stroke: var(--cds-chart-axis); }
+  .e3-chart .tick line { stroke: var(--cds-chart-axis); }
+  .e3-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin: 0; padding: 0; list-style: none; }
+  .e3-legend li { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+  .e3-key-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dash-color-0, currentColor); }
+  .e3-key-line { width: 18px; height: 0; border-top: 2px solid var(--color-fg-muted); }
+  .e3-key-dash { width: 18px; height: 0; border-top: 1.5px dashed var(--cds-chart-reference); }
+  .e3-note { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin: 0; line-height: 1.5; }
+  .e3-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+  .e3-tip .k { color: var(--cds-text-secondary); }
+  .e3-tablewrap { overflow-x: auto; }
+  .e3-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .e3-table th, .e3-table td { padding: var(--cds-pad-xs) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+  .e3-table th { font-weight: var(--cds-font-weight-medium); color: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .e3-table th:first-child, .e3-table td:first-child, .e3-table th:nth-child(2), .e3-table td:nth-child(2) { text-align: left; }
+  .e3 details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); }
+  .e3 details ul { font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); line-height: 1.5; padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<nav class="pubnav"><span class="brand">K1MK @ K1TTT</span><a href="../">Contest Pages</a> · <a href="../ARRLRU2027/">ARRL RTTY Roundup 2027</a> · <span class="here">He II 30.4 nm</span></nav>
+<main class="hw">
+<script src="data.js"></script>
+<script>
+/* Minimal stand-ins for the dashboard host's chart runtime and the few D3 functions the page
+   uses, so the public copy has no outside dependencies. Written for tools/package_heii.py. */
+const dash = (() => {
+  const calcs = {}, memo = {}, draws = {};
+  const css = getComputedStyle(document.documentElement);
+  const get = (id) => {
+    if (id in memo) return memo[id];
+    if (HEII[id]) return (memo[id] = HEII[id]);
+    if (calcs[id]) return (memo[id] = calcs[id].fn(...calcs[id].inputs.map(get)));
+    throw new Error('no dataset ' + id);
+  };
+  const run = (name) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+    try { draws[name](el); } catch (e) { console.error('draw ' + name, e); el.textContent = '—'; }
+  });
+  return {
+    calc: (id, o) => { calcs[id] = o; },
+    data: (id) => { try { return { status: 'ok', data: get(id) }; } catch (e) { console.error(e); return { status: 'error', data: null }; } },
+    draw: (name, fn) => { if (fn) draws[name] = fn; if (draws[name]) run(name); },
+    redraw: () => Object.keys(draws).forEach(run),
+    colors: [1, 2, 3, 4].map((i) => 'var(--series-' + i + ')'),
+  };
+})();
+
+const d3 = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const HTML = new Set(['div', 'span']);
+  class Sel {
+    constructor(nodes, parent) { this.n = nodes; this.parent = parent; }
+    node() { return this.n[0] || null; }
+    each(f) { this.n.forEach((e, i) => f(e, e.__data__, i)); return this; }
+    append(tag) {
+      return new Sel(this.n.map((p) => {
+        const e = HTML.has(tag) ? document.createElement(tag) : document.createElementNS(NS, tag);
+        e.__data__ = p.__data__; p.appendChild(e); return e;
+      }));
+    }
+    attr(k, v) { return this.each((e, d, i) => { const x = typeof v === 'function' ? v(d, i) : v; if (x === null) e.removeAttribute(k); else e.setAttribute(k, x); }); }
+    style(k, v) { return this.each((e, d, i) => { const x = typeof v === 'function' ? v(d, i) : v; if (x === null) e.style.removeProperty(k); else e.style.setProperty(k, x); }); }
+    text(v) { return this.each((e, d, i) => { e.textContent = typeof v === 'function' ? v(d, i) : v; }); }
+    on(type, f) { return this.each((e) => e.addEventListener(type, (ev) => f(ev, e.__data__))); }
+    call(f) { f(this); return this; }
+    remove() { this.n.forEach((e) => e.remove()); return this; }
+    replaceChildren() { this.n.forEach((e) => e.replaceChildren()); return this; }
+    select(q) { return new Sel(this.n.map((e) => e.querySelector(q)).filter(Boolean)); }
+    selectAll(q) { return new Sel(this.n.flatMap((e) => [...e.querySelectorAll(q)]), this.n[0]); }
+    data(arr) { this.pending = arr; return this; }
+    join(tag) {               // the page only ever joins onto an empty group
+      return new Sel(this.pending.map((d) => { const e = document.createElementNS(NS, tag); e.__data__ = d; this.parent.appendChild(e); return e; }));
+    }
+  }
+  const step = (a, b, n) => {   // D3's tick step: 1, 2 or 5 times a power of ten
+    const raw = (b - a) / Math.max(1, n), p = Math.floor(Math.log10(raw)), e = raw / 10 ** p;
+    const f = e >= Math.sqrt(50) ? 10 : e >= Math.sqrt(10) ? 5 : e >= Math.sqrt(2) ? 2 : 1;
+    return p < 0 ? { inv: 10 ** -p / f } : { inv: 1 / (f * 10 ** p) };
+  };
+  const ticks = (a, b, n) => {
+    const { inv } = step(a, b, n), out = [];
+    for (let i = Math.ceil(a * inv - 1e-9); i <= b * inv + 1e-9; i++) out.push(i / inv);
+    return out;
+  };
+  const scale = (date) => {
+    let D = [0, 1], R = [0, 1];
+    const s = (v) => R[0] + (v - D[0]) / (D[1] - D[0]) * (R[1] - R[0]);
+    s.domain = (d) => (d ? (D = d.map(Number), s) : D.slice());
+    s.range = (r) => (r ? (R = r.slice(), s) : R.slice());
+    s.invert = (p) => { const v = D[0] + (p - R[0]) / (R[1] - R[0]) * (D[1] - D[0]); return date ? new Date(v) : v; };
+    s.ticks = (n) => (n && n.range ? n.range(D[0], D[1]) : ticks(D[0], D[1], n));
+    s.nice = () => {
+      let last;
+      for (let k = 0; k < 10; k++) {
+        const { inv } = step(D[0], D[1], 10);
+        if (inv === last) break;
+        D = [Math.floor(D[0] * inv + 1e-9) / inv, Math.ceil(D[1] * inv - 1e-9) / inv]; last = inv;
+      }
+      return s;
+    };
+    return s;
+  };
+  const axis = (side) => (sc) => {
+    let arg = 10, vals = null, fmt = String, outer = 6;
+    const horiz = side === 'bottom', sgn = side === 'left' ? -1 : 1;
+    const ax = (g) => {
+      const [r0, r1] = sc.range();
+      const end = outer * sgn;
+      g.attr('fill', 'none').attr('font-size', 10).attr('text-anchor', horiz ? 'middle' : side === 'left' ? 'end' : 'start');
+      g.append('path').attr('class', 'domain').attr('stroke', 'currentColor').attr('fill', 'none')
+        .attr('d', horiz ? `M${r0},${end}V0H${r1}V${end}` : `M${end},${r0}H0V${r1}H${end}`);
+      for (const v of vals || sc.ticks(arg)) {
+        const p = sc(v);
+        const t = g.append('g').attr('class', 'tick').attr('transform', horiz ? `translate(${p},0)` : `translate(0,${p})`);
+        t.append('line').attr('stroke', 'currentColor').attr(horiz ? 'y2' : 'x2', 6 * sgn);
+        t.append('text').attr('fill', 'currentColor').attr(horiz ? 'y' : 'x', 9 * sgn).attr('dy', horiz ? '0.71em' : '0.32em').text(fmt(v));
+      }
+    };
+    ax.ticks = (a) => { arg = a; return ax; };
+    ax.tickValues = (v) => { vals = v; return ax; };
+    ax.tickFormat = (f) => { fmt = f; return ax; };
+    ax.tickSizeOuter = (v) => { outer = v; return ax; };
+    return ax;
+  };
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const p2 = (v) => String(v).padStart(2, '0');
+  const vals = (a, f) => a.map(f || ((x) => x)).filter((v) => v !== null && v !== undefined && v === v);
+  const max = (a, f) => vals(a, f).reduce((m, v) => (m === undefined || v > m ? v : m), undefined);
+  const min = (a, f) => vals(a, f).reduce((m, v) => (m === undefined || v < m ? v : m), undefined);
+  return {
+    select: (e) => new Sel([e]),
+    scaleLinear: () => scale(false), scaleUtc: () => scale(true),
+    axisBottom: axis('bottom'), axisLeft: axis('left'), axisRight: axis('right'),
+    max, min, extent: (a, f) => [min(a, f), max(a, f)],
+    range: (a, b, s) => { const o = []; for (let i = 0, n = Math.ceil((b - a) / s); i < n; i++) o.push(a + i * s); return o; },
+    bisector: (f) => ({ center: (a, x) => { let k = 0; for (let i = 1; i < a.length; i++) if (Math.abs(f(a[i]) - x) < Math.abs(f(a[k]) - x)) k = i; return k; } }),
+    pointer: (ev) => { const svg = ev.currentTarget.ownerSVGElement, q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; },
+    line: () => { let X = (d) => d[0], Y = (d) => d[1]; const l = (a) => 'M' + a.map((d) => X(d).toFixed(2) + ',' + Y(d).toFixed(2)).join('L'); l.x = (f) => { X = f; return l; }; l.y = (f) => { Y = f; return l; }; return l; },
+    format: (spec) => (v) => (v < 0 ? '−' : '') + (spec === 'd' ? String(Math.round(Math.abs(v))) : Math.abs(v).toFixed(+spec.match(/\.(\d)f/)[1])),
+    utcFormat: (spec) => (t) => spec.replace(/%(-?[A-Za-z])/g, (_, c) => ({ Y: t.getUTCFullYear(), B: MON[t.getUTCMonth()], b: MON[t.getUTCMonth()].slice(0, 3), '-d': t.getUTCDate(), H: p2(t.getUTCHours()), M: p2(t.getUTCMinutes()) })[c]),
+    utcMonth: { every: (k) => ({ range: (a, b) => {
+      const o = [], s = new Date(a); let y = s.getUTCFullYear(), m = s.getUTCMonth();
+      for (;; m++) { const t = Date.UTC(y, m, 1); if (t > b) return o; if (t >= a && new Date(t).getUTCMonth() % k === 0) o.push(new Date(t)); } } }) },
+  };
+})();
+</script>
+
+
+<div class="e3">
+  <h1 class="e3-title" id="title">He II 30.4 nm Solar Irradiance, Last Six Rotations</h1>
+
+  <p class="e3-take" id="takeaway" data-read lang="en">The <span data-draw="hl-sat">—</span> whole-disk He II 30.4 nm irradiance <span data-draw="hl-basis">—</span> averaged <b data-draw="hl-mean" data-source="compare" data-field="mean_last">—</b> mW m⁻² so far in CR <span data-draw="hl-cr">—</span>, <b data-draw="hl-pct" data-source="compare" data-field="pct_abs">—</b> percent <span data-draw="hl-dir">—</span> than in CR <span data-draw="hl-cr0">—</span>, six rotations earlier. Data run through <span data-draw="hl-through">—</span>; days after <span data-draw="hl-final">—</span> are preliminary.</p>
+
+  <div class="e3-controls" id="controls">
+    <label>Satellite
+      <select class="dash-select" data-e304="sat" aria-label="Satellite">
+        <option value="GOES-19" selected>GOES-19</option>
+        <option value="GOES-18">GOES-18</option>
+      </select>
+    </label>
+    <label>Irradiance
+      <select class="dash-select" data-e304="basis" aria-label="Irradiance distance">
+        <option value="earth" selected>At Earth (incident flux)</option>
+        <option value="1au">Normalized to 1 AU</option>
+      </select>
+    </label>
+    <label>Model
+      <select class="dash-select" data-e304="model" aria-label="Fit model">
+        <option value="piece" selected>Piecewise per rotation, P = 27.3 d</option>
+        <option value="global">Single fit, period free</option>
+      </select>
+    </label>
+    <label>Overlay
+      <select class="dash-select" data-e304="overlay" aria-label="Overlay">
+        <option value="both" selected>F10.7 and foF2</option>
+        <option value="f107">F10.7 (SFI)</option>
+        <option value="fof2">foF2, Millstone Hill</option>
+        <option value="off">None</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="e3-card" id="chart-card" data-embeddable>
+    <h2>Daily He II 30.4 nm Irradiance by Carrington Rotation</h2>
+    <ul class="e3-legend">
+      <li><span class="e3-key-dot" data-draw="key-dot"></span>Daily average, 30.4 nm</li>
+      <li><span class="e3-key-dot" data-draw="key-ring0"></span>Same, preliminary, included in the fit</li>
+      <li data-e304-ov="f107"><span class="e3-key-dot" data-draw="key-dot2"></span>F10.7, <span data-draw="f107-kind">—</span>, right-hand scale in sfu</li>
+      <li data-e304-ov="fof2"><span class="e3-key-dot" data-draw="key-dot3"></span>Millstone Hill midday NmF2 / IRI, right-hand scale (foF2 / IRI)²</li>
+      <li data-e304-ov="fof2"><span class="e3-key-dot" data-draw="key-ring3"></span>Same, storm day or day after (Ap ≥ 30), not in the fit</li>
+      <li><span class="e3-key-line"></span><span data-e304-show="piece">Piecewise least-squares fit: constant + slope + 27.3-day sinusoid in each rotation, continuous at the boundaries</span><span data-e304-show="global" hidden>Least-squares fit: constant + linear slope + sinusoid (free period and phase)</span></li>
+    </ul>
+    <div class="e3-chart dash-skeleton" id="chart" data-draw="chart" data-source="euvs euvsp rot fit piece f107 f107map mhj45 nmmap"></div>
+    <p class="e3-note" id="fof2-note" data-e304-ov="fof2">Millstone Hill: the ratio of observed to IRI-predicted midday peak density, (foF2 / foF2<sub>IRI</sub>)², which removes the seasonal swing in foF2 (see the panel below for the measurements in MHz). IRI is run at the published IG12 solar index for the month, so 1.0 is normal for the season and solar cycle. The ratio is drawn on the 30.4 nm axis through the least-squares line irradiance = α + β × ratio over non-storm days: α = <span data-draw="nm-a" data-source="nmmap" data-field="alpha">—</span>, β = <span data-draw="nm-b" data-source="nmmap" data-field="beta">—</span> mW m⁻² per unit ratio, correlation r = <b data-draw="nm-r" data-source="nmmap" data-field="r">—</b> over <span data-draw="nm-n" data-source="nmmap" data-field="n">—</span> days, with no time lag.</p>
+    <p class="e3-note" id="f107-note" data-e304-ov="f107">F10.7 is the daily mean of the three Penticton 10.7 cm flux readings, in solar flux units: <span data-draw="f107-kind2">—</span>, to match the irradiance. It is drawn on the 30.4 nm axis through the least-squares line irradiance = α + β × F10.7 fitted over the days both exist: α = <span data-draw="mp-a" data-source="f107map" data-field="alpha">—</span> mW m⁻², β = <span data-draw="mp-b" data-source="f107map" data-field="beta_per_100sfu">—</span> mW m⁻² per 100 sfu, correlation r = <b data-draw="mp-r" data-source="f107map" data-field="r">—</b> over <span data-draw="mp-n" data-source="f107map" data-field="n">—</span> days. Hover a day for the raw flux.</p>
+    <p class="e3-note" id="prelim-note">Hollow blue points are preliminary. NOAA posts the science-quality daily averages about three days late, so the latest days come from its operational daily file or, before that is posted, from the average of a full day of SWPC real-time 1-minute values. They are scaled to match the science series over recent shared days, used in the means, fits and forecasts like any other day, and replaced as the science values arrive. The preliminary values checked so far, for 2026 December 25 and 26, came within 0.04 percent of the final ones, far less than the scatter about the fit.</p>
+    <p class="e3-note" id="piece-note" data-e304-show="piece">Piecewise fit: period fixed at 27.3 days; level, slope, amplitude and phase free in each rotation; the model is forced to be continuous at every rotation boundary. That leaves <span data-draw="pc-np" data-source="piece" data-field="n_params">—</span> free parameters and a residual rms of <b data-draw="pc-rms" data-source="piece" data-field="rms_total">—</b> mW m⁻², against <span data-draw="pc-grms" data-source="fit" data-field="rms">—</span> for the single fit with a free period. Per-rotation parameters are in the table below; their errors are formal, assuming independent daily residuals. Early in a rotation still in progress, its slope and amplitude are barely constrained: when their errors are as large as the values, disregard them. Vertical rules mark Carrington rotation boundaries; daily averages are plotted at 1200Z.</p>
+    <p class="e3-note" id="fit-note" data-e304-show="global" hidden>Best fit, all five parameters free: period <b data-draw="fit-p" data-source="fit" data-field="period_d">—</b> ± <span data-draw="fit-ps" data-source="fit" data-field="period_sigma_d">—</span> days; amplitude <b data-draw="fit-a" data-source="fit" data-field="amp">—</b> ± <span data-draw="fit-as" data-source="fit" data-field="amp_sigma">—</span> mW m⁻² (<span data-draw="fit-ap" data-source="fit" data-field="amp_pct">—</span> percent of the mean); linear term <b data-draw="fit-b" data-source="fit" data-field="slope_per_rot">—</b> ± <span data-draw="fit-bs" data-source="fit" data-field="slope_sigma_per_rot">—</span> mW m⁻² per rotation (<span data-draw="fit-bp" data-source="fit" data-field="slope_pct_per_rot">—</span> percent per rotation); latest maximum <span data-draw="fit-max">—</span> ± <span data-draw="fit-maxs" data-source="fit" data-field="max_sigma_d">—</span> days. Residual rms <b data-draw="fit-rms" data-source="fit" data-field="rms">—</b> mW m⁻², against <span data-draw="fit-rmsl" data-source="fit" data-field="rms_linear">—</span> for constant + slope alone. The quoted errors are formal (independent daily residuals); the residuals are correlated from day to day as active regions evolve, so the true uncertainties are larger. Vertical rules mark Carrington rotation boundaries; daily averages are plotted at 1200Z.</p>
+  </section>
+
+  <section class="e3-card" id="fof2-card" data-embeddable>
+    <h2>Millstone Hill Midday foF2</h2>
+    <ul class="e3-legend">
+      <li><span class="e3-key-dot" data-draw="key-dot3b"></span>Observed, median 1600–1800Z</li>
+      <li><span class="e3-key-dot" data-draw="key-ring3b"></span>Observed, storm day or day after (Ap ≥ 30)</li>
+      <li><span class="e3-key-dot" style="background: var(--cds-chart-muted)"></span>IRI at the published IG12, no storms, same times</li>
+      <li><span class="e3-key-dot" data-draw="key-pred"></span>Predicted from 30.4 nm and Ap, out of sample</li>
+    </ul>
+    <div class="e3-chart dash-skeleton" id="fof2-chart" data-draw="fof2-chart" data-source="mhj45 rot fof2pred"></div>
+    <p class="e3-note" id="pred-note">Predicted foF2² = <span data-draw="pm-c0" data-source="fof2pred" data-field="c0" data-row="0">—</span> + <span data-draw="pm-c1" data-source="fof2pred" data-field="c1" data-row="0">—</span> × foF2(IRI)² + <span data-draw="pm-c2" data-source="fof2pred" data-field="c2" data-row="0">—</span> × Ē + <span data-draw="pm-c3" data-source="fof2pred" data-field="c3" data-row="0">—</span> × Ap(t) <span data-draw="pm-c4" data-source="fof2pred" data-field="c4" data-row="0">—</span> × Ap(t−1), in MHz², where Ē is the GOES-19 30.4 nm flux at Earth (mW m⁻²) averaged over the previous 1–4 days, so the solar input uses only earlier data, and Ap is the GFZ daily index for the day and the day before. Fitted by least squares on all <span data-draw="pm-n" data-source="fof2pred" data-field="n_fit" data-row="0">—</span> days, storm days included. Each plotted prediction comes from a fit that left out its own Carrington rotation; their rms error is <b data-draw="pm-rms" data-source="fof2pred" data-field="cv_rms_quiet_mhz" data-row="0">—</b> MHz on quiet days and <b data-draw="pm-rmss" data-source="fof2pred" data-field="cv_rms_storm_mhz" data-row="0">—</b> MHz on the <span data-draw="pm-ns" data-source="fof2pred" data-field="n_storm" data-row="0">—</span> storm days (Ap ≥ 30 that day or the day before). With so few storm days, the Ap coefficients are loosely determined.</p>
+    <p class="e3-note">Daily median of the autoscaled foF2 readings with confidence 70 or higher between 1600 and 1800Z (local noon at Millstone Hill), on days with at least four such readings; gaps are days without them, including 2026 October 22–28. The 11.5 MHz point on 2026 December 19 is an autoscaling error (readings that midday jump between about 7 and 12 MHz); it passes the confidence filter, so it is plotted and included in the fits. 2026 December 27 is left out: most of the readings that passed the filter that midday had the same error. The winter rise in midday foF2 is the seasonal anomaly, not a solar change; the IRI prediction carries it, which is why the overlay above uses the observed/predicted ratio. The IRI values come from the CCIR maps (PyIRI) at the published IG12 index, as in the MUF panel. GIRO's own predicted foF2 is not used: its values match IRI at an index near zero, which is solar minimum, and run about 30 percent below the observations. Millstone Hill digisonde data from MIT Haystack Observatory via GIRO DIDBase, CC-BY-NC-SA 4.0; Ap from GFZ Potsdam.</p>
+  </section>
+
+  <section class="e3-card" id="muf-card" data-embeddable>
+    <h2>F2 MUF and LUF, K1TTT to Berlin</h2>
+    <div class="e3-controls">
+      <label>UT hour
+        <select class="dash-select" data-muf-hour aria-label="UT hour">
+          <option value="0">0000Z</option><option value="1">0100Z</option><option value="2">0200Z</option><option value="3">0300Z</option>
+          <option value="4">0400Z</option><option value="5">0500Z</option><option value="6">0600Z</option><option value="7">0700Z</option>
+          <option value="8">0800Z</option><option value="9">0900Z</option><option value="10">1000Z</option><option value="11">1100Z</option>
+          <option value="12">1200Z</option><option value="13">1300Z</option><option value="14">1400Z</option><option value="15" selected>1500Z</option>
+          <option value="16">1600Z</option><option value="17">1700Z</option><option value="18">1800Z</option><option value="19">1900Z</option>
+          <option value="20">2000Z</option><option value="21">2100Z</option><option value="22">2200Z</option><option value="23">2300Z</option>
+        </select>
+      </label>
+    </div>
+    <ul class="e3-legend">
+      <li><span class="e3-key-dot" data-draw="key-muf-obs"></span>Ionosonde-calibrated IRI (nowcast)</li>
+      <li><span class="e3-key-dot" data-draw="key-muf-pred"></span>Forecast: yesterday's effective IG + 30.4 nm + Ap, out of sample</li>
+      <li><span class="e3-key-dot" style="background: var(--cds-chart-muted)"></span>Uncalibrated IRI at the IG12 forecast</li>
+      <li><span class="e3-key-dot" data-draw="key-luf"></span>LUF, absorption-limited (fitted to PSK Reporter)</li>
+      <li><span class="e3-key-dot" data-draw="key-muf-heard"></span>Highest band heard, FN32 ↔ Germany, PSK Reporter (from 2026 September 25)</li>
+      <li><span class="e3-key-dot" data-draw="key-luf-heard"></span>Lowest band heard, same</li>
+    </ul>
+    <div class="e3-chart dash-skeleton" id="muf-chart" data-draw="muf-chart" data-source="muf rot"></div>
+    <p class="e3-note">Path: FN32LL to Berlin, 6,192 km on a bearing of 47°. ITU-R P.533 method for paths over 4,000 km: control points 2,000 km from each end, at 52.8°N 51.0°W (off Newfoundland) and 57.1°N 17.1°W (northwest of Ireland); at each, F2(4000)MUF = 1.1 × foF2 × M(3000)F2, and the path basic MUF is the lower of the two. The operational MUF typically runs 10–20 percent higher.</p>
+    <p class="e3-note">Calibration: an ionosonde within 1,500 km of a control point is used where one reported. Fairford (FF051, 1,180 km) serves the east point. Goose Bay, 630 km from the west point, has no GIRO data for 2026 June–December, so the west point uses IRI calibrated by Millstone Hill (1,900 km). For each station and UT hour, the hourly median foF2 gives an effective IG: the value at which IRI's CCIR maps, which are linear in IG, reproduce the observation. The control point then gets foF2 and M(3000)F2 from the same maps at that IG. Maps from PyIRI, interpolated between mid-month maps.</p>
+    <p class="e3-note">Forecasts use the preliminary 30.4 nm days as well as the final ones. They are scored against the calibrated MUF with each Carrington rotation left out of its own fit. Each station's daily effective IG (mean over 1300–1700Z) is regressed on the GOES-19 30.4 nm flux at Earth averaged over the previous 1–4 days, Ap for the day and the day before, and (combined forecast) yesterday's effective IG. The 30.4 nm forecast without yesterday's value loses to persistence, because the effective IG also carries IRI's seasonal map errors, which persistence picks up automatically and the solar flux cannot.</p>
+    <div class="e3-tablewrap">
+      <table class="e3-table" data-source="mufscore" data-row-key="hour">
+        <thead>
+          <tr>
+            <th data-field="hour">UT Hour</th>
+            <th data-field="n">Day-Hours</th>
+            <th data-field="rms_persist">Persistence (MHz rms)</th>
+            <th data-field="rms_pred2">Combined Forecast</th>
+            <th data-field="rms_pred">30.4 nm + Ap Only</th>
+            <th data-field="rms_iri">Uncalibrated IRI</th>
+          </tr>
+        </thead>
+        <tbody data-draw="muf-score"></tbody>
+      </table>
+    </div>
+    <p class="e3-note">Errors are rms differences from the ionosonde-calibrated path MUF, over day-hours with both stations reporting on the day and the day before. Millstone Hill (MIT Haystack Observatory) and Fairford (UK Met Office) data via GIRO DIDBase, CC-BY-NC-SA 4.0.</p>
+    <p class="e3-note">LUF: the CCIR/ITU-R non-deviative D-region absorption, L(f) = 677.2 sec i × Σ I<sub>j</sub> / ((f + f<sub>H</sub>)<sup>1.98</sup> + 10.2) dB with I = (1 + 0.0037 R12) cos<sup>1.3</sup>(0.881 χ), summed over the four D-layer crossings of a two-hop path (47.0°N 65.5°W, 54.0°N 46.7°W, 57.1°N 22.3°W, 55.2°N 2.4°E; 3.7° elevation, sec i = 5.37), where χ is the solar zenith angle there and f<sub>H</sub> = 1.3 MHz. A band is predicted usable when its absorption stays below a threshold that rises with frequency, L0 + s × 10 log<sub>10</sub>(f / 10 MHz), standing in for the falling noise and the antennas: fitted to the PSK Reporter openings, L0 = <b data-draw="lm-l0" data-source="lufmodel" data-field="L0_dB_at_10MHz" data-row="0">—</b> dB and s = <span data-draw="lm-sl" data-source="lufmodel" data-field="slope" data-row="0">—</span>. A Kp term for auroral absorption was tested and fitted at <span data-draw="lm-kp" data-source="lufmodel" data-field="kp_coef_dB" data-row="0">—</span> dB per Kp unit: no effect in this period. The LUF is where the absorption meets that threshold. At night there is almost no absorption, so the night LUF (about 3.5 MHz) comes from the slope alone; it says 80m was usable and 160m mostly was not, which is as much about who is on 160m as about the ionosphere.</p>
+    <p class="e3-note">The LUF and the bands heard are shown for every hour, including hours when an ionosonde did not report and there is no calibrated MUF. No bands heard can be shown from 1133Z on 2026 December 25 to 1503Z on December 27, when spot capture was down.</p>
+    <p class="e3-note">Skill over all bands 160–10m (Heidke skill score, <span data-draw="lm-n" data-source="lufmodel" data-field="n_hours" data-row="0">—</span> active hours, all 24 UT hours): MUF alone <span data-draw="lm-h0" data-source="lufmodel" data-field="hss_muf_only" data-row="0">—</span>; MUF and LUF <b data-draw="lm-h1" data-source="lufmodel" data-field="hss_muf_luf" data-row="0">—</b> (<span data-draw="lm-hf" data-source="lufmodel" data-field="hss_flat_threshold" data-row="0">—</span> with a flat threshold). On 160–20m alone: <span data-draw="lm-lo0" data-source="lufmodel" data-field="hss_low_muf_only" data-row="0">—</span> without the LUF, <b data-draw="lm-lo1" data-source="lufmodel" data-field="hss_low_muf_luf" data-row="0">—</b> with it.</p>
+    <div class="e3-tablewrap">
+      <table class="e3-table" data-source="lufband" data-row-key="band">
+        <thead>
+          <tr>
+            <th data-field="band">Band</th>
+            <th data-field="open_hours">Hours Open</th>
+            <th data-field="pc_muf_only">Correct, MUF Only (%)</th>
+            <th data-field="pc_muf_luf">Correct, MUF and LUF (%)</th>
+          </tr>
+        </thead>
+        <tbody data-draw="luf-band"></tbody>
+      </table>
+    </div>
+    <p class="e3-note">30m is the weak band: in daytime the model often absorbs it on days it was heard, and at night the MUF (about 11 MHz operational) sits right on it.</p>
+    <h2>MUF Alone, Checked against PSK Reporter: FN32 ↔ Germany, 1000–2100Z</h2>
+    <div class="e3-tablewrap">
+      <table class="e3-table" data-source="pskval" data-row-key="est">
+        <thead>
+          <tr>
+            <th data-field="label">MUF Estimate</th>
+            <th data-field="k">Best k</th>
+            <th data-field="hss">Skill (HSS), Either Way</th>
+            <th data-field="hss_dl_to_fn32">DL Heard in FN32</th>
+            <th data-field="hss_fn32_to_dl">FN32 Heard in DL</th>
+            <th data-field="auc_15m">Day-to-Day AUC, 15m</th>
+            <th data-field="auc_12m">12m</th>
+            <th data-field="auc_10m">10m</th>
+          </tr>
+        </thead>
+        <tbody data-draw="psk-val"></tbody>
+      </table>
+    </div>
+    <p class="e3-note">A band counts as open in an hour if it has at least three spots (FT8, FT4, WSPR or JT65) between a station in FN32 and one in Germany (DXCC entity DL), over 2026 September 25 to December 30 (the database holds no FN32 spots before then, and spot capture was down from 1133Z on December 25 to 1503Z on December 27), 1000–2100Z, on hours with any 20–10m spots at all. Each estimate predicts a band open when k × basic MUF reaches the band's FT8 frequency; k is chosen for the best Heidke skill score (HSS: 1 is perfect, 0 is no better than chance). k near 1.1–1.16 matches the usual 10–20 percent excess of operational over basic MUF. The HSS mostly rewards getting the day–night cycle right, which every estimate does. The day-to-day columns are the sharper test: within each UT hour from 1200 to 1800Z, the probability that a day the band opened had a higher estimated MUF than a day it did not (0.5 is chance, 1 is perfect). Spots show a band was open; silence can also mean nobody was on, which inflates false alarms, especially for the FN32-to-Germany direction with fewer FN32 transmitters.</p>
+  </section>
+
+  <section class="e3-card" id="period-scan" data-embeddable>
+    <h2>Fit Residual vs Trial Period</h2>
+    <div class="e3-chart dash-skeleton" id="scan-chart" data-draw="scan-chart" data-source="scan fit"></div>
+    <p class="e3-note">For each trial period from 5 to 100 days, the rms residual of the least-squares fit of constant + slope + sinusoid with that period fixed (phase and amplitude free). The dot marks the refined best fit; the dashed rule marks the mean synodic Carrington period, 27.28 days.</p>
+  </section>
+
+  <section class="e3-card" id="piece-table" data-embeddable>
+    <h2>Piecewise Fit by Rotation, <span data-draw="pt-sat">—</span>, <span data-draw="pt-basis">—</span></h2>
+    <div class="e3-tablewrap">
+      <table class="e3-table" data-source="piece" data-row-key="sat,basis,cr">
+        <thead>
+          <tr>
+            <th data-field="cr">Rotation</th>
+            <th data-field="max_utc">Time of Maximum (UTC)</th>
+            <th data-field="max_sigma_d">± (days)</th>
+            <th data-field="phase_deg">Phase (deg)</th>
+            <th data-field="amp">Amplitude (mW m⁻²)</th>
+            <th data-field="amp_sigma">±</th>
+            <th data-field="level">Mid-Rotation Level (mW m⁻²)</th>
+            <th data-field="level_sigma">±</th>
+            <th data-field="slope_per_rot">Slope (mW m⁻² per Rotation)</th>
+            <th data-field="slope_sigma_per_rot">±</th>
+            <th data-field="days">Days</th>
+          </tr>
+        </thead>
+        <tbody data-draw="pt-body"></tbody>
+      </table>
+    </div>
+    <p class="e3-note">Time of maximum is the peak of that rotation's 27.3-day sinusoid nearest mid-rotation. Phase is the angle θ in A cos(2πt/27.3 − θ), with t counted from the first day in the window, so a steady phase means maxima recur exactly every 27.3 days and a falling phase means they come earlier. Level is the constant + slope part at mid-rotation, without the sinusoid. Where the amplitude is small the time of maximum is poorly defined.</p>
+  </section>
+
+  <section class="e3-card" id="rotation-table" data-embeddable>
+    <h2>Rotation Means, <span data-draw="tbl-sat">—</span></h2>
+    <div class="e3-tablewrap">
+      <table class="e3-table" data-source="rotmeans" data-row-key="sat,cr">
+        <thead>
+          <tr>
+            <th data-field="cr">Rotation</th>
+            <th data-field="start">Start (UTC)</th>
+            <th data-field="days">Days</th>
+            <th data-field="mean_1au">Mean at 1 AU (mW m⁻²)</th>
+            <th data-field="mean_earth">Mean at Earth (mW m⁻²)</th>
+            <th data-field="change_1au_pct">Change at 1 AU (%)</th>
+          </tr>
+        </thead>
+        <tbody data-draw="tbody"></tbody>
+      </table>
+    </div>
+    <p class="e3-note">The last rotation is still in progress; its mean covers only the days received so far. Change is relative to the previous rotation's mean.</p>
+  </section>
+
+  <details id="notes">
+    <summary>About these numbers</summary>
+    <ul>
+      <li>Source: NOAA NCEI GOES-R EXIS Extreme Ultraviolet Sensor (EUVS) Level 2 daily averages, science quality, version 1-0-7, variable irr_304: the He II 30.378 nm line irradiance from the whole solar disk, in W m⁻², shown here in mW m⁻².</li>
+      <li>The file's values are the irradiance at the spacecraft, which is the irradiance at Earth. "Normalized to 1 AU" multiplies by the file's au_factor, which removes the roughly 6 percent swing caused by Earth's orbital eccentricity between July aphelion and January perihelion.</li>
+      <li>Only days flagged good_data are used. Two GOES-19 days in the window carry no data and are omitted.</li>
+      <li>GOES-18 reads about 1.2 percent lower than GOES-19 throughout; NOAA reports an absolute calibration offset between the GOES-R satellites, so compare each satellite only with itself.</li>
+      <li>Rotation boundaries use the mean Carrington period (Meeus), which runs up to about 3 hours from the true boundaries, well within one daily average.</li>
+    </ul>
+  </details>
+  <p class="e3-note">This page is a snapshot built 2026 December 31. Irradiance and F10.7 run through 2026 December 30; midday foF2 through 2026 December 29; the MUF, LUF and PSK Reporter panels through 2026 December 30. It is not an official NOAA product.</p>
+</div>
+
+<script>
+  window.e304 = { sat: 'GOES-19', basis: 'earth', model: 'piece', overlay: 'both' };
+  window.e304Names = ['hl-sat', 'hl-basis', 'hl-mean', 'hl-cr', 'hl-pct', 'hl-dir', 'hl-cr0', 'hl-through', 'hl-final',
+    'chart', 'scan-chart', 'fit-p', 'fit-ps', 'fit-a', 'fit-as', 'fit-ap', 'fit-b', 'fit-bs', 'fit-bp',
+    'fit-max', 'fit-maxs', 'fit-rms', 'fit-rmsl', 'tbl-sat', 'tbody',
+    'pc-np', 'pc-rms', 'pc-grms', 'pt-sat', 'pt-basis', 'pt-body',
+    'f107-kind', 'f107-kind2', 'mp-a', 'mp-b', 'mp-r', 'mp-n', 'nm-a', 'nm-b', 'nm-r', 'nm-n'];
+  document.querySelectorAll('[data-e304]').forEach((sel) => {
+    sel.addEventListener('change', () => {
+      window.e304[sel.dataset.e304] = sel.value;
+      document.querySelectorAll('[data-e304-show]').forEach((e) => { e.hidden = e.dataset.e304Show !== window.e304.model; });
+      const ovOn = (tag) => window.e304.overlay === tag || window.e304.overlay === 'both';
+      document.querySelectorAll('[data-e304-ov]').forEach((e) => { e.hidden = !ovOn(e.dataset.e304Ov); });
+      window.e304Names.forEach((n) => dash.draw(n));
+    });
+  });
+</script>
+
+<script>
+  dash.calc('series', {
+    title: 'GOES EUVS 30.4 nm daily irradiance, final then preliminary',
+    description: 'All science-quality days, followed per satellite by the preliminary days after the last of them (flagged prelim: true). Every mean, fit and prediction on the page uses this series.',
+    inputs: ['euvs', 'euvsp'],
+    fn: (daily, prelim) => {
+      const last = {};
+      for (const d of daily) if (!last[d.sat] || d.date > last[d.sat]) last[d.sat] = d.date;
+      return [...daily, ...prelim.filter((d) => last[d.sat] && d.date > last[d.sat]).map((d) => ({ ...d, prelim: true }))]
+        .sort((a, b) => (a.sat < b.sat ? -1 : a.sat > b.sat ? 1 : a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    },
+  });
+
+  dash.calc('rotmeans', {
+    title: 'Mean 30.4 nm irradiance per Carrington rotation',
+    description: 'Mean of the daily values in each rotation, per satellite, at 1 AU and at Earth, with the change from the previous rotation at 1 AU.',
+    inputs: ['series', 'rot'],
+    fn: (daily, rotations) => {
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        let prev = null;
+        for (const r of rotations) {
+          const v = daily.filter((d) => d.sat === sat && Number(d.cr) === Number(r.cr));
+          if (!v.length) continue;
+          const m1 = v.reduce((s, d) => s + Number(d.irr_1au_mW), 0) / v.length;
+          const me = v.reduce((s, d) => s + Number(d.irr_earth_mW), 0) / v.length;
+          out.push({
+            sat, cr: Number(r.cr), start: r.start_utc, complete: r.complete === true || r.complete === 'true',
+            days: v.length,
+            mean_1au: Math.round(m1 * 1e4) / 1e4,
+            mean_earth: Math.round(me * 1e4) / 1e4,
+            change_1au_pct: prev === null ? null : Math.round((m1 / prev - 1) * 1000) / 10,
+          });
+          prev = m1;
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('compare', {
+    title: 'Latest rotation vs six rotations earlier',
+    description: 'Mean of the latest (partial) rotation against the first rotation in the window, per satellite and distance basis.',
+    inputs: ['rotmeans'],
+    fn: (means) => {
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        const m = means.filter((r) => r.sat === sat);
+        if (m.length < 2) continue;
+        const a = m[0], b = m[m.length - 1];
+        for (const [basis, f] of [['1au', 'mean_1au'], ['earth', 'mean_earth']]) {
+          const pct = (b[f] / a[f] - 1) * 100;
+          out.push({ sat, basis, cr_first: a.cr, cr_last: b.cr, mean_first: a[f], mean_last: b[f],
+            pct_abs: Math.round(Math.abs(pct) * 10) / 10, dir: pct < 0 ? 'lower' : 'higher' });
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('scan', {
+    title: 'Fit residual vs trial period',
+    description: 'For each trial period from 5 to 100 days (0.05-day steps), the rms residual of the linear least-squares fit of constant + slope + cosine + sine at that period, per satellite and distance basis.',
+    inputs: ['series'],
+    fn: (daily) => {
+      const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+        for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+          [M[i], M[p]] = [M[p], M[i]];
+          for (let k = 0; k < n; k++) { if (k === i) continue; const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; } }
+        return M.map((r, i) => r[n] / r[i]); };
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        const v = daily.filter((d) => d.sat === sat);
+        if (v.length < 8) continue;
+        const t0 = Date.parse(v[0].date + 'T12:00:00Z');
+        const x = v.map((d) => (Date.parse(d.date + 'T12:00:00Z') - t0) / 86400000);
+        for (const [basis, f] of [['1au', 'irr_1au_mW'], ['earth', 'irr_earth_mW']]) {
+          const y = v.map((d) => Number(d[f]));
+          for (let k = 100; k <= 2000; k++) {
+            const P = k / 20, w = 2 * Math.PI / P;
+            const X = x.map((t) => [1, t, Math.cos(w * t), Math.sin(w * t)]);
+            const XtX = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => X.reduce((s, r) => s + r[i] * r[j], 0)));
+            const Xty = [0, 1, 2, 3].map((i) => X.reduce((s, r, n) => s + r[i] * y[n], 0));
+            const p = solve(XtX, Xty);
+            const rss = X.reduce((s, r, n) => s + (y[n] - (p[0] + p[1] * r[1] + p[2] * r[2] + p[3] * r[3])) ** 2, 0);
+            out.push({ sat, basis, period_d: P, rms: Math.sqrt(rss / (y.length - 5)) });
+          }
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('f107map', {
+    title: 'F10.7 mapped onto 30.4 nm irradiance',
+    description: 'Ordinary least-squares line irradiance = alpha + beta * F10.7 over the days both series exist, per satellite; the 1-AU irradiance is paired with the flux adjusted to 1 AU, the at-Earth irradiance with the observed flux.',
+    inputs: ['series', 'f107'],
+    fn: (daily, flux) => {
+      const byDate = new Map(flux.map((r) => [r.date, r]));
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        for (const [basis, f, g] of [['1au', 'irr_1au_mW', 'f107_adj'], ['earth', 'irr_earth_mW', 'f107_obs']]) {
+          const pairs = daily.filter((d) => d.sat === sat && byDate.has(d.date))
+            .map((d) => [Number(byDate.get(d.date)[g]), Number(d[f])]);
+          const n = pairs.length;
+          if (n < 3) continue;
+          const mx = pairs.reduce((s, p) => s + p[0], 0) / n, my = pairs.reduce((s, p) => s + p[1], 0) / n;
+          let sxy = 0, sxx = 0, syy = 0;
+          for (const [u, v] of pairs) { sxy += (u - mx) * (v - my); sxx += (u - mx) ** 2; syy += (v - my) ** 2; }
+          const beta = sxy / sxx, alpha = my - beta * mx;
+          out.push({ sat, basis, flux_field: g, n, alpha_exact: alpha, beta_exact: beta,
+            alpha: Math.round(alpha * 1e4) / 1e4, beta_per_100sfu: Math.round(beta * 100 * 1e4) / 1e4,
+            r: Math.round(sxy / Math.sqrt(sxx * syy) * 1000) / 1000 });
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('fof2pred', {
+    title: 'Predicted midday foF2 at Millstone Hill',
+    description: 'Least-squares model foF2^2 = c0 + c1 * foF2(IRI)^2 + c2 * mean GOES-19 30.4 nm flux at Earth over the previous 1-4 days + c3 * Ap(t) + c4 * Ap(t-1), fitted on all days, storm days included. pred_cv_mhz is the leave-one-Carrington-rotation-out prediction (each rotation predicted by a fit to the others); pred_fit_mhz uses the fit to all days. cv_rms_quiet_mhz and cv_rms_storm_mhz are the rms of observed minus pred_cv_mhz on days without and with a storm (Ap >= 30 that day or the day before).',
+    inputs: ['series', 'mhj45'],
+    fn: (daily, iono) => {
+      const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+        for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+          [M[i], M[p]] = [M[p], M[i]];
+          for (let k = 0; k < n; k++) { if (k === i) continue; const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; } }
+        return M.map((r, i) => r[n] / r[i]); };
+      const g19 = new Map(daily.filter((d) => d.sat === 'GOES-19').map((d) => [d.date, d]));
+      const back = (date, k) => new Date(Date.parse(date + 'T00:00:00Z') - k * 86400000).toISOString().slice(0, 10);
+      const rows = [];
+      for (const r of iono) {
+        const e = [1, 2, 3, 4].map((k) => g19.get(back(r.date, k)));
+        const ap0 = Number(r.ap), ap1 = Number(r.ap_prev);
+        if (e.some((x) => !x) || ap0 < 0 || ap1 < 0) continue;
+        const cr = g19.get(r.date) ? Number(g19.get(r.date).cr) : Number(e[0].cr);
+        rows.push({ date: r.date, cr, storm: r.storm === true || r.storm === 'true', ap0, ap1,
+          obs: Number(r.fof2_mid), x: [1, Number(r.fof2p_mid) ** 2, e.reduce((s, d) => s + Number(d.irr_earth_mW), 0) / 4, ap0, ap1] });
+      }
+      const P = 5;
+      const idx = [...Array(P).keys()];
+      const fitOn = (set) => {
+        const XtX = idx.map((i) => idx.map((j) => set.reduce((s, r) => s + r.x[i] * r.x[j], 0)));
+        const Xty = idx.map((i) => set.reduce((s, r) => s + r.x[i] * r.obs ** 2, 0));
+        return solve(XtX, Xty);
+      };
+      const pred = (b, r) => Math.sqrt(Math.max(0, idx.reduce((s, i) => s + b[i] * r.x[i], 0)));
+      const b = fitOn(rows);
+      const cvb = new Map([...new Set(rows.map((r) => r.cr))].map((c) => [c, fitOn(rows.filter((r) => r.cr !== c))]));
+      const se = { q: 0, s: 0 }, n = { q: 0, s: 0 };
+      for (const r of rows) {
+        r.cvp = pred(cvb.get(r.cr), r);
+        const k = r.storm ? 's' : 'q';
+        se[k] += (r.obs - r.cvp) ** 2; n[k]++;
+      }
+      const r3 = (z) => Math.round(z * 1000) / 1000;
+      return rows.map((r) => ({
+        date: r.date, cr: r.cr, storm: r.storm, ap: r.ap0, ap_prev: r.ap1, obs_mhz: r.obs, euv_mean_1_4: Math.round(r.x[2] * 1e4) / 1e4,
+        pred_cv_mhz: r3(r.cvp), pred_fit_mhz: r3(pred(b, r)),
+        c0: Math.round(b[0] * 10) / 10, c1: r3(b[1]), c2: Math.round(b[2] * 10) / 10, c3: Math.round(b[3] * 1e4) / 1e4, c4: Math.round(b[4] * 1e4) / 1e4,
+        n_fit: rows.length, n_storm: n.s,
+        cv_rms_quiet_mhz: r3(Math.sqrt(se.q / n.q)), cv_rms_storm_mhz: n.s ? r3(Math.sqrt(se.s / n.s)) : null,
+      }));
+    },
+  });
+
+  dash.calc('nmmap', {
+    title: 'Millstone Hill NmF2 ratio mapped onto 30.4 nm irradiance',
+    description: 'Ordinary least-squares line irradiance = alpha + beta * (observed/IRI midday NmF2 ratio), same day, over days that are neither a storm day nor the day after one (Ap >= 30), per satellite and distance basis.',
+    inputs: ['series', 'mhj45'],
+    fn: (daily, iono) => {
+      const byDate = new Map(iono.filter((r) => !(r.storm === true || r.storm === 'true')).map((r) => [r.date, r]));
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        for (const [basis, f] of [['1au', 'irr_1au_mW'], ['earth', 'irr_earth_mW']]) {
+          const pairs = daily.filter((d) => d.sat === sat && byDate.has(d.date))
+            .map((d) => [Number(byDate.get(d.date).nmf2_ratio), Number(d[f])]);
+          const n = pairs.length;
+          if (n < 3) continue;
+          const mx = pairs.reduce((s, p) => s + p[0], 0) / n, my = pairs.reduce((s, p) => s + p[1], 0) / n;
+          let sxy = 0, sxx = 0, syy = 0;
+          for (const [u, v] of pairs) { sxy += (u - mx) * (v - my); sxx += (u - mx) ** 2; syy += (v - my) ** 2; }
+          const beta = sxy / sxx, alpha = my - beta * mx;
+          out.push({ sat, basis, n, alpha_exact: alpha, beta_exact: beta,
+            alpha: Math.round(alpha * 1e4) / 1e4, beta: Math.round(beta * 1e4) / 1e4,
+            r: Math.round(sxy / Math.sqrt(sxx * syy) * 1000) / 1000 });
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('piece', {
+    title: 'Piecewise fit per Carrington rotation',
+    description: 'In each rotation k: y = a_k + b_k t + c_k cos(2 pi t / 27.3) + d_k sin(2 pi t / 27.3), so level, slope, amplitude and phase are free per rotation and the period is fixed at 27.3 days. The model is constrained to be continuous at every rotation boundary (equality-constrained least squares, solved through the KKT system). Standard errors from s^2 times the constrained covariance, assuming independent daily residuals.',
+    inputs: ['series', 'rot'],
+    fn: (daily, rotations) => {
+      const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+        for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+          [M[i], M[p]] = [M[p], M[i]];
+          for (let k = 0; k < n; k++) { if (k === i) continue; const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; } }
+        return M.map((r, i) => r[n] / r[i]); };
+      const P = 27.3, w = 2 * Math.PI / P, DAY = 86400000, ROT = 27.2752316;
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        const v = daily.filter((d) => d.sat === sat);
+        if (v.length < 8) continue;
+        const t0 = Date.parse(v[0].date + 'T12:00:00Z');
+        const crs = rotations.map((r) => ({ cr: Number(r.cr), a: (Date.parse(r.start_utc) - t0) / DAY, b: (Date.parse(r.end_utc) - t0) / DAY }))
+          .filter((r) => v.some((d) => Number(d.cr) === r.cr));
+        const K = crs.length, NP = 4 * K, NC = K - 1;
+        const seg = v.map((d) => crs.findIndex((r) => r.cr === Number(d.cr)));
+        const x = v.map((d) => (Date.parse(d.date + 'T12:00:00Z') - t0) / DAY);
+        const basis = (t) => [1, t, Math.cos(w * t), Math.sin(w * t)];
+        for (const [bname, f] of [['1au', 'irr_1au_mW'], ['earth', 'irr_earth_mW']]) {
+          const y = v.map((d) => Number(d[f]));
+          const n = y.length;
+          // normal equations, block diagonal by rotation
+          const N = Array.from({ length: NP + NC }, () => new Array(NP + NC).fill(0));
+          const rhs = new Array(NP + NC).fill(0);
+          for (let i = 0; i < n; i++) {
+            const g = basis(x[i]), o = 4 * seg[i];
+            for (let p = 0; p < 4; p++) { rhs[o + p] += g[p] * y[i]; for (let q = 0; q < 4; q++) N[o + p][o + q] += g[p] * g[q]; }
+          }
+          // continuity at the start of rotation k+1: model_k(tau) - model_{k+1}(tau) = 0
+          for (let k = 0; k < NC; k++) {
+            const g = basis(crs[k + 1].a), row = NP + k;
+            for (let p = 0; p < 4; p++) {
+              N[row][4 * k + p] = g[p]; N[4 * k + p][row] = g[p];
+              N[row][4 * (k + 1) + p] = -g[p]; N[4 * (k + 1) + p][row] = -g[p];
+            }
+          }
+          const sol = solve(N, rhs), p = sol.slice(0, NP);
+          const model = (t, k) => { const g = basis(t); return g.reduce((s, val, j) => s + val * p[4 * k + j], 0); };
+          const rss = x.reduce((s, t, i) => s + (y[i] - model(t, seg[i])) ** 2, 0);
+          const dof = n - (NP - NC), s2 = rss / dof;
+          const Cinv = [];
+          for (let j = 0; j < NP; j++) Cinv.push(solve(N, Array.from({ length: NP + NC }, (_, r) => (r === j ? 1 : 0))).slice(0, NP).map((e) => e * s2));
+          for (let k = 0; k < K; k++) {
+            const [a, b, c, d] = p.slice(4 * k, 4 * k + 4);
+            const C = (i, j) => Cinv[4 * k + i][4 * k + j];
+            const A = Math.hypot(c, d), th = Math.atan2(d, c);
+            const sA = Math.sqrt(c * c * C(2, 2) + d * d * C(3, 3) + 2 * c * d * C(2, 3)) / A;
+            const sTh = Math.sqrt(d * d * C(2, 2) + c * c * C(3, 3) - 2 * c * d * C(2, 3)) / (A * A);
+            const mid = (crs[k].a + Math.min(crs[k].b, x[n - 1])) / 2;
+            let tMax = th / w; tMax += Math.round((mid - tMax) / P) * P;
+            const lvl = a + b * mid;
+            const sLvl = Math.sqrt(C(0, 0) + mid * mid * C(1, 1) + 2 * mid * C(0, 1));
+            const days = seg.filter((s) => s === k).length;
+            const r4 = (z) => Math.round(z * 1e4) / 1e4;
+            out.push({
+              sat, basis: bname, cr: crs[k].cr, days, x0: v[0].date, a, b, c, d,
+              seg_start: crs[k].a, seg_end: crs[k].b,
+              level: r4(lvl), level_sigma: r4(sLvl),
+              slope_per_rot: r4(b * ROT), slope_sigma_per_rot: r4(Math.sqrt(C(1, 1)) * ROT),
+              amp: r4(A), amp_sigma: r4(sA),
+              max_utc: new Date(t0 + tMax * DAY).toISOString().slice(0, 13) + 'Z',
+              max_sigma_d: Math.round(sTh / w * 10) / 10,
+              phase_deg: Math.round(((th * 180 / Math.PI) % 360 + 360) % 360),
+              rms_total: r4(Math.sqrt(s2)), dof, n_params: NP - NC,
+            });
+          }
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('fit', {
+    title: 'Least-squares fit: constant + slope + sinusoid',
+    description: 'y = a + b t + A cos(2 pi t / P - theta), all five parameters free. Started from the trial period with the smallest residual, then refined by Gauss-Newton; standard errors from the covariance s^2 (J^T J)^-1 assume independent daily residuals.',
+    inputs: ['series', 'scan'],
+    fn: (daily, scan) => {
+      const solve = (A, b) => { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+        for (let i = 0; i < n; i++) { let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+          [M[i], M[p]] = [M[p], M[i]];
+          for (let k = 0; k < n; k++) { if (k === i) continue; const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; } }
+        return M.map((r, i) => r[n] / r[i]); };
+      const ROT = 27.2752316;
+      const out = [];
+      for (const sat of ['GOES-18', 'GOES-19']) {
+        const v = daily.filter((d) => d.sat === sat);
+        if (v.length < 8) continue;
+        const t0 = Date.parse(v[0].date + 'T12:00:00Z');
+        const x = v.map((d) => (Date.parse(d.date + 'T12:00:00Z') - t0) / 86400000);
+        for (const [basis, f] of [['1au', 'irr_1au_mW'], ['earth', 'irr_earth_mW']]) {
+          const y = v.map((d) => Number(d[f]));
+          const n = y.length;
+          const s0 = scan.filter((r) => r.sat === sat && r.basis === basis);
+          if (!s0.length) continue;
+          let P = s0.reduce((m, r) => (r.rms < m.rms ? r : m)).period_d;
+          let w = 2 * Math.PI / P;
+          let X = x.map((t) => [1, t, Math.cos(w * t), Math.sin(w * t)]);
+          let p = solve([0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => X.reduce((s, r) => s + r[i] * r[j], 0))),
+                        [0, 1, 2, 3].map((i) => X.reduce((s, r, k) => s + r[i] * y[k], 0)));
+          let q = [p[0], p[1], p[2], p[3], P]; // a, b, c, d, P
+          const model = (q, t) => { const w = 2 * Math.PI / q[4]; return q[0] + q[1] * t + q[2] * Math.cos(w * t) + q[3] * Math.sin(w * t); };
+          const jac = (q, t) => { const w = 2 * Math.PI / q[4], cw = Math.cos(w * t), sw = Math.sin(w * t);
+            const dw = -2 * Math.PI / (q[4] * q[4]);
+            return [1, t, cw, sw, (-q[2] * sw + q[3] * cw) * t * dw]; };
+          for (let it = 0; it < 20; it++) {
+            const J = x.map((t) => jac(q, t)), r = x.map((t, k) => y[k] - model(q, t));
+            const JtJ = [0, 1, 2, 3, 4].map((i) => [0, 1, 2, 3, 4].map((j) => J.reduce((s, row) => s + row[i] * row[j], 0)));
+            const Jtr = [0, 1, 2, 3, 4].map((i) => J.reduce((s, row, k) => s + row[i] * r[k], 0));
+            const dq = solve(JtJ, Jtr);
+            q = q.map((val, i) => val + dq[i]);
+            if (Math.abs(dq[4]) < 1e-7) break;
+          }
+          const J = x.map((t) => jac(q, t));
+          const rss = x.reduce((s, t, k) => s + (y[k] - model(q, t)) ** 2, 0);
+          const s2 = rss / (n - 5);
+          const JtJ = [0, 1, 2, 3, 4].map((i) => [0, 1, 2, 3, 4].map((j) => J.reduce((s, row) => s + row[i] * row[j], 0)));
+          const C = [0, 1, 2, 3, 4].map((j) => solve(JtJ, [0, 1, 2, 3, 4].map((i) => (i === j ? 1 : 0))).map((e) => e * s2));
+          const [a, b, c, d, Pf] = q;
+          const A = Math.hypot(c, d), th = Math.atan2(d, c);
+          const sA = Math.sqrt((c * c * C[2][2] + d * d * C[3][3] + 2 * c * d * C[2][3])) / A;
+          const sTh = Math.sqrt((d * d * C[2][2] + c * c * C[3][3] - 2 * c * d * C[2][3])) / (A * A);
+          // maxima at t = (theta + 2 pi k) P / 2 pi; take the latest one not after the last day
+          const tLast = x[n - 1];
+          let tMax = (th / (2 * Math.PI)) * Pf;
+          tMax += Math.floor((tLast - tMax) / Pf) * Pf;
+          const my = y.reduce((s, val) => s + val, 0) / n;
+          // constant + slope alone, for comparison
+          const mx = x.reduce((s, val) => s + val, 0) / n;
+          let sxy = 0, sxx = 0;
+          for (let k = 0; k < n; k++) { sxy += (x[k] - mx) * (y[k] - my); sxx += (x[k] - mx) ** 2; }
+          const bl = sxy / sxx, al = my - bl * mx;
+          const rssL = x.reduce((s, t, k) => s + (y[k] - al - bl * t) ** 2, 0);
+          const r4 = (z) => Math.round(z * 1e4) / 1e4;
+          out.push({
+            sat, basis, n, x0: v[0].date, a, b_per_day: b, c, d,
+            period_d: Math.round(Pf * 100) / 100, period_sigma_d: Math.round(Math.sqrt(C[4][4]) * 100) / 100,
+            amp: r4(A), amp_sigma: r4(sA), amp_pct: Math.round(A / my * 1000) / 10,
+            slope_per_rot: r4(b * ROT), slope_sigma_per_rot: r4(Math.sqrt(C[1][1]) * ROT),
+            slope_pct_per_rot: Math.round(b * ROT / my * 1000) / 10,
+            max_date: new Date(t0 + tMax * 86400000).toISOString().slice(0, 10),
+            max_sigma_d: Math.round(sTh / (2 * Math.PI) * Pf * 10) / 10,
+            rms: r4(Math.sqrt(s2)), rms_linear: r4(Math.sqrt(rssL / (n - 2))),
+          });
+        }
+      }
+      return out;
+    },
+  });
+</script>
+
+<script>
+  (function () {
+    const fmtDate = d3.utcFormat('%Y %B %-d');
+    const st = () => window.e304;
+    const cmp = () => {
+      const c = dash.data('compare');
+      if (c.status !== 'ok' || !c.data) return null;
+      return c.data.find((r) => r.sat === st().sat && r.basis === st().basis) || null;
+    };
+    const tr = () => {
+      const c = dash.data('fit');
+      if (c.status !== 'ok' || !c.data) return null;
+      return c.data.find((r) => r.sat === st().sat && r.basis === st().basis) || null;
+    };
+    const where = (el, extra) => el.setAttribute('data-where', `sat=${st().sat}&basis=${st().basis}` + (extra || ''));
+
+    dash.draw('hl-sat', (el) => { el.textContent = st().sat; });
+    dash.draw('hl-basis', (el) => { el.textContent = st().basis === '1au' ? 'normalized to 1 AU' : 'at Earth'; });
+    dash.draw('hl-mean', (el) => { const r = cmp(); where(el); el.textContent = r ? r.mean_last.toFixed(4) : '—'; });
+    dash.draw('hl-cr', (el) => { const r = cmp(); el.textContent = r ? r.cr_last : '—'; });
+    dash.draw('hl-cr0', (el) => { const r = cmp(); el.textContent = r ? r.cr_first : '—'; });
+    dash.draw('hl-pct', (el) => { const r = cmp(); where(el); el.textContent = r ? r.pct_abs.toFixed(1) : '—'; });
+    dash.draw('hl-dir', (el) => { const r = cmp(); el.textContent = r ? r.dir : '—'; });
+    const lastDay = (name, keep) => dash.draw(name, (el) => {
+      const d = dash.data('series');
+      if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; return; }
+      const last = d3.max(d.data.filter((r) => r.sat === st().sat && keep(r)), (r) => r.date);
+      el.textContent = last ? fmtDate(new Date(last + 'T00:00:00Z')) : '—';
+    });
+    lastDay('hl-through', () => true);
+    lastDay('hl-final', (r) => !r.prelim);
+    const fitNum = (name, field, digits) => dash.draw(name, (el) => {
+      const r = tr(); where(el); el.textContent = r ? Number(r[field]).toFixed(digits) : '—';
+    });
+    fitNum('fit-p', 'period_d', 2); fitNum('fit-ps', 'period_sigma_d', 2);
+    fitNum('fit-a', 'amp', 4); fitNum('fit-as', 'amp_sigma', 4); fitNum('fit-ap', 'amp_pct', 1);
+    fitNum('fit-b', 'slope_per_rot', 4); fitNum('fit-bs', 'slope_sigma_per_rot', 4); fitNum('fit-bp', 'slope_pct_per_rot', 1);
+    fitNum('fit-maxs', 'max_sigma_d', 1); fitNum('fit-rms', 'rms', 4); fitNum('fit-rmsl', 'rms_linear', 4);
+    const pcRows = () => {
+      const c = dash.data('piece');
+      if (c.status !== 'ok' || !c.data) return [];
+      return c.data.filter((r) => r.sat === st().sat && r.basis === st().basis);
+    };
+    const pcFirst = (el) => { const r = pcRows()[0]; if (r) where(el, `&cr=${r.cr}`); return r; };
+    dash.draw('pc-np', (el) => { const r = pcFirst(el); el.textContent = r ? String(r.n_params) : '—'; });
+    dash.draw('pc-rms', (el) => { const r = pcFirst(el); el.textContent = r ? r.rms_total.toFixed(4) : '—'; });
+    dash.draw('pc-grms', (el) => { const r = tr(); where(el); el.textContent = r ? r.rms.toFixed(4) : '—'; });
+    dash.draw('pt-sat', (el) => { el.textContent = st().sat; });
+    dash.draw('pt-basis', (el) => { el.textContent = st().basis === '1au' ? 'Normalized to 1 AU' : 'at Earth'; });
+    dash.draw('pt-body', (tb) => {
+      const c = dash.data('piece');
+      tb.replaceChildren();
+      if (c.status !== 'ok' || !c.data) {
+        if (c.status === 'error') { const row = tb.insertRow(); const td = row.insertCell(); td.colSpan = 11; td.textContent = 'The piecewise fit failed to load.'; }
+        return;
+      }
+      const fmtMax = (s) => d3.utcFormat('%Y %B %-d %H00Z')(new Date(s.replace('Z', ':00:00Z')));
+      for (const r of pcRows()) {
+        const row = tb.insertRow();
+        row.setAttribute('data-key', `${r.sat},${r.basis},${r.cr}`);
+        const sgn = (z) => (z < 0 ? '−' : '') + Math.abs(z).toFixed(4);
+        [String(r.cr), fmtMax(r.max_utc), r.max_sigma_d.toFixed(1), String(r.phase_deg),
+          r.amp.toFixed(4), r.amp_sigma.toFixed(4), r.level.toFixed(4), r.level_sigma.toFixed(4),
+          sgn(r.slope_per_rot), r.slope_sigma_per_rot.toFixed(4), String(r.days)]
+          .forEach((t) => { row.insertCell().textContent = t; });
+      }
+    });
+    dash.draw('fit-max', (el) => { const r = tr(); el.textContent = r ? fmtDate(new Date(r.max_date + 'T00:00:00Z')) : '—'; });
+    dash.draw('tbl-sat', (el) => { el.textContent = st().sat; });
+    dash.draw('key-dot', (el) => { el.style.background = dash.colors[0]; });
+    dash.draw('key-ring0', (el) => { el.style.background = 'transparent'; el.style.boxShadow = `inset 0 0 0 2px ${dash.colors[0]}`; });
+    dash.draw('key-dot2', (el) => { el.style.background = dash.colors[1]; });
+    const dot3 = (el) => { el.style.background = dash.colors[2]; };
+    const ring3 = (el) => { el.style.background = 'transparent'; el.style.boxShadow = `inset 0 0 0 2px ${dash.colors[2]}`; };
+    dash.draw('key-dot3', dot3); dash.draw('key-dot3b', dot3);
+    dash.draw('key-pred', (el) => { el.style.background = dash.colors[0]; });
+    const pm = (name, field, fmt) => dash.draw(name, (el) => {
+      const c = dash.data('fof2pred');
+      el.textContent = (c.status === 'ok' && c.data && c.data.length) ? fmt(c.data[0][field]) : '—';
+    });
+    pm('pm-c0', 'c0', (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1));
+    pm('pm-c1', 'c1', (v) => v.toFixed(3));
+    pm('pm-c2', 'c2', (v) => v.toFixed(1));
+    pm('pm-c3', 'c3', (v) => v.toFixed(4));
+    pm('pm-c4', 'c4', (v) => (v < 0 ? '− ' : '+ ') + Math.abs(v).toFixed(4));
+    pm('pm-n', 'n_fit', (v) => String(v));
+    pm('pm-rms', 'cv_rms_quiet_mhz', (v) => v.toFixed(3));
+    pm('pm-rmss', 'cv_rms_storm_mhz', (v) => (v === null ? '…' : v.toFixed(3)));
+    pm('pm-ns', 'n_storm', (v) => String(v));
+    dash.draw('key-ring3', ring3); dash.draw('key-ring3b', ring3);
+    const nm = () => {
+      const c = dash.data('nmmap');
+      if (c.status !== 'ok' || !c.data) return null;
+      return c.data.find((r) => r.sat === st().sat && r.basis === st().basis) || null;
+    };
+    dash.draw('nm-a', (el) => { const r = nm(); where(el); el.textContent = r ? r.alpha.toFixed(4) : '—'; });
+    dash.draw('nm-b', (el) => { const r = nm(); where(el); el.textContent = r ? r.beta.toFixed(4) : '—'; });
+    dash.draw('nm-r', (el) => { const r = nm(); where(el); el.textContent = r ? r.r.toFixed(3) : '—'; });
+    dash.draw('nm-n', (el) => { const r = nm(); where(el); el.textContent = r ? String(r.n) : '—'; });
+    const kind = () => (st().basis === '1au' ? 'adjusted to 1 AU' : 'observed at Earth');
+    dash.draw('f107-kind', (el) => { el.textContent = kind(); });
+    dash.draw('f107-kind2', (el) => { el.textContent = kind(); });
+    const mp = () => {
+      const c = dash.data('f107map');
+      if (c.status !== 'ok' || !c.data) return null;
+      return c.data.find((r) => r.sat === st().sat && r.basis === st().basis) || null;
+    };
+    dash.draw('mp-a', (el) => { const r = mp(); where(el); el.textContent = r ? r.alpha.toFixed(4) : '—'; });
+    dash.draw('mp-b', (el) => { const r = mp(); where(el); el.textContent = r ? r.beta_per_100sfu.toFixed(4) : '—'; });
+    dash.draw('mp-r', (el) => { const r = mp(); where(el); el.textContent = r ? r.r.toFixed(3) : '—'; });
+    dash.draw('mp-n', (el) => { const r = mp(); where(el); el.textContent = r ? String(r.n) : '—'; });
+
+    dash.draw('tbody', (tb) => {
+      const m = dash.data('rotmeans');
+      tb.replaceChildren();
+      if (m.status !== 'ok' || !m.data) {
+        if (m.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.textContent = 'The rotation means failed to load.'; }
+        return;
+      }
+      const fmtStart = (s) => { const d = new Date(s); return d3.utcFormat('%Y %B %-d %H%MZ')(d); };
+      for (const r of m.data.filter((x) => x.sat === st().sat)) {
+        const row = tb.insertRow();
+        row.setAttribute('data-key', `${r.sat},${r.cr}`);
+        const cells = [
+          r.complete ? String(r.cr) : `${r.cr} (partial)`,
+          fmtStart(r.start),
+          String(r.days),
+          r.mean_1au.toFixed(4),
+          r.mean_earth.toFixed(4),
+          r.change_1au_pct === null ? '…' : (r.change_1au_pct > 0 ? '+' : r.change_1au_pct < 0 ? '−' : '') + Math.abs(r.change_1au_pct).toFixed(1),
+        ];
+        for (const c of cells) row.insertCell().textContent = c;
+      }
+    });
+
+    dash.draw('chart', (el) => {
+      const D = dash.data('euvs'), R = dash.data('rot'), T = dash.data('fit');
+      if (D.status !== 'loading' && R.status !== 'loading') el.classList.remove('dash-skeleton');
+      if (D.status !== 'ok' || R.status !== 'ok') {
+        el.replaceChildren();
+        el.textContent = (D.status === 'error' || R.status === 'error') ? 'The irradiance data failed to load.' : '—';
+        return;
+      }
+      el.replaceChildren();
+      const s = st();
+      const f = s.basis === '1au' ? 'irr_1au_mW' : 'irr_earth_mW';
+      const mf = s.basis === '1au' ? 'mean_1au' : 'mean_earth';
+      const pts = D.data.filter((d) => d.sat === s.sat)
+        .map((d) => ({ t: new Date(d.date + 'T12:00:00Z'), v: Number(d[f]), d }))
+        .sort((a, b) => a.t - b.t);
+      const rots = R.data.map((r) => ({ cr: Number(r.cr), a: new Date(r.start_utc), b: new Date(r.end_utc) }));
+      if (!pts.length || !rots.length) { el.textContent = 'No data for this satellite in the window.'; return; }
+      const trend = (T.status === 'ok' && T.data) ? T.data.find((r) => r.sat === s.sat && r.basis === s.basis) : null;
+
+      const W = Math.max(320, el.clientWidth || 640), H = 360;
+      const narrow = W < 560;
+      // right-hand scales: one per overlay shown, F10.7 inside, foF2 ratio outside
+      const wF = (s.overlay === 'f107' || s.overlay === 'both') ? 44 : 0;
+      const wN = (s.overlay === 'fof2' || s.overlay === 'both') ? (narrow ? 34 : 64) : 0;
+      const m = { top: 26, right: 12 + wF + wN, bottom: 28, left: 46 };
+      const x = d3.scaleUtc().domain([rots[0].a, rots[rots.length - 1].b]).range([m.left, W - m.right]);
+      const FX = dash.data('f107'), MP = dash.data('f107map');
+      const map = (MP.status === 'ok' && MP.data) ? MP.data.find((r) => r.sat === s.sat && r.basis === s.basis) : null;
+      const gF = s.basis === '1au' ? 'f107_adj' : 'f107_obs';
+      const ov = ((s.overlay === 'f107' || s.overlay === 'both') && map && FX.status === 'ok' && FX.data) ? FX.data
+        .map((r) => ({ t: new Date(r.date + 'T12:00:00Z'), sfi: Number(r[gF]), date: r.date }))
+        .filter((o) => o.t >= rots[0].a && o.t <= rots[rots.length - 1].b)
+        .map((o) => ({ ...o, v: map.alpha_exact + map.beta_exact * o.sfi })) : [];
+      const ovByDate = new Map(ov.map((o) => [o.date, o]));
+      const IO = dash.data('mhj45'), NM = dash.data('nmmap');
+      const nmap = (NM.status === 'ok' && NM.data) ? NM.data.find((r) => r.sat === s.sat && r.basis === s.basis) : null;
+      const ov2 = ((s.overlay === 'fof2' || s.overlay === 'both') && nmap && IO.status === 'ok' && IO.data) ? IO.data
+        .map((r) => ({ t: new Date(r.date + 'T17:00:00Z'), date: r.date, ratio: Number(r.nmf2_ratio), fo: Number(r.fof2_mid),
+          fp: Number(r.fof2p_mid), ap: Number(r.ap), storm: r.storm === true || r.storm === 'true' }))
+        .filter((o) => o.t >= rots[0].a && o.t <= rots[rots.length - 1].b)
+        .map((o) => ({ ...o, v: nmap.alpha_exact + nmap.beta_exact * o.ratio })) : [];
+      const ov2ByDate = new Map(ov2.map((o) => [o.date, o]));
+      // preliminary days: only those after the last science-quality day, fitted like the rest
+      const PL = dash.data('euvsp');
+      const pre = ((PL.status === 'ok' && PL.data) ? PL.data : []).filter((d) => d.sat === s.sat)
+        .map((d) => ({ t: new Date(d.date + 'T12:00:00Z'), v: Number(d[f]), d, pre: true }))
+        .filter((p) => p.t > pts[pts.length - 1].t).sort((a, b) => a.t - b.t);
+      const all = [...pts, ...pre];
+      const [lo, hi] = d3.extent([...all, ...ov, ...ov2], (p) => p.v);
+      const pad = (hi - lo) * 0.08;
+      const y = d3.scaleLinear().domain([lo - pad, hi + pad]).nice().range([H - m.bottom, m.top]);
+
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+        .attr('role', 'img')
+        .attr('aria-label', `Daily ${s.sat} He II 30.4 nm irradiance ${s.basis === '1au' ? 'normalized to 1 AU' : 'at Earth'}, Carrington rotations ${rots[0].cr} to ${rots[rots.length - 1].cr}, with a least-squares fit of constant, slope and sinusoid.`);
+
+      // gridlines
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line')
+        .attr('x1', m.left).attr('x2', W - m.right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 1);
+      // rotation boundaries
+      svg.append('g').selectAll('line').data(rots.slice(1)).join('line')
+        .attr('x1', (r) => x(r.a)).attr('x2', (r) => x(r.a)).attr('y1', m.top - 14).attr('y2', H - m.bottom)
+        .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1);
+      svg.append('g').selectAll('text').data(rots).join('text').attr('class', 'e3-lbl')
+        .attr('x', (r) => (x(r.a) + x(r.b)) / 2).attr('y', m.top - 12).attr('text-anchor', 'middle')
+        .text((r) => (narrow ? '' : 'CR ') + r.cr);
+
+      // axes
+      svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+        .call(d3.axisBottom(x).ticks(d3.utcMonth.every(narrow ? 2 : 1)).tickFormat(d3.utcFormat('%b')).tickSizeOuter(0));
+      const ya = svg.append('g').attr('transform', `translate(${m.left},0)`)
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.2f')).tickSizeOuter(0));
+      ya.select('.domain').remove();
+      svg.append('text').attr('class', 'e3-lbl').attr('x', 2).attr('y', 10).text('mW m⁻²');
+      // each overlay is irradiance = alpha + beta * q, so its own scale is the irradiance scale inverted through that line
+      const sideAxis = (at, q, color, fmt, label) => {
+        const own = d3.scaleLinear().domain(y.domain().map((v) => (v - q.alpha_exact) / q.beta_exact)).range(y.range());
+        const g = svg.append('g').attr('transform', `translate(${at},0)`)
+          .call(d3.axisRight(own).tickValues(own.ticks(6).filter((v) => v >= 0)).tickFormat(d3.format(fmt)).tickSizeOuter(0));
+        g.selectAll('.domain, .tick line').style('stroke', color);
+        svg.append('text').attr('class', 'e3-lbl').attr('x', at).attr('y', 10).text(label);
+      };
+      if (ov.length) sideAxis(W - m.right, map, dash.colors[1], 'd', 'sfu');
+      if (ov2.length) sideAxis(W - m.right + wF, nmap, dash.colors[2], '.1f', narrow ? 'ratio' : '(foF2 / IRI)²');
+
+      // least-squares model: constant + slope + sinusoid, evaluated every 0.25 day
+      const lastT = all[all.length - 1].t;
+      let fy = null;
+      const PC = dash.data('piece');
+      const pcs = (PC.status === 'ok' && PC.data) ? PC.data.filter((r) => r.sat === s.sat && r.basis === s.basis) : [];
+      if (s.model === 'piece' && pcs.length) {
+        const t0 = Date.parse(pcs[0].x0 + 'T12:00:00Z'), w = 2 * Math.PI / 27.3;
+        fy = (t) => { const u = (t - t0) / 86400000;
+          let k = pcs.findIndex((r) => u >= r.seg_start && u < r.seg_end);
+          if (k < 0) k = u < pcs[0].seg_start ? 0 : pcs.length - 1;
+          const r = pcs[k];
+          return r.a + r.b * u + r.c * Math.cos(w * u) + r.d * Math.sin(w * u); };
+      } else if (s.model === 'global' && trend) {
+        const t0 = Date.parse(trend.x0 + 'T12:00:00Z');
+        fy = (t) => { const u = (t - t0) / 86400000, w = 2 * Math.PI / trend.period_d;
+          return trend.a + trend.b_per_day * u + trend.c * Math.cos(w * u) + trend.d * Math.sin(w * u); };
+      }
+      if (fy) {
+        const curve = d3.range(+pts[0].t, +lastT + 1, 21600000).map((t) => [x(new Date(t)), y(fy(t))]);
+        svg.append('path').attr('d', d3.line()(curve)).style('fill', 'none')
+          .style('stroke', 'var(--color-fg-muted)').style('stroke-width', 2)
+          .style('stroke-linejoin', 'round').style('stroke-linecap', 'round');
+      }
+
+      const r0 = narrow ? 3 : 4;
+      // Millstone Hill NmF2 / IRI overlay; storm-affected days hollow
+      svg.append('g').selectAll('circle').data(ov2).join('circle')
+        .attr('cx', (o) => x(o.t)).attr('cy', (o) => y(o.v)).attr('r', (o) => (o.storm ? r0 : r0 - 0.5))
+        .style('fill', (o) => (o.storm ? 'var(--color-panel)' : dash.colors[2]))
+        .style('stroke', (o) => (o.storm ? dash.colors[2] : 'var(--color-panel)')).style('stroke-width', (o) => (o.storm ? 2 : 1.5));
+
+      // F10.7 overlay, mapped onto the irradiance axis; above foF2, which has its own panel
+      svg.append('g').selectAll('circle').data(ov).join('circle')
+        .attr('cx', (o) => x(o.t)).attr('cy', (o) => y(o.v)).attr('r', r0 - 0.5)
+        .style('fill', dash.colors[1]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+
+      // daily markers; preliminary days hollow and see-through, so an F10.7 point beneath still shows
+      const dots = svg.append('g').selectAll('circle').data(all).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.v)).attr('r', r0)
+        .style('fill', (p) => (p.pre ? 'none' : dash.colors[0]))
+        .style('stroke', (p) => (p.pre ? dash.colors[0] : 'var(--color-panel)')).style('stroke-width', (p) => (p.pre ? 2 : 1.5));
+
+      // tooltip
+      const tip = d3.select(el).append('div').attr('class', 'e3-tip').style('display', 'none');
+      const bis = d3.bisector((p) => p.t).center;
+      const fmtD = d3.utcFormat('%Y %B %-d');
+      svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+        .style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const i = bis(all, x.invert(px));
+          const p = all[i];
+          dots.attr('r', (q) => (q === p ? r0 + 2 : r0));
+          tip.replaceChildren();
+          const line = (k, v) => { const div = tip.append('div'); div.append('span').attr('class', 'k').text(k + ' '); div.append('span').text(v); };
+          tip.append('div').style('font-weight', 'var(--cds-font-weight-medium)').text(fmtD(p.t) + ' · CR ' + p.d.cr);
+          line('Daily average', p.v.toFixed(4) + ' mW m⁻²');
+          if (p.pre) line('Preliminary', p.d.source + ' × ' + Number(p.d.scale).toFixed(4));
+          if (fy) { const fv = fy(+p.t); line('Fit', fv.toFixed(4) + ' mW m⁻²'); line('Residual', (p.v - fv >= 0 ? '+' : '−') + Math.abs(p.v - fv).toFixed(4)); }
+          const o = ovByDate.get(p.d.date);
+          if (o) line('F10.7', o.sfi.toFixed(1) + ' sfu, maps to ' + o.v.toFixed(4));
+          const io = ov2ByDate.get(p.d.date);
+          if (io) {
+            line('foF2 midday', io.fo.toFixed(2) + ' MHz (IRI ' + io.fp.toFixed(2) + ')');
+            line('NmF2 / IRI', io.ratio.toFixed(3) + ', maps to ' + io.v.toFixed(4));
+            line('Ap', String(io.ap) + (io.storm ? ' · storm-affected' : ''));
+          }
+          if (!p.pre) line('Day coverage', Number(p.d.coverage_pct).toFixed(1) + '%');
+          line('1-AU factor', Number(p.d.au_factor).toFixed(4));
+          tip.style('display', null);
+          const tw = tip.node().offsetWidth, cw = el.clientWidth * (1);
+          const sx = el.clientWidth / W;
+          let left = x(p.t) * sx + 12;
+          if (left + tw > cw) left = x(p.t) * sx - tw - 12;
+          tip.style('left', Math.max(0, left) + 'px').style('top', (y(p.v) * sx - 10) + 'px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); dots.attr('r', r0); });
+    });
+
+    dash.draw('fof2-chart', (el) => {
+      const IO = dash.data('mhj45'), R = dash.data('rot'), PR = dash.data('fof2pred');
+      const predBy = new Map((PR.status === 'ok' && PR.data) ? PR.data.map((r) => [r.date, r]) : []);
+      if (IO.status !== 'loading' && R.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      if (IO.status !== 'ok' || R.status !== 'ok' || !IO.data) {
+        el.textContent = (IO.status === 'error' || R.status === 'error') ? 'The Millstone Hill data failed to load.' : '—';
+        return;
+      }
+      const rots = R.data.map((r) => ({ cr: Number(r.cr), a: new Date(r.start_utc), b: new Date(r.end_utc) }));
+      const pts = IO.data.map((r) => ({ t: new Date(r.date + 'T17:00:00Z'), date: r.date, fo: Number(r.fof2_mid), fp: Number(r.fof2p_mid),
+        ratio: Number(r.nmf2_ratio), ap: Number(r.ap), n: Number(r.n_good), storm: r.storm === true || r.storm === 'true' }))
+        .filter((p) => p.t >= rots[0].a && p.t <= rots[rots.length - 1].b);
+      if (!pts.length) { el.textContent = 'No Millstone Hill data in the window.'; return; }
+      const W = Math.max(320, el.clientWidth || 640), H = 280;
+      const narrow = W < 560;
+      const m = { top: 26, right: 12, bottom: 28, left: 46 };
+      const x = d3.scaleUtc().domain([rots[0].a, rots[rots.length - 1].b]).range([m.left, W - m.right]);
+      const pv = (p) => (predBy.has(p.date) ? predBy.get(p.date).pred_cv_mhz : p.fo);
+      const y = d3.scaleLinear().domain([d3.min(pts, (p) => Math.min(p.fo, p.fp, pv(p))) * 0.95, d3.max(pts, (p) => Math.max(p.fo, p.fp, pv(p))) * 1.03]).nice()
+        .range([H - m.bottom, m.top]);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+        .attr('aria-label', 'Millstone Hill daily midday foF2 in MHz with the IRI no-storm prediction, storm-affected days marked, by Carrington rotation.');
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line')
+        .attr('x1', m.left).attr('x2', W - m.right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 1);
+      svg.append('g').selectAll('line').data(rots.slice(1)).join('line')
+        .attr('x1', (r) => x(r.a)).attr('x2', (r) => x(r.a)).attr('y1', m.top - 14).attr('y2', H - m.bottom)
+        .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1);
+      svg.append('g').selectAll('text').data(rots).join('text').attr('class', 'e3-lbl')
+        .attr('x', (r) => (x(r.a) + x(r.b)) / 2).attr('y', m.top - 12).attr('text-anchor', 'middle')
+        .text((r) => (narrow ? '' : 'CR ') + r.cr);
+      svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+        .call(d3.axisBottom(x).ticks(d3.utcMonth.every(narrow ? 2 : 1)).tickFormat(d3.utcFormat('%b')).tickSizeOuter(0));
+      const ya = svg.append('g').attr('transform', `translate(${m.left},0)`)
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.1f')).tickSizeOuter(0));
+      ya.select('.domain').remove();
+      svg.append('text').attr('class', 'e3-lbl').attr('x', 2).attr('y', 10).text('MHz');
+      const r0 = narrow ? 3 : 4;
+      svg.append('g').selectAll('circle').data(pts).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.fp)).attr('r', r0 - 1)
+        .style('fill', 'var(--cds-chart-muted)').style('stroke', 'var(--color-panel)').style('stroke-width', 1);
+      svg.append('g').selectAll('circle').data(pts.filter((p) => predBy.has(p.date))).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(predBy.get(p.date).pred_cv_mhz)).attr('r', r0 - 0.5)
+        .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+      const dots = svg.append('g').selectAll('circle').data(pts).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.fo)).attr('r', r0)
+        .style('fill', (p) => (p.storm ? 'var(--color-panel)' : dash.colors[2]))
+        .style('stroke', (p) => (p.storm ? dash.colors[2] : 'var(--color-panel)')).style('stroke-width', (p) => (p.storm ? 2 : 1.5));
+      const tip = d3.select(el).append('div').attr('class', 'e3-tip').style('display', 'none');
+      const bis = d3.bisector((p) => p.t).center;
+      const fmtD = d3.utcFormat('%Y %B %-d');
+      svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+        .style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const p = pts[bis(pts, x.invert(px))];
+          dots.attr('r', (q) => (q === p ? r0 + 2 : r0));
+          tip.replaceChildren();
+          const line = (k, v) => { const div = tip.append('div'); div.append('span').attr('class', 'k').text(k + ' '); div.append('span').text(v); };
+          tip.append('div').style('font-weight', 'var(--cds-font-weight-medium)').text(fmtD(p.t) + ', 1600–1800Z');
+          line('foF2 observed', p.fo.toFixed(2) + ' MHz');
+          line('foF2 IRI', p.fp.toFixed(2) + ' MHz');
+          const pr = predBy.get(p.date);
+          if (pr) {
+            line('Predicted, out of sample', pr.pred_cv_mhz.toFixed(2) + ' MHz (error ' + (p.fo - pr.pred_cv_mhz >= 0 ? '+' : '−') + Math.abs(p.fo - pr.pred_cv_mhz).toFixed(2) + ')');
+            line('Predicted, all-data fit', pr.pred_fit_mhz.toFixed(2) + ' MHz');
+            line('30.4 nm, mean of previous 1–4 days', pr.euv_mean_1_4.toFixed(4) + ' mW m⁻²');
+          }
+          line('NmF2 / IRI', p.ratio.toFixed(3));
+          line('Readings used', String(p.n));
+          line('Ap', String(p.ap) + (p.storm ? ' · storm-affected' : ''));
+          tip.style('display', null);
+          const sx = el.clientWidth / W, tw = tip.node().offsetWidth;
+          let left = x(p.t) * sx + 12;
+          if (left + tw > el.clientWidth) left = x(p.t) * sx - tw - 12;
+          tip.style('left', Math.max(0, left) + 'px').style('top', (y(p.fo) * sx - 10) + 'px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); dots.attr('r', r0); });
+    });
+
+    window.mufHour = 15;
+    document.querySelectorAll('[data-muf-hour]').forEach((sel) => sel.addEventListener('change', () => {
+      window.mufHour = Number(sel.value); dash.draw('muf-chart');
+    }));
+    dash.draw('key-muf-obs', (el) => { el.style.background = dash.colors[0]; });
+    dash.draw('key-muf-pred', (el) => { el.style.background = dash.colors[1]; });
+    dash.draw('key-muf-heard', (el) => { el.style.background = 'transparent'; el.style.boxShadow = `inset 0 0 0 2px ${dash.colors[2]}`; });
+    dash.draw('key-luf', (el) => { el.style.background = dash.colors[3]; });
+    dash.draw('key-luf-heard', (el) => { el.style.background = 'transparent'; el.style.boxShadow = `inset 0 0 0 2px ${dash.colors[3]}`; });
+    const lm = (name, field, fmt) => dash.draw(name, (el) => {
+      const c = dash.data('lufmodel');
+      el.textContent = (c.status === 'ok' && c.data && c.data.length) ? fmt(c.data[0][field]) : '—';
+    });
+    lm('lm-l0', 'L0_dB_at_10MHz', (v) => v.toFixed(1));
+    lm('lm-sl', 'slope', (v) => v.toFixed(0));
+    lm('lm-kp', 'kp_coef_dB', (v) => v.toFixed(1));
+    lm('lm-h0', 'hss_muf_only', (v) => v.toFixed(3));
+    lm('lm-h1', 'hss_muf_luf', (v) => v.toFixed(3));
+    lm('lm-hf', 'hss_flat_threshold', (v) => v.toFixed(3));
+    lm('lm-lo0', 'hss_low_muf_only', (v) => v.toFixed(3));
+    lm('lm-lo1', 'hss_low_muf_luf', (v) => v.toFixed(3));
+    lm('lm-n', 'n_hours', (v) => String(v));
+    dash.draw('luf-band', (tb) => {
+      const c = dash.data('lufband');
+      tb.replaceChildren();
+      if (c.status !== 'ok' || !c.data) {
+        if (c.status === 'error') { const row = tb.insertRow(); const td = row.insertCell(); td.colSpan = 4; td.textContent = 'The band scores failed to load.'; }
+        return;
+      }
+      for (const r of c.data) {
+        const row = tb.insertRow();
+        row.setAttribute('data-key', r.band);
+        [r.band, String(r.open_hours), (r.pc_muf_only * 100).toFixed(1), (r.pc_muf_luf * 100).toFixed(1)].forEach((t) => { row.insertCell().textContent = t; });
+      }
+    });
+    dash.draw('psk-val', (tb) => {
+      const c = dash.data('pskval');
+      tb.replaceChildren();
+      if (c.status !== 'ok' || !c.data) {
+        if (c.status === 'error') { const row = tb.insertRow(); const td = row.insertCell(); td.colSpan = 8; td.textContent = 'The validation scores failed to load.'; }
+        return;
+      }
+      for (const r of c.data) {
+        const row = tb.insertRow();
+        row.setAttribute('data-key', r.est);
+        [r.label, r.k.toFixed(2), r.hss.toFixed(3), r.hss_dl_to_fn32.toFixed(3), r.hss_fn32_to_dl.toFixed(3), r.auc_15m.toFixed(3), r.auc_12m.toFixed(3), r.auc_10m.toFixed(3)]
+          .forEach((t) => { row.insertCell().textContent = t; });
+      }
+    });
+    dash.draw('muf-score', (tb) => {
+      const c = dash.data('mufscore');
+      tb.replaceChildren();
+      if (c.status !== 'ok' || !c.data) {
+        if (c.status === 'error') { const row = tb.insertRow(); const td = row.insertCell(); td.colSpan = 6; td.textContent = 'The forecast scores failed to load.'; }
+        return;
+      }
+      const f = (v) => (v === null || v === undefined ? '…' : Number(v).toFixed(2));
+      for (const r of c.data) {
+        const row = tb.insertRow();
+        row.setAttribute('data-key', String(r.hour));
+        [r.hour === 'all' ? 'All hours' : String(r.hour).padStart(2, '0') + '00Z', String(r.n), f(r.rms_persist), f(r.rms_pred2), f(r.rms_pred), f(r.rms_iri)]
+          .forEach((t) => { row.insertCell().textContent = t; });
+      }
+    });
+    dash.draw('muf-chart', (el) => {
+      const M = dash.data('muf'), R = dash.data('rot');
+      if (M.status !== 'loading' && R.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      if (M.status !== 'ok' || R.status !== 'ok' || !M.data) {
+        el.textContent = (M.status === 'error' || R.status === 'error') ? 'The MUF data failed to load.' : '—';
+        return;
+      }
+      const h = window.mufHour;
+      const rots = R.data.map((r) => ({ cr: Number(r.cr), a: new Date(r.start_utc), b: new Date(r.end_utc) }));
+      const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+      const pts = M.data.filter((r) => Number(r.hour) === h).map((r) => ({
+        t: new Date(r.date + 'T' + String(h).padStart(2, '0') + ':00:00Z'), date: r.date,
+        obs: num(r.muf_path), pred: num(r.muf_path_pred2), iri: num(r.muf_path_iri), per: num(r.muf_path_persist),
+        w: num(r.muf_w), e: num(r.muf_e), lim: r.limiting_cp, igw: num(r.ig_eff_mhj45), ige: num(r.ig_eff_ff051),
+        luf: num(r.luf), kp: num(r.kp), lo: num(r.low_heard), hi: num(r.high_heard),
+      })).filter((p) => p.t >= rots[0].a && p.t <= rots[rots.length - 1].b);
+      if (!pts.length) { el.textContent = 'No MUF values for this hour.'; return; }
+      const W = Math.max(320, el.clientWidth || 640), H = 320;
+      const narrow = W < 560;
+      const m = { top: 26, right: 12, bottom: 28, left: 46 };
+      const x = d3.scaleUtc().domain([rots[0].a, rots[rots.length - 1].b]).range([m.left, W - m.right]);
+      // y range from every hour, so the axis stays fixed when the hour changes
+      const vals = M.data.flatMap((r) => [num(r.muf_path), num(r.muf_path_pred2), num(r.muf_path_iri)]).filter((v) => v !== null && isFinite(v));
+      const y = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(29.5, d3.max(vals) * 1.05)]).nice().range([H - m.bottom, m.top]);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `Daily F2 basic MUF at ${h}00Z for the K1TTT to Berlin path: ionosonde-calibrated nowcast, out-of-sample forecast, and uncalibrated IRI.`);
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line')
+        .attr('x1', m.left).attr('x2', W - m.right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 1);
+      svg.append('g').selectAll('line').data(rots.slice(1)).join('line')
+        .attr('x1', (r) => x(r.a)).attr('x2', (r) => x(r.a)).attr('y1', m.top - 14).attr('y2', H - m.bottom)
+        .style('stroke', 'var(--cds-chart-axis)').style('stroke-width', 1);
+      svg.append('g').selectAll('text').data(rots).join('text').attr('class', 'e3-lbl')
+        .attr('x', (r) => (x(r.a) + x(r.b)) / 2).attr('y', m.top - 12).attr('text-anchor', 'middle')
+        .text((r) => (narrow ? '' : 'CR ') + r.cr);
+      svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+        .call(d3.axisBottom(x).ticks(d3.utcMonth.every(narrow ? 2 : 1)).tickFormat(d3.utcFormat('%b')).tickSizeOuter(0));
+      const ya = svg.append('g').attr('transform', `translate(${m.left},0)`)
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0f')).tickSizeOuter(0));
+      ya.select('.domain').remove();
+      svg.append('text').attr('class', 'e3-lbl').attr('x', 2).attr('y', 10).text('MHz');
+      const r0 = narrow ? 3 : 4;
+      const layer = (key, fill, r) => svg.append('g').selectAll('circle').data(pts.filter((p) => p[key] !== null && isFinite(p[key]))).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p[key])).attr('r', r)
+        .style('fill', fill).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+      layer('iri', 'var(--cds-chart-muted)', r0 - 1);
+      layer('pred', dash.colors[1], r0 - 0.5);
+      layer('luf', dash.colors[3], r0 - 0.5);
+      const ring = (key, color) => svg.append('g').selectAll('circle').data(pts.filter((p) => p[key] !== null && isFinite(p[key]))).join('circle')
+        .attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p[key])).attr('r', r0)
+        .style('fill', 'none').style('stroke', color).style('stroke-width', 2);
+      ring('hi', dash.colors[2]);
+      ring('lo', dash.colors[3]);
+      const dots = layer('obs', dash.colors[0], r0);
+      const tip = d3.select(el).append('div').attr('class', 'e3-tip').style('display', 'none');
+      const bis = d3.bisector((p) => p.t).center;
+      const fmtD = d3.utcFormat('%Y %B %-d');
+      const f1 = (v) => (v === null || !isFinite(v) ? '—' : v.toFixed(1) + ' MHz');
+      svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+        .style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const p = pts[bis(pts, x.invert(px))];
+          dots.attr('r', (q) => (q === p ? r0 + 2 : r0));
+          tip.replaceChildren();
+          const line = (k, v) => { const div = tip.append('div'); div.append('span').attr('class', 'k').text(k + ' '); div.append('span').text(v); };
+          tip.append('div').style('font-weight', 'var(--cds-font-weight-medium)').text(fmtD(p.t) + ', ' + String(h).padStart(2, '0') + '00Z');
+          line('Calibrated path MUF', f1(p.obs) + (p.lim ? ' (' + p.lim + ' point limits)' : ''));
+          line('West point', f1(p.w) + (p.igw !== null ? ', IG ' + p.igw.toFixed(0) + ' from Millstone Hill' : ''));
+          line('East point', f1(p.e) + (p.ige !== null ? ', IG ' + p.ige.toFixed(0) + ' from Fairford' : ''));
+          line('Forecast, out of sample', f1(p.pred));
+          line('Persistence', f1(p.per));
+          line('Uncalibrated IRI', f1(p.iri));
+          line('LUF (absorption)', f1(p.luf) + (p.kp !== null ? ', Kp ' + p.kp.toFixed(1) : ''));
+          const bn = (f) => ({ 1.84: '160m', 3.573: '80m', 7.074: '40m', 10.136: '30m', 14.074: '20m', 18.1: '17m', 21.074: '15m', 24.915: '12m', 28.074: '10m' })[f] || (f + ' MHz');
+          if (p.lo !== null || p.hi !== null) line('Bands heard, FN32 ↔ DL', bn(p.lo) + ' to ' + bn(p.hi));
+          tip.style('display', null);
+          const sx = el.clientWidth / W, tw = tip.node().offsetWidth;
+          let left = x(p.t) * sx + 12;
+          if (left + tw > el.clientWidth) left = x(p.t) * sx - tw - 12;
+          const yy = p.obs !== null ? p.obs : (p.iri !== null ? p.iri : y.domain()[1]);
+          tip.style('left', Math.max(0, left) + 'px').style('top', (y(yy) * sx - 10) + 'px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); dots.attr('r', r0); });
+    });
+
+    dash.draw('scan-chart', (el) => {
+      const S = dash.data('scan'), F = dash.data('fit');
+      if (S.status !== 'loading') el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      if (S.status !== 'ok' || !S.data) { el.textContent = S.status === 'error' ? 'The period scan failed to load.' : '—'; return; }
+      const s = st();
+      const pts = S.data.filter((r) => r.sat === s.sat && r.basis === s.basis);
+      if (!pts.length) { el.textContent = 'No scan for this selection.'; return; }
+      const best = (F.status === 'ok' && F.data) ? F.data.find((r) => r.sat === s.sat && r.basis === s.basis) : null;
+      const W = Math.max(320, el.clientWidth || 640), H = 300;
+      const m = { top: 18, right: 12, bottom: 40, left: 52 };
+      const x = d3.scaleLinear().domain([5, 100]).range([m.left, W - m.right]);
+      const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.rms) * 1.05]).nice().range([H - m.bottom, m.top]);
+      const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+        .attr('aria-label', `Residual rms of the constant plus slope plus sinusoid fit against trial period, 5 to 100 days, for ${s.sat}${best ? `; minimum at ${best.period_d} days` : ''}.`);
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line')
+        .attr('x1', m.left).attr('x2', W - m.right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-width', 1);
+      // reference: mean synodic Carrington period
+      const PC = 27.2753;
+      svg.append('line').attr('x1', x(PC)).attr('x2', x(PC)).attr('y1', m.top).attr('y2', H - m.bottom)
+        .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '6 4');
+      svg.append('text').attr('class', 'e3-lbl').attr('x', x(PC) + 6).attr('y', m.top + 10).text('Carrington 27.28 d');
+      svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
+        .call(d3.axisBottom(x).ticks(W < 560 ? 5 : 10).tickSizeOuter(0));
+      svg.append('text').attr('class', 'e3-lbl').attr('x', (m.left + W - m.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Trial period (days)');
+      const ya = svg.append('g').attr('transform', `translate(${m.left},0)`)
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.3f')).tickSizeOuter(0));
+      ya.select('.domain').remove();
+      svg.append('text').attr('class', 'e3-lbl').attr('x', 2).attr('y', 10).text('rms, mW m⁻²');
+      svg.append('path').attr('d', d3.line().x((p) => x(p.period_d)).y((p) => y(p.rms))(pts))
+        .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2).style('stroke-linejoin', 'round');
+      if (best) {
+        svg.append('circle').attr('cx', x(best.period_d)).attr('cy', y(best.rms)).attr('r', 5)
+          .style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+        svg.append('text').attr('class', 'e3-lbl').attr('x', x(best.period_d) + 9).attr('y', y(best.rms) + 4)
+          .text(`${best.period_d.toFixed(2)} d`);
+      }
+      const tip = d3.select(el).append('div').attr('class', 'e3-tip').style('display', 'none');
+      const bis = d3.bisector((p) => p.period_d).center;
+      const mark = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2).style('display', 'none');
+      svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+        .style('fill', 'transparent')
+        .on('pointermove', (ev) => {
+          const [px] = d3.pointer(ev);
+          const p = pts[bis(pts, x.invert(px))];
+          mark.attr('cx', x(p.period_d)).attr('cy', y(p.rms)).style('display', null);
+          tip.replaceChildren();
+          tip.append('div').style('font-weight', 'var(--cds-font-weight-medium)').text(`Period ${p.period_d.toFixed(2)} days`);
+          tip.append('div').text(`rms ${p.rms.toFixed(4)} mW m⁻²`);
+          tip.style('display', null);
+          const sx = el.clientWidth / W, tw = tip.node().offsetWidth;
+          let left = x(p.period_d) * sx + 12;
+          if (left + tw > el.clientWidth) left = x(p.period_d) * sx - tw - 12;
+          tip.style('left', Math.max(0, left) + 'px').style('top', (y(p.rms) * sx - 10) + 'px');
+        })
+        .on('pointerleave', () => { tip.style('display', 'none'); mark.style('display', 'none'); });
+    });
+  })();
+</script>
+
+</main>
+<script>let hw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==hw){hw=innerWidth;clearTimeout(window.hrt);window.hrt=setTimeout(dash.redraw,150);}});</script>
+</body>
+</html>
